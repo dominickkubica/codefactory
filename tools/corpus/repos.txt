@@ -197,3 +197,35 @@ labstack/echo
 go-chi/chi
 ory/kratos
 spree/spree
+# Round 10: held out. Frozen before the round-10 fixes (baseline v0.25.0, which already holds the kestra fixes made
+# from round 9) and not read while making them; the fixes come from rounds 1-9
+zulip/zulip
+frappe/frappe
+encode/starlette
+Textualize/textual
+fastapi/sqlmodel
+grafana/k6
+forem/forem
+sinatra/sinatra
+filamentphp/filament
+tauri-apps/tauri
+rust-lang/mdBook
+casey/just
+javalin/javalin
+eclipse-vertx/vert.x
+JetBrains/Exposed
+ktorio/ktor
+ardalis/CleanArchitecture
+vapor/vapor
+pointfreeco/swift-composable-architecture
+medusajs/medusa
+payloadcms/payload
+refinedev/refine
+livebook-dev/livebook
+photoprism/photoprism
+go-kratos/kratos
+flarum/framework
+akaunting/akaunting
+Jackett/Jackett
+Chocobozzz/PeerTube
+alist-org/alist
