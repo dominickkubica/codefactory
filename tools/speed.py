@@ -5,7 +5,8 @@ one gets slower.
     python tools/speed.py baseline [--set quick|full]  record the current times as the baseline (on an idle machine)
 
 A repository fails the check when its run is more than 30% (and 3 s) slower than the baseline, when any phase over 2 s
-is more than 50% (and 2 s) slower, or when it passes the absolute ceiling (CEILING, whatever the baseline says). The
+is more than 50% (and 2 s) slower, or when it passes its ceiling (CEILING, more for a repository with more than
+PER_CEILING of source; whatever the baseline says). The
 baseline lives in `tools/speed/baseline.json`; local repositories (gymlift, options-scanner) are timed when present,
 with their timings kept in the gitignored `tools/speed/local.json`. Runs are cold (no analysis cache) and sequential,
 so a number means the same thing every time; a busy machine makes every run slower, so the check reports the load
@@ -32,7 +33,29 @@ from corpus import checkout, kill_group, share_memory  # noqa: E402
 HERE = ROOT / "tools" / "speed"
 BASELINE = HERE / "baseline.json"
 LOCAL_BASELINE = HERE / "local.json"
-CEILING = 120.0  # seconds: no repository may take longer, cold, on one core's worth of jobs
+CEILING = 120.0  # seconds: no repository up to PER_CEILING of source may take longer, cold, on one core's worth of jobs
+PER_CEILING = 70 * 1024 * 1024  # bytes of source per CEILING: a larger one gets proportionally more (twenty, 134 MB: 230 s)
+CODE = (".py", ".ts", ".tsx", ".js", ".jsx", ".mjs", ".cjs", ".go", ".rs", ".java", ".kt", ".rb", ".php", ".cs", ".swift",
+        ".scala", ".ex", ".exs", ".dart", ".vue", ".svelte", ".c", ".cc", ".cpp", ".h", ".hpp")  # fmt: skip
+
+
+def ceiling(path: Path) -> float:
+    """The most seconds a cold run may take: CEILING, or more for a repository with more than PER_CEILING of source
+    (files over 1 MB left out, as every analyzer leaves them out)."""
+    skip = {".git", "node_modules", "dist", "build", "vendor", ".venv", "venv", "coverage", "target"}
+    size = 0
+    for dirpath, dirnames, filenames in os.walk(path):
+        dirnames[:] = [d for d in dirnames if d not in skip and not d.startswith(".")]
+        for name in filenames:
+            if name.endswith(CODE):
+                try:
+                    n = os.path.getsize(os.path.join(dirpath, name))
+                except OSError:
+                    continue
+                size += n if n <= 1_000_000 else 0
+    return max(CEILING, CEILING * size / PER_CEILING)
+
+
 # (quick: under a minute in all, run by tools/gate.py; full: the slow cases too, run before a release and after a
 # speed change)
 QUICK = ["shadcn-ui/taxonomy", "fastapi/full-stack-fastapi-template", "filebrowser/filebrowser", "maybe-finance/maybe"]
@@ -73,13 +96,14 @@ def time_one(path: Path) -> dict:
     env = {**os.environ, "PYTHONPATH": str(ROOT)}
     with tempfile.TemporaryDirectory() as empty:  # (from an empty folder: `python -c` imports from where it runs)
         # (its own process group: a timeout ends the Node analyzer and the worker pool too, not just Python)
+        limit = ceiling(path) * 3
         proc = subprocess.Popen([sys.executable, "-c", RUN, str(path)], stdout=subprocess.PIPE, stderr=subprocess.PIPE,
                                 text=True, env=env, cwd=empty, start_new_session=os.name != "nt")  # fmt: skip
         try:
-            stdout, stderr = proc.communicate(timeout=CEILING * 3)
+            stdout, stderr = proc.communicate(timeout=limit)
         except subprocess.TimeoutExpired:
             kill_group(proc)
-            return {"seconds": CEILING * 3, "phases": {}, "peak_mb": 0, "error": "timeout"}
+            return {"seconds": limit, "phases": {}, "peak_mb": 0, "error": "timeout"}
         done = subprocess.CompletedProcess(proc.args, proc.returncode, stdout, stderr)
     if done.returncode != 0:
         return {"seconds": 0, "phases": {}, "peak_mb": 0, "error": done.stderr[-300:]}
@@ -93,6 +117,7 @@ def measure(names: list[str]) -> dict[str, dict]:
     for name, path in targets.items():
         out[name] = time_one(path)
         r = out[name]
+        r["ceiling"] = round(ceiling(path))
         top = ", ".join(f"{k} {v:.1f}" for k, v in list(r["phases"].items())[:3] if k != "build")
         error = f"  ** {r['error'][:60]}" if "error" in r else ""
         print(f"{name:40} {r['seconds']:6.1f} s  {r['peak_mb']:5} MB  {top}{error}", flush=True)
@@ -113,8 +138,8 @@ def check(args) -> int:
         why = []
         if "error" in r:
             why.append(r["error"][:80])
-        if r["seconds"] > CEILING:
-            why.append(f"{r['seconds']:.0f} s, over the {CEILING:.0f} s ceiling")
+        if r["seconds"] > r.get("ceiling", CEILING):
+            why.append(f"{r['seconds']:.0f} s, over its {r.get('ceiling', CEILING):.0f} s ceiling")
         b = base.get(name)
         if b and r["seconds"] > max(b["seconds"] * 1.3, b["seconds"] + 3):
             why.append(f"{r['seconds']:.1f} s against {b['seconds']:.1f} s")
