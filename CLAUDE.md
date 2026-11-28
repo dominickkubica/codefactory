@@ -13,6 +13,9 @@ Read `CONTRIBUTING.md` before changing anything: its **Cardinal rules** section 
 - Labels are blind and never changed after the score is seen.
 - Nothing under `codefactory/` changes while a corpus run is going.
 - Slow is a bug: a timeout or a run over its budget (`tools/speed.py`) is fixed before other work.
+- Watch every long run to its end: `python tools/watch.py LOG PID` reports step results, low disk or memory, and
+  the end; corpus tools refuse to start, and stop at once, when disk or memory runs low (`CODEFACTORY_MIN_*`).
+  Keep scratch output small and delete it when done: a full disk once failed half a gate.
 - Ask before a version bump (it publishes to PyPI). No secret-shaped strings in tests: split them (`"sk_" + "live_"`).
 
 Where things are: `CONTRIBUTING.md` ("Where things live"); how precision is measured: `docs/ACCURACY.md`.

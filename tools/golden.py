@@ -34,7 +34,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
-from corpus import CACHE, checkout, export_with, share_memory  # noqa: E402
+from corpus import CACHE, checkout, export_with, guarded, share_memory  # noqa: E402
 from precision import MECHANICAL, check_of, key  # noqa: E402
 
 HERE = ROOT / "tools" / "golden"
@@ -212,4 +212,4 @@ def main(argv: list[str] | None = None) -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(guarded(main))
