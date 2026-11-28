@@ -98,5 +98,19 @@ class BrowserEvalTest(unittest.TestCase):
         self.assertEqual([2], [e.line for e in scan_sources(root, ["run.js"])["eval"].hits])
 
 
+class FixedShellTest(unittest.TestCase):
+    def test_a_literal_command_runs_only_what_is_written(self):
+        src = ("const child_process = require('child_process')\n"
+               "child_process.exec('git describe --tags --abbrev=0', (err, out) => {})\n"
+               "child_process.exec(`git status --porcelain`)\n")  # fmt: skip
+        self.assertEqual([], scan_sources(repo({"bump.js": src}), ["bump.js"])["shell"].hits)
+
+    def test_a_built_command_still_counts(self):
+        src = ("const child_process = require('child_process')\n"
+               "child_process.exec(`npm version ${v}`)\n"
+               "child_process.exec('git tag ' + name, cb)\n")  # fmt: skip
+        self.assertEqual([2, 3], [e.line for e in scan_sources(repo({"tag.js": src}), ["tag.js"])["shell"].hits])
+
+
 if __name__ == "__main__":
     unittest.main()

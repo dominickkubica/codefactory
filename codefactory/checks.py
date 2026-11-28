@@ -79,7 +79,8 @@ PATTERNS: dict[str, list[re.Pattern]] = {
         re.compile(r"shell\s*=\s*True"),
         re.compile(r"\bos\.system\s*\((?!\s*[\"'][^\"'{}%]*[\"']\s*\))"),  # not a fixed command: os.system("clear")
         re.compile(r"\bexecSync\s*\(\s*`[^`]*\$\{"),
-        re.compile(r"\bchild_process\b.*\bexec\s*\("),
+        # (not one plain literal: `child_process.exec('git describe --tags')` runs only what's written)
+        re.compile(r"\bchild_process\b.*\bexec\s*\((?!\s*(['\"])[^'\"]*\1\s*[,)]|\s*`[^`$]*`\s*[,)])"),
         re.compile(r"(?<![\w.])(?:system|exec|spawn|IO\.popen|shell_exec|passthru)\s*\(?\s*\"[^\"]*(?:#|\$)\{"),
         re.compile(r"`[^`]*#\{[^}]+\}[^`]*`|%x[({][^)}]*#\{"),
         re.compile(r"(?<![\w.])exec(?:Sync)?\s*\(\s*(?:`[^`]*\$\{|[\"'][^\"']*[\"']\s*\+)"),  # child_process exec()
