@@ -14,12 +14,6 @@
    "tier": "findings",
    "location": "Merge 3 copies of __fzf_exec_awk (identical, ~32 lines): `shell/common.sh:9`, `shell/completion.bash:44`, `shell/key-bindings.bash:32`"
   },
-  "Queries or requests inside loops (N) in N place|shell/completion.bash:378": {
-   "check": "Queries or requests inside loops (N) in N place",
-   "severity": "Medium",
-   "tier": "findings",
-   "location": "`shell/completion.bash:378` __fzf_generic_path_completion: __fzf_generic_path_completion calls __fzf_comprun() inside a loop (line 378 and 1 more), and that reaches File.read() — `eval \"$1 $(builtin printf %q \"$dir\")\" | __fzf_comprun \"$4\" -q \"$leftover\" \"${rest[@]}\"`"
-  },
   "Shell `eval` of a variable|shell/completion.bash:338": {
    "check": "Shell `eval` of a variable",
    "severity": "Medium",

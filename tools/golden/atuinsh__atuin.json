@@ -294,19 +294,19 @@
    "check": "Endpoints that change data without an auth check (N)",
    "severity": "High",
    "tier": "hints",
-   "location": "`DELETE /account` (`crates/atuin-server/src/router.rs:126`) → changes data in `CodexSession.start` (`self.pool.run`)"
+   "location": "`DELETE /account` (`crates/atuin-server/src/router.rs:126`) → changes data in `checkpoint_offset` (`pool.run`)"
   },
   "Endpoints that change data without an auth check (N)|crates/atuin-server/src/router.rs:131": {
    "check": "Endpoints that change data without an auth check (N)",
    "severity": "High",
    "tier": "hints",
-   "location": "`POST /api/v0/record` (`crates/atuin-server/src/router.rs:131`) → changes data in `CodexSession.start` (`self.pool.run`)"
+   "location": "`POST /api/v0/record` (`crates/atuin-server/src/router.rs:131`) → changes data in `checkpoint_offset` (`pool.run`)"
   },
   "Endpoints that change data without an auth check (N)|crates/atuin-server/src/router.rs:134": {
    "check": "Endpoints that change data without an auth check (N)",
    "severity": "High",
    "tier": "hints",
-   "location": "`DELETE /api/v0/store` (`crates/atuin-server/src/router.rs:134`) → changes data in `CodexSession.start` (`self.pool.run`)"
+   "location": "`DELETE /api/v0/store` (`crates/atuin-server/src/router.rs:134`) → changes data in `checkpoint_offset` (`pool.run`)"
   },
   "File or program operations inside loops in N place|crates/atuin-common/res/harnesstools/hermes/__init__.py:144": {
    "check": "File or program operations inside loops in N place",
@@ -662,12 +662,6 @@
    "tier": "findings",
    "location": "`k8s/atuin.yaml:128` hostPath:"
   },
-  "Queries or requests inside loops (N) in N place|crates/atuin-ai/src/resume_tui/worker.rs:154": {
-   "check": "Queries or requests inside loops (N) in N place",
-   "severity": "Medium",
-   "tier": "findings",
-   "location": "`crates/atuin-ai/src/resume_tui/worker.rs:154` transcripts: transcripts calls requests.recv() inside a loop (line 154) — `None => match requests.recv().await {`"
-  },
   "Queries or requests inside loops (N) in N place|crates/atuin-ai/src/resume_tui/worker.rs:159": {
    "check": "Queries or requests inside loops (N) in N place",
    "severity": "Medium",
@@ -685,12 +679,6 @@
    "severity": "Medium",
    "tier": "findings",
    "location": "`crates/atuin-ai/src/resume_tui/worker.rs:191` searches: searches calls requests.try_recv() inside a loop (line 191) — `while let Ok(next) = requests.try_recv() {`"
-  },
-  "Queries or requests inside loops (N) in N place|crates/atuin-ai/src/resume_tui/worker.rs:300": {
-   "check": "Queries or requests inside loops (N) in N place",
-   "severity": "Medium",
-   "tier": "findings",
-   "location": "`crates/atuin-ai/src/resume_tui/worker.rs:300` details: details calls requests.try_recv() inside a loop (line 300) — `match requests.try_recv() {`"
   },
   "Queries or requests inside loops (N) in N place|crates/atuin-ai/src/resume_tui/worker.rs:315": {
    "check": "Queries or requests inside loops (N) in N place",

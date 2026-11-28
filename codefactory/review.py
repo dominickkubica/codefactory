@@ -72,6 +72,7 @@ MIGRATION_FILE = re.compile(r"(?:^|/)(?:db/(?:post_)?migrate|migrations?|alembic
 LOOP_HEAD = re.compile(r"^\s*(?:for|while|loop)\b|\bfor\s*\(|\.(?:forEach|map|each)\b")
 # a loop with nothing to iterate (`while True:`, `while (true)`, `for (;;)`, Go's `for {`, Rust's `loop {`) polls, retries
 # or serves until it's told to stop: its rounds aren't items of a list, so a query in it isn't one per item
+DRAIN = re.compile(r"\.(?:pop|shift|popleft|pop_front|pop_back|dequeue)\s*\(")
 ENDLESS = re.compile(r"^\s*(?:while\s*\(?\s*(?:True|true|1)\s*\)?\s*[:{]?|for\s*\(\s*;\s*;\s*\)|for\s*\{|loop\s*\{)")
 RETRY_HEAD = re.compile(r"\brange\(\s*(?:\w*(?:retr|attempt|tries)\w*|MAX_\w+|\d)\s*\)|\b(?:attempt|retry|tries)\w*\s*<", re.I)
 
@@ -768,8 +769,10 @@ class Review:
                 continue
             if not LOOP_HEAD.search(ln):
                 continue
-            if RETRY_HEAD.search(ln) or ENDLESS.match(ln):
+            if RETRY_HEAD.search(ln):
                 return True
+            if ENDLESS.match(ln):  # (unless each round takes the next item of a list: `id = buffer.pop()`)
+                return not any(DRAIN.search(b) for b in lines[n + 1 : n + 8])
             items = re.search(r"(?:\bin\s*|\bof\s*)([\[(][^\])]*[\])])\s*[:)]|^\s*(\[[^\]]*\])\.forEach\(", ln)
             lit = items and (items.group(1) or items.group(2))
             if lit:
@@ -1343,10 +1346,12 @@ class Review:
                     head = [fh.readline(4000) for _ in range(12)]
             except OSError:
                 head = []
-            text = "".join(head)
+            # (a generated file says so in a comment: a generator's own template string, `"""# This file is
+            # auto-generated…`, is the generator's code, mealie's gen_py_schema_exports.py)
+            notes = "".join(ln for ln in head if ln.lstrip().startswith(("#", "//", "/*", "*", "<!--", "--", ";")))
             web = file.endswith((".js", ".mjs", ".cjs", ".css"))
             seen[file] = bool(
-                GENERATED.search(text) or (web and (BUNDLED.search("".join(head[:8])) or any(len(ln) >= 1000 for ln in head)))
+                GENERATED.search(notes) or (web and (BUNDLED.search("".join(head[:8])) or any(len(ln) >= 1000 for ln in head)))
             )
         return seen[file]
 

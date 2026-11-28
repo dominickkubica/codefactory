@@ -98,12 +98,6 @@
    "tier": "findings",
    "location": "`frontend/src/api/files.ts:192` moveCopy: moveCopy calls resourceAction() inside a loop (line 192), and that reaches fetch() — `promises.push(resourceAction(url, \"PATCH\"));`"
   },
-  "Queries or requests inside loops (N) in N place|http/commands.go:51": {
-   "check": "Queries or requests inside loops (N) in N place",
-   "severity": "Medium",
-   "tier": "findings",
-   "location": "`http/commands.go:51`: top-level code in commands.go calls conn.ReadMessage() inside a loop (line 51) — `_, msg, err := conn.ReadMessage()`"
-  },
   "Raw HTML injected into pages|frontend/src/utils/buttons.ts:42": {
    "check": "Raw HTML injected into pages",
    "severity": "Low",

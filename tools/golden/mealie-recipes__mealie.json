@@ -722,12 +722,6 @@
    "tier": "findings",
    "location": "`dev/code-generation/gen_ts_locales.py:119` CrowdinApi.remove_all_approvals: CrowdinApi.remove_all_approvals calls CrowdinApi._get_all() inside a loop (line 119), and that reaches requests.request() — `for approval in self._get_all(\"/approvals\", fileId=file[\"id\"], languageId=language)`"
   },
-  "Queries or requests inside loops (N) in N place|dev/code-generation/gen_ts_locales.py:99": {
-   "check": "Queries or requests inside loops (N) in N place",
-   "severity": "Medium",
-   "tier": "findings",
-   "location": "`dev/code-generation/gen_ts_locales.py:99` CrowdinApi._get_all: CrowdinApi._get_all calls CrowdinApi._request() inside a loop (line 99), and that reaches requests.request() — `page = self._request(\"GET\", path, limit=500, offset=len(items), **params).json()[\"data\"]`"
-  },
   "Queries or requests inside loops (N) in N place|mealie/alembic/versions/2023-02-21-22.03.19_b04a08da2108_added_shopping_list_label_settings.py:51": {
    "check": "Queries or requests inside loops (N) in N place",
    "severity": "Medium",
@@ -793,12 +787,6 @@
    "severity": "Medium",
    "tier": "findings",
    "location": "`mealie/db/models/recipe/recipe.py:219` RecipeModel.__init__: RecipeModel.__init__ calls RecipeIngredientModel.__init__() inside a loop (line 219), and that reaches scalars() — `RecipeIngredientModel(**ingr, session=session, group_id=self.group_id) for ingr in recipe_ingredient`"
-  },
-  "Queries or requests inside loops (N) in N place|mealie/repos/repository_recipes.py:146": {
-   "check": "Queries or requests inside loops (N) in N place",
-   "severity": "Medium",
-   "tier": "findings",
-   "location": "`mealie/repos/repository_recipes.py:146` RepositoryRecipes.create: RepositoryRecipes.create calls self.session.scalar() inside a loop (line 146) — `exists = self.session.scalar(`"
   },
   "Queries or requests inside loops (N) in N place|mealie/services/event_bus_service/publisher.py:62": {
    "check": "Queries or requests inside loops (N) in N place",

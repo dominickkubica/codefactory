@@ -3692,12 +3692,6 @@
    "tier": "findings",
    "location": "`apps/api/plane/bgtasks/workspace_seed_task.py:419` create_cycles: create_cycles calls Cycle.objects.filter() inside a loop (line 419) — `last_cycle = Cycle.objects.filter(project_id=project_map[project_id]).order_by(\"-end_date\").first()`"
   },
-  "Queries or requests inside loops (N) in N place|apps/api/plane/db/management/commands/copy_issue_comment_to_description.py:22": {
-   "check": "Queries or requests inside loops (N) in N place",
-   "severity": "Medium",
-   "tier": "findings",
-   "location": "`apps/api/plane/db/management/commands/copy_issue_comment_to_description.py:22` Command.handle: Command.handle calls IssueComment.objects.filter() inside a loop (line 22) — `IssueComment.objects.filter(description_id__isnull=True).order_by(\"created_at\")[:batch_size]`"
-  },
   "Queries or requests inside loops (N) in N place|apps/api/plane/db/management/commands/create_dummy_data.py:59": {
    "check": "Queries or requests inside loops (N) in N place",
    "severity": "Medium",
@@ -3709,18 +3703,6 @@
    "severity": "Medium",
    "tier": "findings",
    "location": "`apps/api/plane/utils/url_security.py:186` _fetch_validated_hop: _fetch_validated_hop calls _request_to_ip() inside a loop (line 186), and that reaches requests.Session() — `response = _request_to_ip(`"
-  },
-  "Queries or requests inside loops (N) in N place|apps/api/plane/utils/url_security.py:250": {
-   "check": "Queries or requests inside loops (N) in N place",
-   "severity": "Medium",
-   "tier": "findings",
-   "location": "`apps/api/plane/utils/url_security.py:250` pinned_fetch_following_redirects: pinned_fetch_following_redirects calls _fetch_validated_hop() inside a loop (line 250), and that reaches requests.ConnectionError() — `response, _ = _fetch_validated_hop(`"
-  },
-  "Queries or requests inside loops (N) in N place|apps/api/plane/utils/url_security.py:265": {
-   "check": "Queries or requests inside loops (N) in N place",
-   "severity": "Medium",
-   "tier": "findings",
-   "location": "`apps/api/plane/utils/url_security.py:265` pinned_fetch_following_redirects: pinned_fetch_following_redirects calls requests.TooManyRedirects() inside a loop (line 265) — `raise requests.TooManyRedirects(`"
   },
   "Raw HTML injected into pages|apps/web/hooks/use-parse-editor-content.ts:80": {
    "check": "Raw HTML injected into pages",
