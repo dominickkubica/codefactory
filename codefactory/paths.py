@@ -277,15 +277,17 @@ def write_file(path, text: str) -> None:
 DEV_DIRS = re.compile(
     r"(?:^|/)(?:\.devcontainer|\.codesandbox|\.gitpod|\.oss-scanner|devcontainer|playwright|cypress|e2e|benchmarks?|bench|"
     r"perf|load-?tests?|releasing|docs?|examples?|samples?|demos?|playgrounds?|sandbox|fixtures|integration|dev|"
-    r"development|local|testing|tests?)/",
+    r"development|local|testing|tests?|packaging|tools)/",
     re.I,
 )
 DEV_NAME = re.compile(r"(?:^|[._-])(?:dev|devel|development|local|test|tests|testing|ci|e2e|playwright|cypress|override|"
-                      r"example|sample|demo|debug|docs|bench|benchmark|buildx?|builder)(?:[._-]|$)", re.I)  # fmt: skip
+                      r"example|sample|demo|debug|docs|bench|benchmark|buildx?|builder|preview|toolchain)(?:[._-]|$)",
+                      re.I)  # fmt: skip
 
 
 def is_dev_setup(path: str) -> bool:
-    """A Dockerfile or compose file for developing, testing or demonstrating, not for running the product."""
+    """A Dockerfile or compose file for developing, testing or demonstrating, not for running the product: also a pull
+    request's preview image, a toolchain image, one that builds packages (packaging/) or a tool (tools/), round 10."""
     path = path.replace("\\", "/")
     name = path.rsplit("/", 1)[-1]
     return (

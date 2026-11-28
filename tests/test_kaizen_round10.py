@@ -118,5 +118,21 @@ class FixedShellTest(unittest.TestCase):
         self.assertEqual([2, 3], [e.line for e in scan_sources(repo({"tag.js": src}), ["tag.js"])["shell"].hits])
 
 
+class ShippedImageTest(unittest.TestCase):
+    def test_images_that_dont_ship(self):
+        from codefactory.paths import is_dev_setup
+
+        for path in ("docker/LTS/ee/ee-preview.Dockerfile", "backend/Dockerfile.fips-toolchain", "packaging/rpm/Dockerfile",
+                     "tools/migrators/Dockerfile"):  # fmt: skip
+            self.assertTrue(is_dev_setup(path), path)
+
+    def test_images_that_do(self):
+        from codefactory.paths import is_dev_setup
+
+        for path in ("Dockerfile", "docker/client.Dockerfile", "services/payment/pod-payment/Dockerfile", "prod.Dockerfile",
+                     "infra/docker/Dockerfile", "packages/server/Dockerfile"):  # fmt: skip
+            self.assertFalse(is_dev_setup(path), path)
+
+
 if __name__ == "__main__":
     unittest.main()
