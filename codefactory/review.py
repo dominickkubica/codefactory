@@ -19,7 +19,7 @@ from .apple import scan as apple_scan
 from .audit import current_secrets
 from .audit import scan as audit_scan
 from .brief import View
-from .checks import CI_NAMES, scan_repo, scan_sources, source_files, test_reach
+from .checks import BUNDLED, CI_NAMES, GENERATED, scan_repo, scan_sources, source_files, test_reach
 from .config import load_config
 from .coverage import measured
 from .e2e import JS, pages_reached
@@ -69,9 +69,11 @@ class Finding:
 
 
 MIGRATION_FILE = re.compile(r"(?:^|/)(?:db/(?:post_)?migrate|migrations?|alembic/versions)/")
-LOOP_HEAD = re.compile(r"^\s*(?:for|while)\b|\bfor\s*\(|\.(?:forEach|map|each)\b")
+LOOP_HEAD = re.compile(r"^\s*(?:for|while|loop)\b|\bfor\s*\(|\.(?:forEach|map|each)\b")
+# a loop with nothing to iterate (`while True:`, `while (true)`, `for (;;)`, Go's `for {`, Rust's `loop {`) polls, retries
+# or serves until it's told to stop: its rounds aren't items of a list, so a query in it isn't one per item
+ENDLESS = re.compile(r"^\s*(?:while\s*\(?\s*(?:True|true|1)\s*\)?\s*[:{]?|for\s*\(\s*;\s*;\s*\)|for\s*\{|loop\s*\{)")
 RETRY_HEAD = re.compile(r"\brange\(\s*(?:\w*(?:retr|attempt|tries)\w*|MAX_\w+|\d)\s*\)|\b(?:attempt|retry|tries)\w*\s*<", re.I)
-SLEEP = re.compile(r"\b(?:time\.sleep|asyncio\.sleep|sleep|setTimeout|backoff|Thread\.sleep)\b")
 
 
 def _ev(items, n: int = 6) -> tuple[list[str], int]:
@@ -766,8 +768,7 @@ class Review:
                 continue
             if not LOOP_HEAD.search(ln):
                 continue
-            body = "\n".join(lines[n : n + 25])
-            if RETRY_HEAD.search(ln) or (re.search(r"while\s*\(?\s*(?:True|true|1)\b", ln) and SLEEP.search(body)):
+            if RETRY_HEAD.search(ln) or ENDLESS.match(ln):
                 return True
             items = re.search(r"(?:\bin\s*|\bof\s*)([\[(][^\])]*[\])])\s*[:)]|^\s*(\[[^\]]*\])\.forEach\(", ln)
             lit = items and (items.group(1) or items.group(2))
@@ -948,7 +949,7 @@ class Review:
                 more,
             )
         reads = [f for f in self.by_kind["io_in_loop"]
-                 if f["severity"] == "warn" and not self._script(f) and not self._bounded_loop(f)]  # fmt: skip
+                 if f["severity"] == "warn" and not self._not_product(f) and not self._bounded_loop(f)]  # fmt: skip
         if reads:
             self.add(
                 f"Queries or requests inside loops (N+1) in {_n(len(reads), 'place')}",
@@ -961,7 +962,7 @@ class Review:
                 _effort(len(reads), len(reads)),
                 max(0, len(reads) - self.n(6)),
             )
-        product = [f for f in self.by_kind["io_in_loop"] if not self._script(f) and not is_test(self._file(f))]
+        product = [f for f in self.by_kind["io_in_loop"] if not self._not_product(f) and not is_test(self._file(f))]
         writes = [f for f in product if f.get("detail") == "write"]  # loops that can grow; fixed ones are fine as is
         files = [f for f in product if f.get("detail") in ("file", "process")]
         if writes:
@@ -1090,7 +1091,8 @@ class Review:
         # a trait impl, a framework hook are called through the base type), never reported as dead
         # (not someone else's code copied in, a vendored library's API; nor a Rust test, which the harness calls)
         unused = [f for f in self.by_kind["unused"] if f["severity"] != "info" and not is_test(self._file(f))
-                  and not is_vendored(self._file(f)) and not self._rust_test(self._file(f), f.get("line") or 0)]  # fmt: skip
+                  and not self._not_written_here(self._file(f))
+                  and not self._rust_test(self._file(f), f.get("line") or 0)]  # fmt: skip
         if unused:
             self.add(
                 f"Unused code ({_n(len(unused), 'function')})",
@@ -1106,7 +1108,7 @@ class Review:
         # a loop over a handful of UI items or a fixed table costs nothing, and listing 50 of them hides the few
         # that matter
         loads = self._loads_data()
-        scans = [f for f in self.by_kind["quadratic_scan"] if not self._script(f) and f["target"] in loads]
+        scans = [f for f in self.by_kind["quadratic_scan"] if not self._not_product(f) and f["target"] in loads]
         if scans:
             self.add(
                 f"Array searches inside loops over loaded data ({len(scans)})",
@@ -1319,10 +1321,34 @@ class Review:
         fn = self.v.fn.get(flag["target"])
         return fn["file"] if fn else flag["target"]
 
-    def _script(self, flag: dict) -> bool:
-        fn = self.v.fn.get(flag["target"])  # (a Rust test written next to the code counts as test code too)
-        file = self._file(flag)  # (a bundler's output is the build's code, not the project's)
-        return is_script(file) or BUILD_OUTPUT.search(file) is not None or bool(fn and self._rust_test(fn["file"], fn["line"]))
+    def _not_product(self, flag: dict) -> bool:
+        """Code whose loops aren't the product's to fix: a script, a build's output, a Rust test written next to the
+        code, or code nobody here wrote (see _not_written_here)."""
+        fn = self.v.fn.get(flag["target"])
+        file = self._file(flag)
+        return (is_script(file) or BUILD_OUTPUT.search(file) is not None or self._not_written_here(file)
+                or bool(fn and self._rust_test(fn["file"], fn["line"])))  # fmt: skip
+
+    def _not_written_here(self, file: str) -> bool:
+        """Another project's code kept here, or a generator's: a vendored folder; a bundled library under its own
+        license banner (pdf.js's worker in static/, `@licstart`); a minified file (Monaco's worker in public/vs/);
+        a generated file's header ("auto generated by OpenAPI Generator … Do not edit"). Its loops and dead ends are
+        fixed upstream, if anywhere (round 9: TandoorRecipes, dify, open-webui, sonic-pi)."""
+        if is_vendored(file):
+            return True
+        seen = self.__dict__.setdefault("_written_elsewhere", {})
+        if file not in seen:
+            try:
+                with open(self.root / file, encoding="utf-8", errors="replace") as fh:
+                    head = [fh.readline(4000) for _ in range(12)]
+            except OSError:
+                head = []
+            text = "".join(head)
+            web = file.endswith((".js", ".mjs", ".cjs", ".css"))
+            seen[file] = bool(
+                GENERATED.search(text) or (web and (BUNDLED.search("".join(head[:8])) or any(len(ln) >= 1000 for ln in head)))
+            )
+        return seen[file]
 
     def _tracked(self, names: list[str]) -> list[str]:
         if not names:

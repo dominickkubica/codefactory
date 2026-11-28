@@ -1176,7 +1176,8 @@ PUBLIC_ENV = r"(?i)(?:VITE_|NEXT_PUBLIC_|REACT_APP_|EXPO_PUBLIC_|GATSBY_|NUXT_PU
 # (`webpackJsonp`, `__webpack_require__`), or the version banner a library's build keeps (`/*! Vue.js v2.7.14`,
 # `@license React v16.13.1`). A project's own copyright header has no version number.
 BUNDLED = re.compile(
-    r"(?m)webpackJsonp|__webpack_require__|webpackBootstrap|^/\*{6}/|"
+    # (`@licstart`: the license notice LibreJS asks bundled JavaScript to open with, pdf.js's worker among them)
+    r"(?m)webpackJsonp|__webpack_require__|webpackBootstrap|^/\*{6}/|@licstart\b|"
     r"^\s*(?:/\*!|\*|/\*\*?)\s*(?:@license\s+)?[A-Za-z][\w.@/ -]{1,40}?\s+(?:v\d+\.\d+(?:\.\d+)?|\d+\.\d+\.\d+)\b"
     r"(?=[\s\S]*(?:/\*!|@license|\(c\)|Copyright|Licen[cs]e))"
 )
