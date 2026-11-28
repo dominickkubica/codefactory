@@ -28,7 +28,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
-from corpus import checkout, kill_group, share_memory  # noqa: E402
+from corpus import checkout, guarded, kill_group, share_memory  # noqa: E402
 
 HERE = ROOT / "tools" / "speed"
 BASELINE = HERE / "baseline.json"
@@ -185,4 +185,4 @@ def main(argv: list[str] | None = None) -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(guarded(main))

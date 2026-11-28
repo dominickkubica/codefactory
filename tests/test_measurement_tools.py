@@ -1,14 +1,19 @@
 """The measurement tools measure the code they're told to: tools/corpus.py's export_with, and phase timings."""
 
+import contextlib
+import io
 import os
+import subprocess
 import sys
 import tempfile
 import time
 import unittest
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
+import corpus  # noqa: E402
 
 
 class ExportWithTest(unittest.TestCase):
@@ -93,3 +98,34 @@ class TimingTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class RoomTest(unittest.TestCase):
+    """A run checks for disk and memory before it starts and before each analysis, and stops at once, saying why, when
+    the machine runs out: a full disk failed 47 repositories one by one in round 10's gate."""
+
+    def test_below_the_floor_stops_the_run(self):
+        with mock.patch.object(corpus, "room", return_value=(2.0, 8.0)), self.assertRaises(corpus.OutOfRoom) as e:
+            corpus.ensure_room("the test")
+        self.assertIn("2.0 GB free on disk", str(e.exception))
+        with mock.patch.object(corpus, "room", return_value=(50.0, 8.0)):
+            corpus.ensure_room("the test")  # (room enough: nothing raised)
+
+    def test_a_failure_for_want_of_room_is_told_apart(self):
+        def done(rc, err):
+            return subprocess.CompletedProcess([], rc, "", err)
+
+        self.assertTrue(corpus.out_of_room(done(1, "OSError: [Errno 28] No space left on device")))
+        self.assertTrue(corpus.out_of_room(done(-9, "")))  # (the kernel's OOM killer)
+        self.assertTrue(corpus.out_of_room(done(1, "FATAL ERROR: Reached heap limit ... JavaScript heap out of memory")))
+        self.assertFalse(corpus.out_of_room(done(1, "SyntaxError: invalid syntax")))
+        self.assertFalse(corpus.out_of_room(done(0, "No space left on device")))
+
+    def test_a_tool_stops_with_the_reason(self):
+        def main():
+            raise corpus.OutOfRoom("analyzing x: 1.0 GB free on disk")
+
+        err = io.StringIO()
+        with mock.patch.object(corpus, "room", return_value=(50.0, 8.0)), contextlib.redirect_stderr(err):
+            self.assertEqual(3, corpus.guarded(main))
+        self.assertIn("STOPPED, out of room", err.getvalue())

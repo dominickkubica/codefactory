@@ -104,6 +104,9 @@ through.
     every measurement; one was noted and passed over for weeks while two repositories ran a machine out of memory on
     compiled bundles. Every phase is timed (`CODEFACTORY_TIMINGS=1`; `tools/speed.py`); a timeout or a run over its
     budget is investigated and fixed before other work, and the gate fails on a speed regression.
+    The machine's limits are part of this: corpus tools check disk and memory before they start and before each
+    analysis and stop at once, saying why, when either runs low (a full disk failed 47 repositories one by one
+    before); a long run is watched to its end (`tools/watch.py`), not checked on when someone asks.
 
 ## Standards
 

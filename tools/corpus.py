@@ -47,6 +47,56 @@ prof.write_text(json.dumps({**review.profile.to_dict(), "timings": report()}, in
 """
 
 
+# The room a run needs, checked before it starts and before each analysis: a full disk failed 47 repositories one by
+# one, each with "No space left on device", and was only noticed at the end (round 10's gate)
+MIN_DISK_GB = float(os.environ.get("CODEFACTORY_MIN_DISK_GB", 8))
+MIN_MEM_GB = float(os.environ.get("CODEFACTORY_MIN_MEM_GB", 1.5))
+OUT_OF_ROOM = ("No space left on device", "ENOSPC", "Disk quota exceeded", "MemoryError", "heap out of memory",
+               "Cannot allocate memory")  # fmt: skip
+
+
+class OutOfRoom(RuntimeError):
+    """The machine, not the code: a run stops at once, says why, and nothing it produced counts."""
+
+
+def room() -> tuple[float, float]:
+    """(GB free on the disk holding the corpus, GB of memory available)."""
+    import shutil
+
+    CACHE.mkdir(parents=True, exist_ok=True)
+    disk = shutil.disk_usage(CACHE).free / 1e9
+    mem = float("inf")
+    try:
+        for line in Path("/proc/meminfo").read_text().splitlines():
+            if line.startswith("MemAvailable:"):
+                mem = int(line.split()[1]) / 1e6
+    except OSError:
+        pass
+    return disk, mem
+
+
+def ensure_room(what: str = "the run") -> None:
+    disk, mem = room()
+    if disk < MIN_DISK_GB or mem < MIN_MEM_GB:
+        raise OutOfRoom(f"{what}: {disk:.1f} GB free on disk (needs {MIN_DISK_GB:g}), {mem:.1f} GB of memory available "
+                        f"(needs {MIN_MEM_GB:g}). Free some (old exports, .codefactory caches) and run it again.")  # fmt: skip
+
+
+def out_of_room(done: subprocess.CompletedProcess) -> bool:
+    """Whether a failed analysis failed for want of disk or memory (killed by the kernel's OOM killer: SIGKILL)."""
+    return done.returncode != 0 and (done.returncode == -9 or any(m in (done.stderr or "") for m in OUT_OF_ROOM))
+
+
+def guarded(main) -> int:
+    """Run a tool's main: checked for room first, and stopped with the reason (exit 3) when the machine runs out."""
+    try:
+        ensure_room("starting")
+        return main()
+    except OutOfRoom as e:
+        print(f"\nSTOPPED, out of room: {e}", file=sys.stderr, flush=True)
+        return 3
+
+
 def export_with(code: Path, repo_path: Path, out: Path, prof: Path, timeout: float | None = LIMIT) -> subprocess.CompletedProcess:
     """`EXPORT` with the codefactory at `code` (a worktree of some commit, or this checkout), and only that one: run
     from an empty folder, since `python -c` puts the current folder first on the path, ahead of PYTHONPATH (heldout.py
@@ -55,6 +105,7 @@ def export_with(code: Path, repo_path: Path, out: Path, prof: Path, timeout: flo
 
     check = (f"import codefactory, pathlib; assert pathlib.Path(codefactory.__file__).resolve().is_relative_to("
              f"{str(Path(code).resolve())!r}), codefactory.__file__\n")  # fmt: skip
+    ensure_room(f"analyzing {repo_path.name}")
     env = {**os.environ, "PYTHONPATH": str(code)}
     with tempfile.TemporaryDirectory() as empty:
         # its own process group, so a timeout ends the TypeScript analyzer's Node processes too: killing only Python
@@ -67,7 +118,12 @@ def export_with(code: Path, repo_path: Path, out: Path, prof: Path, timeout: flo
         except subprocess.TimeoutExpired:
             kill_group(proc)
             raise
-        return subprocess.CompletedProcess(proc.args, proc.returncode, stdout, stderr)
+        done = subprocess.CompletedProcess(proc.args, proc.returncode, stdout, stderr)
+    if out_of_room(done):
+        disk, mem = room()
+        raise OutOfRoom(f"{repo_path.name} failed for want of room ({disk:.1f} GB disk, {mem:.1f} GB memory free): "
+                        + (stderr or "killed").strip().splitlines()[-1][:200])  # fmt: skip
+    return done
 
 
 def kill_group(proc: subprocess.Popen) -> None:
@@ -254,4 +310,4 @@ def main(argv: list[str] | None = None) -> int:
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    raise SystemExit(guarded(main))

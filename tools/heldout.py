@@ -28,7 +28,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
-from corpus import CACHE, HERE, checkout, export_with, share_memory  # noqa: E402
+from corpus import CACHE, HERE, checkout, export_with, guarded, share_memory  # noqa: E402
 from precision import MECHANICAL, VULNERABLE_BY_DESIGN, check_of, key, load, save, stable, wilson  # noqa: E402
 
 LIMIT = 900
@@ -206,4 +206,4 @@ def main(argv: list[str] | None = None) -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(guarded(main))
