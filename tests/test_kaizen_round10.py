@@ -134,5 +134,15 @@ class ShippedImageTest(unittest.TestCase):
             self.assertFalse(is_dev_setup(path), path)
 
 
+class MinifiedSourceTest(unittest.TestCase):
+    def test_a_minified_library_is_not_checked_like_the_projects_code(self):
+        src = "(function(){" + "var a=1;" * 150 + "try{f()}catch(e){}" + "})();\n"
+        self.assertEqual([], scan_sources(repo({"static/js/webfont.js": src}), ["static/js/webfont.js"])["swallowed"].hits)
+
+    def test_the_projects_own_code_still_is(self):
+        src = "export function load() {\n  try {\n    f()\n  } catch (e) {}\n}\n"
+        self.assertTrue(scan_sources(repo({"src/load.js": src}), ["src/load.js"])["swallowed"].hits)
+
+
 if __name__ == "__main__":
     unittest.main()

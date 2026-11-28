@@ -1050,7 +1050,9 @@ def _scan(root: Path, files: list[str]) -> dict[str, Check]:
         test = (is_test(fid) or is_doc_sample(fid) or is_sample_code(fid)
                 or STORIES.search(fid) is not None  # Storybook stories: demo props, not the product's data
                 or GENERATED.search("\n".join(lines[:12])) is not None
-                or (fid.endswith((".js", ".mjs", ".cjs")) and BUNDLED.search("\n".join(lines[:6])) is not None))  # fmt: skip
+                or (fid.endswith((".js", ".mjs", ".cjs")) and BUNDLED.search("\n".join(lines[:6])) is not None)
+                # minified: nobody wrote it this way (writefreely's static/js/webfont.js, a whole library on one line)
+                or (fid.endswith((".js", ".mjs", ".cjs")) and any(len(ln) >= 1000 for ln in lines[:12])))  # fmt: skip
         marks = [parse_mark(m.group(2))[0] for ln in lines if (m := MARK.search(ln)) and m.group(1)]
         file_kinds = set().union(*marks) if marks and all(marks) else (set() if marks else None)
 
