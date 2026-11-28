@@ -3,6 +3,21 @@
 All notable changes. Versions follow [semantic versioning](https://semver.org); before 1.0, minor versions may
 change command-line output.
 
+## 0.25.0 · 2026-11-28
+
+No more timeouts on the largest projects, and fewer wrong loop findings in Java and Kotlin code.
+
+- **Large TypeScript projects in two halves** when memory allows (sized by what each half was measured to use): twenty,
+  a 134 MB monorepo, 441 s → 180 s; dify 231 s → 104 s; ToolJet 139 s → 62 s. The graph is the same as one run's.
+- **Library imports aren't the project's folders** (Java, Kotlin, Scala, C#): `import org.junit.jupiter.api.Tag` was
+  linked to whatever file the project keeps in an `api/` folder, so ordinary `list.stream()` calls were taken for
+  that file's methods. Most of kestra's wrong "inside loops" findings came from this.
+- **A write is a word, not letters inside one**: `getInputStream()` held "put" and was called a write; `WriteMessage`,
+  `bulk_update` and `bulk_create` still are. kestra: 37 "writes inside loops" → 11.
+- Two functions sharing an id no longer show a call to themselves.
+- Tools: the gate re-checks alone a repository that lost findings beside others, lists losses that were right only by
+  accident with why, and keys its cache by the analyzer's code; speed budgets scale with the source size.
+
 ## 0.24.0 · 2026-11-28
 
 Two held-out rounds of fixes measured on 60 repositories nobody tuned against (counted precision about 68% → 70%,
