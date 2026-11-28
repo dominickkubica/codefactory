@@ -67,7 +67,9 @@ PATTERNS: dict[str, list[re.Pattern]] = {
         ),
     ],
     "eval": [
-        re.compile(r"(?<![\w.>])eval\s*\("),  # not a method (`$redis->eval(` runs a Lua script on Redis)
+        # not a method (`$redis->eval(` runs a Lua script on Redis), nor Puppeteer's and Playwright's `page.$eval(sel,
+        # fn)` / `$$eval`, which run a function on the page's elements (round 10: 50 in one ArchiveBox helper)
+        re.compile(r"(?<![\w.>$])eval\s*\("),
         re.compile(r"\bnew\s+Function\s*\("),
         re.compile(r"(?<![\w.])exec\s*\(\s*[^)]"),
         re.compile(r"\bpickle\.loads?\s*\("),

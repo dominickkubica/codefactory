@@ -9,6 +9,7 @@
 
 import unittest
 
+from codefactory.checks import scan_sources
 from codefactory.review import Review
 from tests.test_large_repo import repo
 
@@ -81,6 +82,20 @@ class ThirdPartyTest(unittest.TestCase):
         # (a license comment of the project's own, with no library name and version or @licstart, isn't a banner)
         own = "// Copyright 2025 Us. Licensed under MIT.\n" + self.LOOP
         self.assertFalse(self.not_product({"src/own.js": own}, "src/own.js"))
+
+
+class BrowserEvalTest(unittest.TestCase):
+    def test_puppeteer_and_playwright_eval_are_not_eval(self):
+        src = ("const t = await page.$eval('#title', el => el.textContent);\n"
+               "const all = await page.$$eval('a', els => els.map(e => e.href));\n"
+               "const n = await row.$eval('.count', el => Number(el.textContent));\n")  # fmt: skip
+        root = repo({"scrape.js": src})
+        self.assertEqual([], scan_sources(root, ["scrape.js"])["eval"].hits)
+
+    def test_eval_itself_still_is(self):
+        src = "function run(code) {\n  return eval(code);\n}\n"
+        root = repo({"run.js": src})
+        self.assertEqual([2], [e.line for e in scan_sources(root, ["run.js"])["eval"].hits])
 
 
 if __name__ == "__main__":
