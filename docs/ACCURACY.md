@@ -271,6 +271,23 @@ overstate the gain). The checks that hold up on unfamiliar code: network timeout
 queries inside loops (6 of 12), unused and untested code (15 of 24), containers running as root (7 of 12), and among
 the hints endpoints without an auth check (0 of 12), data flow (0 of 12) and plain-HTTP URLs (1 of 12).
 
+### Round 10: loops that iterate nothing, code not written here, Puppeteer, containers that don't ship
+
+Thirty more repositories (`# Round 10`: Python, Ruby, PHP, Go, Rust, Java, Kotlin, C#, Swift, TypeScript, Elixir),
+frozen with 0.25.0 (which already held round 9's kestra fixes) before the round's fixes, which came from rounds 6-9:
+a loop with nothing to iterate (`while True`, Go's `for {`, Rust's `loop {`, `for (;;)`) polls or retries, unless
+each round takes the next item of a list (`buffer.pop()`); loop and unused findings skip code not written here
+(vendored, a bundled library under its license banner or `@licstart`, minified, a generated file's header comment);
+Puppeteer's and Playwright's `page.$eval` isn't `eval`; `child_process.exec` of one plain literal runs only what's
+written; pull-request preview, toolchain, packaging and `tools/` images don't ship; minified JavaScript is checked
+like generated code. Six reviewers labeled 339 locations drawn from both versions, blind.
+
+Counted precision went from **53% to 54%** (weighted by locations reported; 62% to 65% as sampled). The changes were
+narrow and right where they touched: code execution 7 of 12 → 7 of 7 (the Puppeteer calls), queries inside loops
+7 of 12 → 7 of 10, containers 5 of 12 → 5 of 10, and nothing that was right went missing. These thirty repositories
+score lower than rounds 8-9's (about 70%) because two checks with the most locations are weak on them: unused code
+(5 of 12 right, 1,019 locations) and queries inside loops (858). Those are round 11's targets.
+
 ### Round 9: loops in seven languages, unused code, containers
 
 Thirty more repositories (`# Round 9`), frozen before the round's fixes and measured the same way, 29 compared
@@ -383,6 +400,20 @@ the reader. Per check:
 | Module-level mutable state | the module-level value is reassigned or mutated after import | it's never changed after it's set up, or it's a type or constant |
 | Import loops | every edge of the loop is an import that runs when the module loads | an edge is type-only (`import type`, `TYPE_CHECKING`) or inside a function, or the loop doesn't exist |
 | Unused code | nothing calls or refers to the function | it's called, exported as public API of a library, invoked by a framework (route, hook, override, decorator, reflection) or used by a test |
+
+Settled after round 10, before round 11 is labeled (raised by round 10's labelers):
+
+- **A number in a shell command** (a pid, a parsed integer): wrong, as in SQL. It can't carry shell syntax.
+- **Example and documentation code that logs or stores a hard-coded sample name** ("Daisy" in a snippet): wrong for
+  personal data; the value isn't anyone's. A real user's value reaching a log in a docs example is still right.
+- **A client secret built into a publicly distributed app** (a mobile app's OAuth client credentials): a public client
+  key, so wrong for committed credentials.
+- **A development base image that the shipped image builds on** without switching user: right for the shipped image.
+- **Reading a set of files one by one** in a loop: right when the count comes from data; the check asks whether the
+  work could be grouped, and many small reads usually can be (cached, batched, or read once).
+- **Dependency loops in PHP**: right when the classes reference each other, as for Java, Kotlin and C#.
+- Third-party scripts without integrity hashes: right when the page loads the script from another origin without
+  `integrity`. Tokens in unencrypted storage: right when a session token or password is written to it.
 
 Settled after round 8, before round 9 was labeled (labelers asked; the answer applies from round 9 on):
 
