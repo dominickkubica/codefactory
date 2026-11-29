@@ -30,6 +30,15 @@ class NamedInAStringTest(unittest.TestCase):
         self.assertIn("resource_view_list", found)
         self.assertNotIn("resource_view_purge", found)
 
+    @unittest.skipUnless(available(), 'needs pip install "codefactory[languages]"')
+    def test_a_string_names_no_rust_function(self):
+        files = {  # rv: tests/round_trip.rs load_fixture("simple_spec") names a fixture; benches has fn simple_spec
+            "benches/bench_parser.rs": "fn load_fixture(name: &str) -> String {\n    std::fs::read_to_string(name).unwrap()\n}\n\n"
+                                       "fn simple_spec() {\n    load_fixture(\"x\");\n}\n",
+            "tests/round_trip.rs": "#[test]\nfn round_trips() {\n    let y = std::fs::read_to_string(\"simple_spec\").unwrap();\n}\n",
+        }  # fmt: skip
+        self.assertNotIn("simple_spec", reached(files))
+
 
 @unittest.skipUnless(available(), 'needs pip install "codefactory[languages]"')
 class RustInlineTestsTest(unittest.TestCase):

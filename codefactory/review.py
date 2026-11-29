@@ -291,6 +291,7 @@ TEST_PATH = re.compile(r"""["'`]((?:\.{0,2}/)?[\w.-]+(?:/[\w.-]+)*\.(?:py|rb|php
 RUNNER_CONFIG = re.compile(
     r"(?:^|/)[\w-]+\.config\.[cm]?[jt]s$|(?:^|/)(?:pytest\.ini|tox\.ini|setup\.cfg|phpunit\.xml(?:\.dist)?)$"
 )
+STATIC_SRC = (".rs", ".go", ".c", ".h", ".cc", ".cpp", ".hpp", ".swift")
 LOADS = re.compile(r"(?:\bfrom|\bimport|\brequire(?:_once)?|\binclude(?:_once)?|(?:[Mm]ock|Actual))\s*\(?\s*$")
 
 
@@ -407,6 +408,7 @@ class Review:
         # through a data provider)
         called: dict[str, set[str]] = defaultdict(set)  # name -> the test files calling it
         plain: dict[str, set[str]] = defaultdict(set)
+        quoted: dict[str, set[str]] = defaultdict(set)  # (names in strings)
         for rel, text in zip(read, texts, strict=True):
             for name in set(re.findall(r"(?:\.|->|::)(\w+)\s*\(", text)):
                 called[name].add(rel)
@@ -418,7 +420,7 @@ class Review:
             # …or names in a string, for a framework to dispatch: ckan's call_action("resource_view_list"), a task name
             for name in set(re.findall(r"""["']([A-Za-z_]\w{7,})["']""", text)):
                 if "_" in name.strip("_") or re.search(r"[a-z][A-Z]", name):
-                    plain[name].add(rel)
+                    quoted[name].add(rel)
         by: dict[str, set[str]] = defaultdict(set)
         # a method a test calls by name, in any language: through a mixin, a base class or `self.session.delete()`, the
         # call graph can't tell which class's method runs, and "no test reaches it" was wrong for most of these
@@ -465,8 +467,11 @@ class Review:
                 by[fid] |= {t for t in tested_stems[s] if f["file"] in imports.get(t, ()) or not imports.get(t)}
 
             name = f["name"]  # a function by its name (`crud.create_item(…)`), unless the test calls a namesake
-            if f["kind"] == "function" and (name in plain or (name in called and len(name) >= 8)):
-                tests = plain.get(name, set()) | (called.get(name, set()) if len(name) >= 8 else set())
+            # (a name in a string runs only where the language looks functions up by name at run time: not in Rust,
+            # Go, C, C++ or Swift, where rv's load_fixture("simple_spec") names a fixture, not the bench fn)
+            said = quoted.get(name, set()) if not f["file"].endswith(STATIC_SRC) else set()
+            if f["kind"] == "function" and (name in plain or said or (name in called and len(name) >= 8)):
+                tests = plain.get(name, set()) | said | (called.get(name, set()) if len(name) >= 8 else set())
                 by[fid] |= {t for t in tests if fid in linked[t] or name not in resolved.get(t, ())}
         # a page a browser test opens by URL (Playwright, Puppeteer, Cypress): its code and what it renders run
         out |= pages_reached(self.root, self.g, self.v.fn, js)

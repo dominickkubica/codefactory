@@ -271,6 +271,25 @@ overstate the gain). The checks that hold up on unfamiliar code: network timeout
 queries inside loops (6 of 12), unused and untested code (15 of 24), containers running as root (7 of 12), and among
 the hints endpoints without an auth check (0 of 12), data flow (0 of 12) and plain-HTTP URLs (1 of 12).
 
+### Round 12: test reach, measured where nobody tuned it
+
+Thirty more repositories (`# Round 12`), frozen with main before the round's work, which went to one check:
+important code no test reaches, 55 of its 112 wrong labels in rounds 1-11 being tests that run code the call graph
+doesn't link. The fixes: a function name a test passes in a string for a framework to dispatch (ckan's
+`call_action("…")`); Rust tests written next to the code; `__testfixtures__` and `__fixtures__` as test material;
+Laravel routes a test requests by name; Django and DRF `clean_*` / `validate_*` hooks of a form or serializer tests
+use; a source file a test runs by its path (not one it imports, mocks or lists in a runner's coverage config). Six
+reviewers labeled 240 locations, blind.
+
+The check went from **6 of 12 to 5 of 11** right; overall counted precision 53% to 52% weighted (69% as sampled,
+both). On these repositories it was already right half the time (round 11's 3 of 12 was the low end of a small
+sample), and the fixes moved 16 of its 426 locations. The one labeled location they lost was right: rv's test calls
+`load_fixture("simple_spec")`, and the string was read as the name of a benchmark function `simple_spec`. Rust, Go,
+C, C++ and Swift can't call a function named in a string, so names in strings no longer count for them (from this
+round's labels, so measured on the next). The six it still gets wrong are reached in ways a name or a path doesn't
+show: a test parametrized over module names (typer's docs examples), Django signal handlers, a view that a test
+posts to, Alembic's dispatch by operation class, a store an end-to-end test loads through the UI.
+
 ### Round 11: no gain, and where the rest of the error is
 
 Thirty more repositories (`# Round 11`), frozen with main before the round's fixes, which came from round 10's
