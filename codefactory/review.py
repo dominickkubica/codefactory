@@ -29,6 +29,7 @@ from .plan import make_plan
 from .privacy import scan as privacy_scan
 from .profile import detect as detect_profile
 from .profile import markdown as profile_markdown
+from .registrations import imported_by_name, registered
 from .security import SINK_KINDS, function_at, surface, writes
 from .timing import phase
 
@@ -292,6 +293,7 @@ RUNNER_CONFIG = re.compile(
     r"(?:^|/)[\w-]+\.config\.[cm]?[jt]s$|(?:^|/)(?:pytest\.ini|tox\.ini|setup\.cfg|phpunit\.xml(?:\.dist)?)$"
 )
 STATIC_SRC = (".rs", ".go", ".c", ".h", ".cc", ".cpp", ".hpp", ".swift")
+REGISTRATION_HINT = re.compile(r"getattr\(\s*self|\bthis\[|\.connect\(|@receiver|implementation_for|\.register\(|dispatch_for")
 LOADS = re.compile(r"(?:\bfrom|\bimport|\brequire(?:_once)?|\binclude(?:_once)?|(?:[Mm]ock|Actual))\s*\(?\s*$")
 
 
@@ -333,6 +335,7 @@ class Review:
         with phase("review.test_reach"):
             static = set(g["tests"]["reached"]) if g.get("tests") else test_reach(self.v, self._tested_unlinked())
             static |= self._hooks_reached(static)
+            static |= self._registered(static)
         self.coverage = measured(root, g["functions"])
         if self.coverage:  # what ran, where the report knows; the static estimate for files it doesn't cover
             seen = self.coverage.seen
@@ -480,9 +483,38 @@ class Review:
         # a Laravel route a test requests by name: route('accounts.show') -> the controller's show
         out |= self._laravel_named(set(re.findall(r"""\broute\(\s*["']([\w.-]+)["']""", blob)))
         self._test_blob = blob
+        # a module a test imports by a name it builds (importlib.import_module(f"docs_src.x.{param}"))
+        out |= imported_by_name(self.v.fn, texts)
         # migrations: a test run builds its database by applying them (pytest-django, Rails, Laravel)
         out |= {fid for fid, f in self.v.fn.items() if re.search(r"(?:^|/)(?:migrations|db/migrate)/", f["file"])}
         return {fid: set() for fid in out} | {fid: tests for fid, tests in by.items() if tests and fid not in out}
+
+    def _registered(self, reached: set[str]) -> set[str]:
+        """What tests reach through registrations (registrations.py), followed until nothing new turns up: a handler
+        found by `getattr(self, "handle_%s")` can save a model whose signal handler then runs."""
+        blob = getattr(self, "_test_blob", "")
+        if not blob:
+            return set()
+        texts = {}
+        for f in self.g["files"]:
+            rel = f["id"]
+            if is_test(rel) or not rel.endswith((".py", ".js", ".mjs", ".ts", ".tsx", ".jsx")) or is_vendored(rel):
+                continue
+            try:
+                text = (self.root / rel).read_text(encoding="utf-8", errors="replace")[:2_000_000]
+            except OSError:
+                continue
+            if REGISTRATION_HINT.search(text):
+                texts[rel] = text
+        if not texts:
+            return set()
+        found: set[str] = set()
+        for _ in range(4):
+            new = registered(self.root, self.v.fn, reached | found, blob, texts) - reached - found
+            if not new:
+                break
+            found |= test_reach(self.v, new) - reached
+        return found
 
     def _hooks_reached(self, reached: set[str]) -> set[str]:
         """Validation hooks a framework runs whenever their class is used: Django forms' `clean` / `clean_<field>`,
