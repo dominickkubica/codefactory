@@ -32,6 +32,18 @@ class DottedPathTest(unittest.TestCase):
         self.assertIn("leftover", found)
 
 
+class ReexportTest(unittest.TestCase):
+    def test_what_a_packages_init_imports_is_its_api(self):
+        files = {
+            "lib/sql/expression.py": "def extract(field, expr):\n    return (field, expr)\n\n\ndef _scratch():\n    return 0\n",
+            "lib/__init__.py": "from .sql.expression import extract as extract\nfrom .sql.expression import (\n    extract,\n)\n",
+            "lib/other.py": "def helper_nobody_imports():\n    return 1\n",
+        }  # fmt: skip
+        found = unused(files)
+        self.assertNotIn("extract", found)
+        self.assertIn("helper_nobody_imports", found)
+
+
 class EventHandlerTest(unittest.TestCase):
     def test_on_event_methods_are_called_by_the_framework(self):
         files = {

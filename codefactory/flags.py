@@ -85,8 +85,15 @@ WORD = re.compile(r"[A-Za-z_$][\w$]{2,}")
 _READY: dict[str, dict[str, tuple[str, set[str]]]] = {}
 
 
-def _names_in_source(text: str) -> set[str]:
+# what a package's __init__.py imports is its public API: `from .sql.expression import extract` (sqlmodel, round 10)
+REEXPORT = re.compile(r"^from\s+\.[\w.]*\s+import\s+\(?([^)\n]+(?:\n[^)]*)?)\)?", re.M)
+
+
+def _names_in_source(text: str, fid: str = "") -> set[str]:
     out = set(QUOTED_NAME.findall(text)) | set(DOTTED_NAME.findall(text))
+    if fid.endswith("__init__.py"):
+        for m in REEXPORT.finditer(text):
+            out.update(n for n in WORD.findall(re.sub(r"\bas\b", " ", m.group(1))) if n != "import")
     # imported or re-exported by name (`import { useDeleteEscalation } from "@/lib/…"`: an alias or a route file
     # the analyzer couldn't resolve still names what it uses), or read as a property (a getter: `this.hash`)
     for m in IMPORT_LIST.finditer(text):
@@ -134,7 +141,7 @@ def prepare_mentions(root, sources: list[str]) -> None:
     ready: dict[str, tuple[str, set[str]]] = {}
     for fid in sources:
         if (text := _read_source(root, fid)) is not None:
-            ready[fid] = (text, _names_in_source(text))
+            ready[fid] = (text, _names_in_source(text, fid))
     for path in _view_files(root):
         if (text := _read_view(path)) is not None:
             ready["view:" + path] = (text, set(WORD.findall(text)))
@@ -159,7 +166,7 @@ def _mentioned(g: Graph) -> set[str]:
     out: set[str] = set()
     for f in g.files:
         if (text := _read_source(root, f.id)) is not None:
-            out |= names(f.id, text, _names_in_source)
+            out |= names(f.id, text, lambda t, fid=f.id: _names_in_source(t, fid))
     for path in _view_files(root):
         if (text := _read_view(path)) is not None:
             out |= names("view:" + path, text, lambda t: set(WORD.findall(t)))
