@@ -73,6 +73,24 @@ class ImportedByNameTest(unittest.TestCase):
         self.assertNotIn("docs_src/arguments/default/tutorial002.py::main", found)
 
 
+class ConcatenatedUrlTest(unittest.TestCase):
+    def test_a_url_the_test_finishes_by_concatenation(self):
+        files = {  # wallabag: $this->submitAction($crawler, '/atom/item/save/' . $item->getId())
+            "app/views.py": "from flask import Flask\napp = Flask(__name__)\n\n\n"
+                            "@app.route('/atom/item/save/<int:id>', methods=['POST'])\n"
+                            "def save_item(id):\n    return db.session.commit()\n\n\n"
+                            "@app.route('/atom/item/delete/<int:id>', methods=['POST'])\n"
+                            "def delete_item(id):\n    return db.session.delete(id)\n\n\n"
+                            "@app.route('/api/<int:id>')\ndef api_item(id):\n    return db.session.get(id)\n",
+            "tests/test_feed.py": "def test_save(client):\n    client.post('/atom/item/save/' + str(item.id))\n"
+                                  "    client.get('/api/' + str(1))\n",
+        }  # fmt: skip
+        found = reached(files)
+        self.assertIn("save_item", found)
+        self.assertNotIn("delete_item", found)
+        self.assertNotIn("api_item", found)  # (one literal segment stands for too much)
+
+
 def reached_ids(files: dict) -> set[str]:
     from codefactory.cli import build
     from codefactory.review import Review

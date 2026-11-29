@@ -259,7 +259,25 @@ class _QuotedTexts:
                 self._holding[cached] = "".join(f'"{self.texts[i]}"' for i in self._with_segment(key))
             else:
                 self._holding[cached] = "".join(f'"{t}"' for t in self.texts if key in t)
-        return bool(url.search(self._holding[cached]))
+        if url.search(self._holding[cached]):
+            return True
+        return self._concatenated(path, params)
+
+    def _concatenated(self, path: str, params: list[bool]) -> bool:
+        """A URL whose trailing parameters the test adds by concatenation: `'/atom/item/save/' . $id` (PHP),
+        `"/users/" + id` for `/atom/item/save/{id}` (wallabag). The quoted prefix needs two literal segments, so
+        `"/api/" + x` doesn't stand for every route under /api."""
+        segs = path.split("/")
+        last = max((i for i, param in enumerate(params) if not param), default=-1)
+        if last < 0 or last == len(segs) - 1 or sum(1 for p, param in zip(segs, params, strict=True) if p and not param) < 2:
+            return False
+        if any(params[: last + 1]):
+            return False  # (a parameter before the prefix ends: not a plain prefix)
+        prefix = "/".join(segs[: last + 1]) + "/"
+        found = self.__dict__.setdefault("_prefixes", {})
+        if prefix not in found:
+            found[prefix] = re.search(r"[\"'`]" + re.escape(prefix) + r"[\"'`]\s*[.+]", self.blob) is not None
+        return found[prefix]
 
 
 def _few_written_out(lines: list[str], at: int, name: str, span: int = 40) -> bool:
