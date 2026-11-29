@@ -229,3 +229,35 @@ akaunting/akaunting
 Jackett/Jackett
 Chocobozzz/PeerTube
 alist-org/alist
+# Round 11: held out. Frozen before the round-11 fixes (baseline: main at the round-10 measurement, without the
+# round-11 fixes) and not read while making them; the fixes come from rounds 1-10
+saleor/saleor-dashboard
+keystonejs/keystone
+gogs/gogs
+mastodon/elk
+redwoodjs/redwood
+sveltejs/kit
+remix-run/remix
+django-oscar/django-oscar
+ollama/ollama
+pypi/warehouse
+inventree/InvenTree
+pretalx/pretalx
+ckan/ckan
+consul/consul
+photoview/photoview
+kanboard/kanboard
+leantime/leantime
+sharkdp/fd
+ajeetdsouza/zoxide
+lapce/lapce
+dgtlmoon/changedetection.io
+jhipster/jhipster-sample-app
+android/sunflower
+iina/iina
+jasontaylordev/CleanArchitecture
+linuxserver/Heimdall
+mattermost/mattermost-mobile
+Kong/insomnia
+wagtail/bakerydemo
+knadh/listmonk
