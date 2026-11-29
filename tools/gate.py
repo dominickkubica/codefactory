@@ -177,7 +177,10 @@ def corpus_kept(ref: str, repos: list[str], jobs: int, retry: bool = True) -> bo
                 version, code, repo = job
                 out = Path(tmp) / version / f"{repo.replace('/', '__')}.json"
                 out.parent.mkdir(exist_ok=True)
-                done = export_with(code, checkout(repo), out, Path(str(out) + ".profile"), timeout=1800)
+                try:
+                    done = export_with(code, checkout(repo), out, Path(str(out) + ".profile"), timeout=1800)
+                except subprocess.TimeoutExpired:  # (a failed analysis, retried alone below: not the gate's end)
+                    done = subprocess.CompletedProcess([], -1, "", f"timed out after 1800 s ({version})")
                 ok = done.returncode == 0 and out.exists()
                 if not ok and not failing:  # (the first failure, at once: one cause usually fails them all)
                     failing.append(repo)
