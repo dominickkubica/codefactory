@@ -5,6 +5,7 @@ stays unreached.
 
 import unittest
 
+from codefactory.analyzers.generic import available
 from codefactory.cli import build
 from codefactory.paths import is_test
 from codefactory.review import Review
@@ -30,6 +31,7 @@ class NamedInAStringTest(unittest.TestCase):
         self.assertNotIn("resource_view_purge", found)
 
 
+@unittest.skipUnless(available(), 'needs pip install "codefactory[languages]"')
 class RustInlineTestsTest(unittest.TestCase):
     def test_a_rust_test_next_to_the_code_reaches_what_it_calls(self):
         files = {  # atuin: hooks.rs #[cfg(test)] mod tests calls install_with
@@ -50,6 +52,7 @@ class FixtureFoldersTest(unittest.TestCase):
         self.assertFalse(is_test("src/fixtures_helper/user.ts".replace("fixtures_helper", "fixturing")))
 
 
+@unittest.skipUnless(available(), 'needs pip install "codefactory[languages]"')
 class LaravelNamedRouteTest(unittest.TestCase):
     def test_a_route_a_test_requests_by_name(self):
         files = {  # akaunting: $this->get(route('accounts.show', $account->id))
