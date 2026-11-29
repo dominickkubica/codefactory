@@ -1422,8 +1422,8 @@
   "check": "Array searches inside loops over loaded data (N)",
   "severity": "Low",
   "location": "`packages/insomnia-inso/src/cli.ts:473` go — `tests: db.UnitTest.filter(test => test.parentId === suite._id)`",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "packages/insomnia-inso/src/cli.ts:473 db.UnitTest.filter for every suite in suites.map: nested scan over loaded data",
   "round": 11
  },
  "Kong/insomnia|Array searches inside loops over loaded data (N)|packages/insomnia/src/network/grpc/write-proto-file.node.ts:74": {
@@ -1431,8 +1431,8 @@
   "check": "Array searches inside loops over loaded data (N)",
   "severity": "Low",
   "location": "`packages/insomnia/src/network/grpc/write-proto-file.node.ts:74` writeProtoFile — `c => isProtoDirectory(c) && c.parentId === ancestors.find(models.workspace.isWorkspace)._id,`",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "write-proto-file.node.ts:74 ancestors.find(isWorkspace) recomputed for every element of ancestors (loaded from db.withAncestors)",
   "round": 11
  },
  "Kong/insomnia|Array searches inside loops over loaded data (N)|packages/insomnia/src/routes/organization.$organizationId.project.$projectId.workspace.$workspaceId.debug.request.$requestId.tsx:188": {
@@ -1440,8 +1440,8 @@
   "check": "Array searches inside loops over loaded data (N)",
   "severity": "Low",
   "location": "`packages/insomnia/src/routes/organization.$organizationId.project.$projectId.workspace.$workspaceId.debug.request.$requestId.tsx:188` clientLoader — `routes: mockRoutes.filter(route => route.parentId === mockServer._id),`",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "...debug.request.$requestId.tsx:188 mockRoutes.filter per mockServer, both loaded from the database",
   "round": 11
  },
  "Kong/insomnia|Code-signing protections turned off (entitlements)|packages/insomnia-inso/src/scripts/codesign.entitlements:5": {
@@ -1449,8 +1449,8 @@
   "check": "Code-signing protections turned off (entitlements)",
   "severity": "Medium",
   "location": "`packages/insomnia-inso/src/scripts/codesign.entitlements:5` com.apple.security.cs.disable-library-validation *(script)* — `<key>com.apple.security.cs.disable-library-validation</key>`",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "codesign.entitlements:5 used by src/scripts/macos-pkg.sh:24 to sign the shipped inso binary; disables library validation",
   "round": 11
  },
  "Kong/insomnia|Code-signing protections turned off (entitlements)|packages/insomnia-inso/src/scripts/codesign.entitlements:7": {
@@ -1458,8 +1458,8 @@
   "check": "Code-signing protections turned off (entitlements)",
   "severity": "Medium",
   "location": "`packages/insomnia-inso/src/scripts/codesign.entitlements:7` com.apple.security.cs.allow-unsigned-executable-memory *(script)* — `<key>com.apple.security.cs.allow-unsigned-executable-memory</key>`",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "codesign.entitlements:7 used by macos-pkg.sh:24 for the shipped binary; allows unsigned executable memory",
   "round": 11
  },
  "Kong/insomnia|Container runs as root|packages/insomnia-inso/Dockerfile:14": {
@@ -1467,8 +1467,8 @@
   "check": "Container runs as root",
   "severity": "Medium",
   "location": "`packages/insomnia-inso/Dockerfile:14` no USER after docker.io/ubuntu:24.04 — `FROM docker.io/ubuntu:24.04`",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "packages/insomnia-inso/Dockerfile:14 final stage, no USER; pushed as kong/inso in .github/workflows/release-publish.yml:205",
   "round": 11
  },
  "Kong/insomnia|Credentials committed in source|packages/insomnia-scripting-environment/src/objects/__tests__/urls.test.ts:211": {
@@ -1476,8 +1476,8 @@
   "check": "Credentials committed in source",
   "severity": "Critical",
   "location": "`packages/insomnia-scripting-environment/src/objects/__tests__/urls.test.ts:211` 'https://s3.amazonaws.com/finance-department-bucket/2022/tax-certificate.pdf?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIA… *(test)*",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "urls.test.ts:211 AWS presigned-URL fixture in a URL-parsing test; test value, access key ID only",
   "round": 11
  },
  "Kong/insomnia|Credentials committed in source|packages/insomnia-scripting-environment/src/objects/__tests__/urls.test.ts:213": {
@@ -1485,8 +1485,8 @@
   "check": "Credentials committed in source",
   "severity": "Critical",
   "location": "`packages/insomnia-scripting-environment/src/objects/__tests__/urls.test.ts:213` 'https://s3.amazonaws.com/finance-department-bucket/2022/tax-certificate.pdf?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIA… *(test)*",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "urls.test.ts:213 same test fixture (expected value) in a URL-parsing test",
   "round": 11
  },
  "Kong/insomnia|Credentials committed in source|packages/insomnia/src/ui/components/editors/auth/components/auth-private-key-row.tsx:12": {
@@ -1494,8 +1494,8 @@
   "check": "Credentials committed in source",
   "severity": "Critical",
   "location": "`packages/insomnia/src/ui/components/editors/auth/components/auth-private-key-row.tsx:12` -----BEGIN RSA PRIVATE KEY-----",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "auth-private-key-row.tsx:11 PRIVATE_KEY_PLACEHOLDER shown as UI placeholder, truncated key",
   "round": 11
  },
  "Kong/insomnia|Dynamic code execution (eval / exec / pickle / unsafe YAML)|packages/insomnia/src/script-executor.ts:34": {
@@ -1503,8 +1503,8 @@
   "check": "Dynamic code execution (eval / exec / pickle / unsafe YAML)",
   "severity": "High",
   "location": "`packages/insomnia/src/script-executor.ts:34` const result = eval(script);",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "script-executor.ts:34 eval(script) on user-script-supplied string",
   "round": 11
  },
  "Kong/insomnia|Dynamic code execution (eval / exec / pickle / unsafe YAML)|packages/insomnia/src/templating/sandbox/in-sandbox-bootstrap.ts:233": {
@@ -1512,8 +1512,8 @@
   "check": "Dynamic code execution (eval / exec / pickle / unsafe YAML)",
   "severity": "High",
   "location": "`packages/insomnia/src/templating/sandbox/in-sandbox-bootstrap.ts:233` '    var fn = new Function(\"module\", \"exports\", \"require\", \"__dirname\", \"__filename\", src);',",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "in-sandbox-bootstrap.ts:229-233 new Function(..., src) on plugin module source",
   "round": 11
  },
  "Kong/insomnia|File or program operations inside loops in N place|packages/insomnia/src/main/git-service.ts:1428": {
@@ -1521,8 +1521,8 @@
   "check": "File or program operations inside loops in N place",
   "severity": "Low",
   "location": "`packages/insomnia/src/main/git-service.ts:1428` initGitRepoCloneAction — `const fileContents = await inMemoryFsClient.promises.readFile(path.join(GIT_CLONE_DIR, file), 'utf8');`",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "git-service.ts:1427-1428 readFile per discovered insomnia file, count from data",
   "round": 11
  },
  "Kong/insomnia|File or program operations inside loops in N place|packages/insomnia/src/runtimes/network/network-adapter.node.ts:125": {
@@ -1530,8 +1530,8 @@
   "check": "File or program operations inside loops in N place",
   "severity": "Low",
   "location": "`packages/insomnia/src/runtimes/network/network-adapter.node.ts:125` applyRequestHooks — `...(pluginNetwork.init() as Record<string, any>),`",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "plugins/context/network.ts:21-26 init() only returns an object of closures, no I/O",
   "round": 11
  },
  "Kong/insomnia|File or program operations inside loops in N place|packages/insomnia/src/sync/git/git-vcs.ts:1964": {
@@ -1539,8 +1539,8 @@
   "check": "File or program operations inside loops in N place",
   "severity": "Low",
   "location": "`packages/insomnia/src/sync/git/git-vcs.ts:1964` GitVCS.continueMerge — `await this._baseOpts.fs.promises.writeFile(conflict.key, conflict.mergeResult);`",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "git-vcs.ts:1959-1965 writeFile + git.add per merge conflict, count from data",
   "round": 11
  },
  "Kong/insomnia|Import loops (N)|packages/insomnia/src/common/render.ts": {
@@ -1548,8 +1548,8 @@
   "check": "Import loops (N)",
   "severity": "High",
   "location": "packages/insomnia/src/common/render.ts → packages/insomnia/src/network/network.ts → packages/insomnia/src/common/render.ts",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "render.ts:42 imports network/network; network.ts:40 imports common/render; both value imports",
   "round": 11
  },
  "Kong/insomnia|Module-level mutable state (N place)|packages/insomnia/src/main/authorize-user-in-default-browser.ts:6": {
@@ -1557,8 +1557,8 @@
   "check": "Module-level mutable state (N place)",
   "severity": "Medium",
   "location": "`packages/insomnia/src/main/authorize-user-in-default-browser.ts:6` let pendingOAuthRejector: ((err: Error) => void) | null = null; — `let pendingOAuthRejector: ((er… Error) => void) | null = null;`",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "reassigned in clearPendingResolverAndRejector (:10) and on each authorize call",
   "round": 11
  },
  "Kong/insomnia|Module-level mutable state (N place)|packages/insomnia/src/main/plugin-window.ts:125": {
@@ -1566,8 +1566,8 @@
   "check": "Module-level mutable state (N place)",
   "severity": "Medium",
   "location": "`packages/insomnia/src/main/plugin-window.ts:125` let ipcListenersRegistered = false;",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "reassigned to true in ensureIpcListeners (:131)",
   "round": 11
  },
  "Kong/insomnia|N error silently swallowed|packages/insomnia/src/common/insomnia-fetch.ts:75": {
@@ -1575,8 +1575,8 @@
   "check": "N error silently swallowed",
   "severity": "High",
   "location": "`packages/insomnia/src/common/insomnia-fetch.ts:75` } catch {}",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "empty catch {} around response.json() (:67-75) discards any error, falling back silently",
   "round": 11
  },
  "Kong/insomnia|N error silently swallowed|packages/insomnia/src/ui/components/mcp/mcp-request-pane.tsx:219": {
@@ -1584,8 +1584,8 @@
   "check": "N error silently swallowed",
   "severity": "High",
   "location": "`packages/insomnia/src/ui/components/mcp/mcp-request-pane.tsx:219` } catch {}",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "empty catch {} (:219) discards JSON.parse/setState errors without logging",
   "round": 11
  },
  "Kong/insomnia|N error silently swallowed|packages/insomnia/src/ui/utils/router.ts:143": {
@@ -1593,8 +1593,8 @@
   "check": "N error silently swallowed",
   "severity": "High",
   "location": "`packages/insomnia/src/ui/utils/router.ts:143` } catch {}",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "empty catch {} (:133-143) discards errors from localStorage and org lookup",
   "round": 11
  },
  "Kong/insomnia|Network calls without a timeout|packages/insomnia-api/src/vault.ts:14": {
@@ -1602,8 +1602,8 @@
   "check": "Network calls without a timeout",
   "severity": "Medium",
   "location": "`packages/insomnia-api/src/vault.ts:14` return fetch({",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "fetch is configured (entry.main.ts:73) to insomniaFetch, which sets signal: AbortSignal.timeout(timeout) (insomnia-fetch.ts:30,50)",
   "round": 11
  },
  "Kong/insomnia|Plain-HTTP URLs in code|packages/insomnia-scripting-environment/scripts/generate-autocomplete.ts:70": {
@@ -1611,8 +1611,8 @@
   "check": "Plain-HTTP URLs in code",
   "severity": "Low",
   "location": "`packages/insomnia-scripting-environment/scripts/generate-autocomplete.ts:70` const req = new ScriptRequest({ url: new Url('http://placeholder.com') }); *(script)*",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "generate-autocomplete.ts:70 placeholder.com URL in a build script, never requested",
   "round": 11
  },
  "Kong/insomnia|Queries or requests inside loops (N) in N place|packages/insomnia/src/konnect/api.ts:215": {
@@ -1620,8 +1620,8 @@
   "check": "Queries or requests inside loops (N) in N place",
   "severity": "Medium",
   "location": "`packages/insomnia/src/konnect/api.ts:215` fetchAllOffsetPaginated: fetchAllOffsetPaginated calls fetchWithRetry() inside a loop (line 215), and that reaches fetch() — `const response = await fetchWithRetry(url, pat, signal);`",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "packages/insomnia/src/konnect/api.ts:213-224 offset paging loop",
   "round": 11
  },
  "Kong/insomnia|Queries or requests inside loops (N) in N place|packages/insomnia/src/plugins/index.ts:317": {
@@ -1629,8 +1629,8 @@
   "check": "Queries or requests inside loops (N) in N place",
   "severity": "Medium",
   "location": "`packages/insomnia/src/plugins/index.ts:317` traversePluginPath: traversePluginPath calls discoverUserPluginExports() inside a loop (line 317), and that reaches fetch() — `const manifest = await discoverUserPluginExports(modulePath, pluginName, parsedPermissions.permissions);`",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "plugins/index.ts:74 the 'fetch' is renderer-to-main IPC over a custom protocol (or a direct in-process call, line 76), not a network or DB request",
   "round": 11
  },
  "Kong/insomnia|Request data reaches dangerous calls (N proven flow)|packages/insomnia/src/main/network/libcurl-promise.ts:549": {
@@ -1638,8 +1638,8 @@
   "check": "Request data reaches dangerous calls (N proven flow)",
   "severity": "High",
   "location": "`packages/insomnia/src/main/network/libcurl-promise.ts:549` closeReadFunction: req.body → curlRequest → closeReadFunction() → fs.unlink() — `fs.unlink(path, () => {});`",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "unlink only runs for multipart, where path is the app's own temp file os.tmpdir()+Math.random() (multipart.ts:18, libcurl-promise.ts:633)",
   "round": 11
  },
  "Kong/insomnia|Shell commands built at runtime|packages/insomnia/scripts/install-x64-native-dependencies.ts:24": {
@@ -1647,8 +1647,8 @@
   "check": "Shell commands built at runtime",
   "severity": "Medium",
   "location": "`packages/insomnia/scripts/install-x64-native-dependencies.ts:24` execSync(`curl -o ${rlTgzPath} -L ${rlNpmUrl}`); *(script)*",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "rlNpmUrl embeds the version read from package-lock.json (install-x64-native-dependencies.ts:10-15) into an execSync shell string",
   "round": 11
  },
  "Kong/insomnia|Shell commands built at runtime|packages/insomnia/scripts/install-x64-native-dependencies.ts:26": {
@@ -1656,8 +1656,8 @@
   "check": "Shell commands built at runtime",
   "severity": "Medium",
   "location": "`packages/insomnia/scripts/install-x64-native-dependencies.ts:26` execSync(`mkdir -p ${nlcExtractedPath}`); *(script)*",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "path built from runtime __dirname (install-x64-native-dependencies.ts:5,20) interpolated unquoted into execSync shell string",
   "round": 11
  },
  "Kong/insomnia|Shell commands built at runtime|packages/insomnia/scripts/install-x64-native-dependencies.ts:29": {
@@ -1665,8 +1665,8 @@
   "check": "Shell commands built at runtime",
   "severity": "Medium",
   "location": "`packages/insomnia/scripts/install-x64-native-dependencies.ts:29` execSync(`tar -xzf ${nlcTgzPath} -C ${nlcExtractedPath} --strip-components=1`); *(script)*",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "paths from runtime __dirname (install-x64-native-dependencies.ts:5,17,20) interpolated unquoted into execSync shell string",
   "round": 11
  },
  "Kong/insomnia|TLS certificate checks turned off|packages/insomnia/src/main/mcp/common.ts:478": {
@@ -1674,8 +1674,8 @@
   "check": "TLS certificate checks turned off",
   "severity": "High",
   "location": "`packages/insomnia/src/main/mcp/common.ts:478` ...(mcpRequest.sslValidation === false ? { rejectUnauthorized: false } : {}),",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "off only when the user sets sslValidation === false on the request (common.ts:478)",
   "round": 11
  },
  "Kong/insomnia|Tokens or passwords in unencrypted storage|packages/insomnia/src/ui/auth-session-provider.client.ts:21": {
@@ -1683,8 +1683,8 @@
   "check": "Tokens or passwords in unencrypted storage",
   "severity": "Medium",
   "location": "`packages/insomnia/src/ui/auth-session-provider.client.ts:21` window.localStorage.setItem('insomnia.secretKey', getInsomniaSecretKey() || sec);",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "auth-session-provider.client.ts:21 login keypair secret key in localStorage; :70 uses it to open the box holding the session token",
   "round": 11
  },
  "Kong/insomnia|Unused code (N function)|packages/insomnia-data/src/models/plugin-data.ts:21": {
@@ -1692,8 +1692,8 @@
   "check": "Unused code (N function)",
   "severity": "Low",
   "location": "`packages/insomnia-data/src/models/plugin-data.ts:21` isPluginData — `export const isPluginData = (model: Pick<BaseModel, 'type'>): model is PluginData => model.type === type;`",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "isPluginData referenced nowhere else in the repo (private package)",
   "round": 11
  },
  "Kozea/Radicale|Dependency loops (N)|radicale/auth/__init__.py": {
@@ -3137,8 +3137,8 @@
   "check": "Important code no test reaches (N function)",
   "severity": "Medium",
   "location": "`src/cmd/query.rs:12` Query.run: does I/O (crate::db::Database::open, self.query) — `fn run(&self) -> Result<()> {`",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "only tests are tests/completions.rs and shell.rs/db/util unit tests; none run `zoxide query` or call Query::run",
   "round": 11
  },
  "akaunting/akaunting|Copied logic in N group (~N lines)|app/Jobs/Banking/CreateBankingDocumentTransaction.php:74": {
@@ -3395,8 +3395,8 @@
   "check": "Dependency loops (N)",
   "severity": "Low",
   "location": "app/src/main/java/com/google/samples/apps/sunflower/data/AppDatabase.kt → app/src/main/java/com/google/samples/apps/sunflower/workers/SeedDatabaseWorker.kt → app/src/main/java/com/google/samples/apps/sunflower/data/AppDatabase.kt",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "AppDatabase.kt:30,61 references SeedDatabaseWorker; SeedDatabaseWorker.kt:26,44 references AppDatabase",
   "round": 11
  },
  "apache/answer|Any website may call this API (CORS *)|internal/controller/ai_controller.go:220": {
@@ -6284,8 +6284,8 @@
   "check": "Import loops (N)",
   "severity": "High",
   "location": "ckanext/tabledesigner/column_constraints.py → ckanext/tabledesigner/column_types.py → ckanext/tabledesigner/column_constraints.py",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "column_constraints.py:10 imports column_types; column_types.py:10 imports column_constraints, both module-level",
   "round": 11
  },
  "ckan/ckan|Important code no test reaches (N function)|ckan/logic/action/resource_view.py:203": {
@@ -6293,8 +6293,8 @@
   "check": "Important code no test reaches (N function)",
   "severity": "Medium",
   "location": "`ckan/logic/action/resource_view.py:203` resource_view_list: does I/O (model.Session.query) — `def resource_view_list(`",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "called by ckan/tests/logic/action/test_resource_view.py (resource_view_list)",
   "round": 11
  },
  "ckan/ckan|Important code no test reaches (N function)|ckan/logic/action/user.py:391": {
@@ -6302,8 +6302,8 @@
   "check": "Important code no test reaches (N function)",
   "severity": "Medium",
   "location": "`ckan/logic/action/user.py:391` api_token_create: does I/O (model.Session.commit) — `def api_token_create(`",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "called by ckan/tests/logic/action/test_user.py and ckan/tests/factories.py (api_token_create)",
   "round": 11
  },
  "ckan/ckan|Module-level mutable state (N place)|ckan/lib/plugins.py:309": {
@@ -6311,8 +6311,8 @@
   "check": "Module-level mutable state (N place)",
   "severity": "Medium",
   "location": "`ckan/lib/plugins.py:309` global _group_controllers",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "module dict _group_controllers mutated at runtime in set_default_group_plugin (:316-319)",
   "round": 11
  },
  "ckan/ckan|Plain-HTTP URLs in code|ckan/model/license.py:223": {
@@ -6320,8 +6320,8 @@
   "check": "Plain-HTTP URLs in code",
   "severity": "Low",
   "location": "`ckan/model/license.py:223` url = \"http://www.opendefinition.org/licenses/odc-pddl\"",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "ckan/model/license.py:223 license URL is metadata/link text, not requested",
   "round": 11
  },
  "ckan/ckan|Plain-HTTP URLs in code|ckan/model/license.py:254": {
@@ -6329,8 +6329,8 @@
   "check": "Plain-HTTP URLs in code",
   "severity": "Low",
   "location": "`ckan/model/license.py:254` url = \"http://www.opendefinition.org/licenses/cc-zero\"",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "ckan/model/license.py:254 license URL is metadata/link text, not requested",
   "round": 11
  },
  "ckan/ckan|Plain-HTTP URLs in configuration (Pkl, TOML, Terraform…)|setup.cfg:7": {
@@ -6338,8 +6338,8 @@
   "check": "Plain-HTTP URLs in configuration (Pkl, TOML, Terraform…)",
   "severity": "Low",
   "location": "`setup.cfg:7` url = http://ckan.org/",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "setup.cfg:7 package homepage metadata, a link",
   "round": 11
  },
  "ckan/ckan|Queries or requests inside loops (N) in N place|ckanext/datastore/backend/postgres.py:637": {
@@ -6347,8 +6347,8 @@
   "check": "Queries or requests inside loops (N) in N place",
   "severity": "Medium",
   "location": "`ckanext/datastore/backend/postgres.py:637` create_alias: create_alias calls _get_resources() inside a loop (line 637), and that reaches execute() — `res_ids = _get_resources(context, alias)`",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "ckanext/datastore/backend/postgres.py:637 runs a _get_resources query per alias from data_dict",
   "round": 11
  },
  "ckan/ckan|Request data reaches dangerous calls (N proven flow)|ckan/lib/helpers.py:710": {
@@ -6356,8 +6356,8 @@
   "check": "Request data reaches dangerous calls (N proven flow)",
   "severity": "High",
   "location": "`ckan/lib/helpers.py:710` flash_error: parameter `id` of ROUTE /dataset/activity/<id> → package_activity → abort(detail) → flash_error(message) → Markup() — `message = Markup(message)`",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "abort calls flash_error(detail) without allow_html (ckan/lib/base.py:47), so the escape branch runs, not Markup",
   "round": 11
  },
  "ckan/ckan|Third-party scripts without integrity hashes|ckan/templates/user/snippets/recaptcha.html:3": {
@@ -6365,8 +6365,8 @@
   "check": "Third-party scripts without integrity hashes",
   "severity": "Medium",
   "location": "`ckan/templates/user/snippets/recaptcha.html:3` <script src=…www.google.com…> without integrity= — `<script src=\"https://www.google.com/recaptcha/api.js\" async defer></script>`",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "recaptcha.html:3 loads google.com script with no integrity",
   "round": 11
  },
  "ckan/ckan|Unused code (N function)|ckan/logic/converters.py:203": {
@@ -6374,8 +6374,8 @@
   "check": "Unused code (N function)",
   "severity": "Low",
   "location": "`ckan/logic/converters.py:203` convert_to_json_if_string — `def convert_to_json_if_string(value: Any, context: Context) -> Any:`",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "used as injected validator: ckan/logic/schema/__init__.py:685,701",
   "round": 11
  },
  "ckan/ckan|Writes inside loops in N place|ckanext/datastore/backend/postgres.py:1197": {
@@ -6383,8 +6383,8 @@
   "check": "Writes inside loops in N place",
   "severity": "Low",
   "location": "`ckanext/datastore/backend/postgres.py:1197` upsert_data — `context['connection'].execute(sa.text(sql_string), [row])`",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "postgres.py:1190-1201 error-path per-row replay in rolled-back savepoint to find failing row; cannot be grouped by design",
   "round": 11
  },
  "cli/cli|Array searches inside loops over loaded data (N)|evals/src/smoke.ts:175": {
@@ -6476,8 +6476,8 @@
   "check": "Container runs as root",
   "severity": "Medium",
   "location": "`Dockerfile:1` no USER after ruby:3.4.13-trixie — `FROM ruby:3.4.13-trixie`",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "docker-entrypoint.sh last line runs CMD via sudo -u consul; Dockerfile is for local development (docs/en/installation/docker.md:1)",
   "round": 11
  },
  "consul/consul|Important code no test reaches (N function)|app/models/verification/sms.rb:10": {
@@ -6485,8 +6485,8 @@
   "check": "Important code no test reaches (N function)",
   "severity": "Medium",
   "location": "`app/models/verification/sms.rb:10` Sms.uniqness_phone: does I/O (User.where) — `def uniqness_phone`",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "validator run via valid?; spec/models/verification/sms_spec.rb:10 tests a taken confirmed_phone",
   "round": 11
  },
  "consul/consul|MD5 / SHA-1 used for security|config/initializers/active_storage_message_rotator.rb:8": {
@@ -6494,8 +6494,8 @@
   "check": "MD5 / SHA-1 used for security",
   "severity": "Medium",
   "location": "`config/initializers/active_storage_message_rotator.rb:8` app.secret_key_base, iterations: 1000, hash_digest_class: OpenSSL::Digest::SHA1",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "SHA1 key derivation from secret_key_base for the ActiveStorage message verifier (signing key), :8-11",
   "round": 11
  },
  "consul/consul|Plain-HTTP URLs in code|db/dev_seeds/widgets.rb:16": {
@@ -6503,8 +6503,8 @@
   "check": "Plain-HTTP URLs in code",
   "severity": "Low",
   "location": "`db/dev_seeds/widgets.rb:16` link_url: \"http://consuldemocracy.org/\",",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "db/dev_seeds/widgets.rb:16 link URL in development seed data",
   "round": 11
  },
  "consul/consul|Queries or requests inside loops (N) in N place|app/components/admin/budgets/form_component.rb:25": {
@@ -6512,8 +6512,8 @@
   "check": "Queries or requests inside loops (N) in N place",
   "severity": "Medium",
   "location": "`app/components/admin/budgets/form_component.rb:25` FormComponent.phases_select_options: FormComponent.phases_select_options calls ActionView.Helpers.TranslationHelper.t() inside a loop (line 25), and that reaches Rails.cache.fetch() — `Budget::Phase::PHASE_KINDS.map { |ph| [t(\"budgets.phase.#{ph}\"), ph] }`",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "config/initializers/i18n_translation.rb:13 translations hash memoized per instance, and PHASE_KINDS is a constant list",
   "round": 11
  },
  "consul/consul|Queries or requests inside loops (N) in N place|app/components/sdg/filter_links_component.rb:22": {
@@ -6521,8 +6521,8 @@
   "check": "Queries or requests inside loops (N) in N place",
   "severity": "Medium",
   "location": "`app/components/sdg/filter_links_component.rb:22` FilterLinksComponent.sdg_links: FilterLinksComponent.sdg_links calls FilterLinksComponent.filter_text() inside a loop (line 22), and that reaches Rails.cache.fetch() — `title: filter_text(goal_or_target),`",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "config/initializers/i18n_translation.rb:13 translations hash memoized in @i18n_content_translations, so only the first t() reaches the cache",
   "round": 11
  },
  "consul/consul|Queries or requests inside loops (N) in N place|app/lib/local_census.rb:7": {
@@ -6530,8 +6530,8 @@
   "check": "Queries or requests inside loops (N) in N place",
   "severity": "Medium",
   "location": "`app/lib/local_census.rb:7` LocalCensus.call: LocalCensus.call calls LocalCensus.get_record() inside a loop (line 7), and that reaches LocalCensusRecord.find_by() — `record = Response.new(get_record(document_type, variant))`",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "app/lib/local_census.rb:7 one find_by per document-number variant (app/lib/document_parser.rb:12-16 yields leading-zero x letter variants), groupable into one where",
   "round": 11
  },
  "consul/consul|SQL assembled from strings|app/controllers/dashboard/successful_supports_controller.rb:24": {
@@ -6539,8 +6539,8 @@
   "check": "SQL assembled from strings",
   "severity": "Low",
   "location": "`app/controllers/dashboard/successful_supports_controller.rb:24` .where(\"created_at + interval '#{days_diff} day' between ? and ?\",  (interpolates: days_diff)  (no endpoint reaches it)",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "days_diff is an integer (.to_i, successful_supports_controller.rb:39)",
   "round": 11
  },
  "consul/consul|SQL assembled from strings|app/models/concerns/globalizable.rb:144": {
@@ -6548,8 +6548,8 @@
   "check": "SQL assembled from strings",
   "severity": "Low",
   "location": "`app/models/concerns/globalizable.rb:144` with_translations(fallbacks).where(\"#{translations_table_name}.id\": translations_ids)  (interpolates: translations_table_name)  (no endpoint reaches it)",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "translations_table_name is the model's code-defined table name used as a hash key column (globalizable.rb:144)",
   "round": 11
  },
  "consul/consul|SQL assembled from strings|app/models/concerns/reportable.rb:9": {
@@ -6557,8 +6557,8 @@
   "check": "SQL assembled from strings",
   "severity": "Low",
   "location": "`app/models/concerns/reportable.rb:9` scope \"#{kind}_enabled\", -> { joins(:report).where(\"reports.#{kind}\": true) }  (interpolates: kind)  (no endpoint reaches it)",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "kind comes from fixed Report::KINDS (app/models/report.rb:2)",
   "round": 11
  },
  "consul/consul|Shell commands built at runtime|config/deploy.rb:28": {
@@ -6566,8 +6566,8 @@
   "check": "Shell commands built at runtime",
   "severity": "Medium",
   "location": "`config/deploy.rb:28` set :revision, `git rev-parse --short #{fetch(:branch)}`.strip  (no endpoint reaches it)",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "branch comes from ENV['branch'] (config/deploy/production.rb:1) into a backtick shell command",
   "round": 11
  },
  "consul/consul|Writes inside loops in N place|app/models/poll/stats.rb:30": {
@@ -6575,8 +6575,8 @@
   "check": "Writes inside loops in N place",
   "severity": "Low",
   "location": "`app/models/poll/stats.rb:30` Stats.channels — `CHANNELS.select { |channel| send(:\"total_participants_#{channel}\") > 0 }`",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "stats.rb:30 loop over constant CHANNELS computing read-only totals, no writes",
   "round": 11
  },
  "consul/consul|Writes inside loops in N place|db/dev_seeds/polls.rb:217": {
@@ -6584,8 +6584,8 @@
   "check": "Writes inside loops in N place",
   "severity": "Low",
   "location": "`db/dev_seeds/polls.rb:217` — `Poll::PartialResult.create!(officer_assignment: officer_assignment,`",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "polls.rb:210-217 create! per option inside data-driven nested loops",
   "round": 11
  },
  "consul/consul|Writes inside loops in N place|db/dev_seeds/proposals.rb:43": {
@@ -6593,8 +6593,8 @@
   "check": "Writes inside loops in N place",
   "severity": "Low",
   "location": "`db/dev_seeds/proposals.rb:43` — `add_image_to_proposal proposal`",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "proposals.rb:19,43 image attach write each of 30 iterations",
   "round": 11
  },
  "dani-garcia/vaultwarden|Container runs as root|Dockerfile:170": {
@@ -6694,8 +6694,8 @@
   "check": "Any website may call this API (CORS *)",
   "severity": "Medium",
   "location": "`changedetectionio/flask_app.py:99` CORS(app)",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "changedetectionio/flask_app.py:99 CORS(app) with flask_cors defaults allows all origins in the shipped app",
   "round": 11
  },
  "dgtlmoon/changedetection.io|Dependency loops (N)|changedetectionio/api/Import.py": {
@@ -6703,8 +6703,8 @@
   "check": "Dependency loops (N)",
   "severity": "Medium",
   "location": "changedetectionio/api/Import.py → changedetectionio/api/__init__.py → changedetectionio/api/Import.py (6 files in the loop)",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "api/__init__.py:307 imports .Import at load; Import.py:5 imports from . at load",
   "round": 11
  },
  "dgtlmoon/changedetection.io|Dependency loops (N)|changedetectionio/content_fetchers/__init__.py": {
@@ -6712,8 +6712,8 @@
   "check": "Dependency loops (N)",
   "severity": "Medium",
   "location": "changedetectionio/content_fetchers/__init__.py → changedetectionio/content_fetchers/playwright.py → changedetectionio/content_fetchers/__init__.py (6 files in the loop)",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "content_fetchers/__init__.py:213 module-level import of .playwright; playwright.py:9 imports content_fetchers at load",
   "round": 11
  },
  "dgtlmoon/changedetection.io|File or program operations inside loops in N place|changedetectionio/store/__init__.py:963": {
@@ -6721,8 +6721,8 @@
   "check": "File or program operations inside loops in N place",
   "severity": "Low",
   "location": "`changedetectionio/store/__init__.py:963` ChangeDetectionStore.cleanup_temporary_watches — `shutil.rmtree(d, ignore_errors=True)`",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "store/__init__.py:959-963 rmtree per orphaned temp dir listed from disk",
   "round": 11
  },
  "dgtlmoon/changedetection.io|Module-level mutable state (N place)|changedetectionio/gc_debounce.py:61": {
@@ -6730,8 +6730,8 @@
   "check": "Module-level mutable state (N place)",
   "severity": "Medium",
   "location": "`changedetectionio/gc_debounce.py:61` global _last_collect",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "_last_collect reassigned in collect() (:71)",
   "round": 11
  },
  "dgtlmoon/changedetection.io|N error silently swallowed|changedetectionio/processors/image_ssim_diff/image_handler/isolated_libvips.py:198": {
@@ -6739,8 +6739,8 @@
   "check": "N error silently swallowed",
   "severity": "High",
   "location": "`changedetectionio/processors/image_ssim_diff/image_handler/isolated_libvips.py:198` except: pass",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "bare except: pass on parent_conn.close() (:196-199)",
   "round": 11
  },
  "dgtlmoon/changedetection.io|N error silently swallowed|changedetectionio/queue_handlers.py:457": {
@@ -6748,8 +6748,8 @@
   "check": "N error silently swallowed",
   "severity": "High",
   "location": "`changedetectionio/queue_handlers.py:457` except Exception: pass",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "except Exception: pass (:457-458), error discarded with no log",
   "round": 11
  },
  "dgtlmoon/changedetection.io|N error silently swallowed|changedetectionio/store/updates.py:121": {
@@ -6757,8 +6757,8 @@
   "check": "N error silently swallowed",
   "severity": "High",
   "location": "`changedetectionio/store/updates.py:121` except: pass",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "bare except: pass around os.unlink cleanup (:119-122)",
   "round": 11
  },
  "dgtlmoon/changedetection.io|Plain-HTTP URLs in code|changedetectionio/html_tools.py:481": {
@@ -6766,8 +6766,8 @@
   "check": "Plain-HTTP URLs in code",
   "severity": "Low",
   "location": "`changedetectionio/html_tools.py:481` namespaces = {'re': 'http://exslt.org/regular-expressions'}",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "changedetectionio/html_tools.py:481 EXSLT XML namespace URI, not requested",
   "round": 11
  },
  "dgtlmoon/changedetection.io|Request data reaches dangerous calls (N proven flow)|changedetectionio/processors/__init__.py:534": {
@@ -6775,8 +6775,8 @@
   "check": "Request data reaches dangerous calls (N proven flow)",
   "severity": "High",
   "location": "`changedetectionio/processors/__init__.py:534` get_resolved_processor_config: self.datastore.data['watching'].items() → CreateWatch.get → get_processor_api_fields(watch) → get_resolved_processor_config(watch) → open() — `with open(config_path, 'r', encoding='utf-8') as f:`",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "path is datastore dir + app UUID (model/__init__.py:608) and processor_name checked by regex (processors/__init__.py:530)",
   "round": 11
  },
  "dgtlmoon/changedetection.io|Request data reaches dangerous calls (N proven flow)|changedetectionio/processors/base.py:101": {
@@ -6784,8 +6784,8 @@
   "check": "Request data reaches dangerous calls (N proven flow)",
   "severity": "High",
   "location": "`changedetectionio/processors/base.py:101` difference_detection_processor.read_last_raw_content_checksum: self.datastore.data['watching'].get(self.watch_uuid) → difference_detection_processor.read_last_raw_content_checksum → open() — `with open(checksum_file, 'r', encoding='utf-8') as f:`",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "path is data_dir (datastore + uuid, model/__init__.py:608) + constant 'last-checksum.txt' (base.py:94)",
   "round": 11
  },
  "dgtlmoon/changedetection.io|TLS certificate checks turned off|changedetectionio/content_fetchers/requests.py:122": {
@@ -6793,8 +6793,8 @@
   "check": "TLS certificate checks turned off",
   "severity": "High",
   "location": "`changedetectionio/content_fetchers/requests.py:122` verify=False,",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "verify=False hard-coded on every fetch (requests.py:122)",
   "round": 11
  },
  "dgtlmoon/changedetection.io|TLS certificate checks turned off|changedetectionio/content_fetchers/requests.py:142": {
@@ -6802,8 +6802,8 @@
   "check": "TLS certificate checks turned off",
   "severity": "High",
   "location": "`changedetectionio/content_fetchers/requests.py:142` verify=False,",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "verify=False hard-coded on every redirect hop (requests.py:142)",
   "round": 11
  },
  "dgtlmoon/changedetection.io|TLS certificate checks turned off|changedetectionio/flask_app.py:1721": {
@@ -6811,8 +6811,8 @@
   "check": "TLS certificate checks turned off",
   "severity": "High",
   "location": "`changedetectionio/flask_app.py:1721` session.verify = False",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "session.verify = False always for the version-check POST (flask_app.py:1721-1726)",
   "round": 11
  },
  "dgtlmoon/changedetection.io|Third-party scripts without integrity hashes|changedetectionio/blueprint/ui/templates/diff.html:16": {
@@ -6820,8 +6820,8 @@
   "check": "Third-party scripts without integrity hashes",
   "severity": "Medium",
   "location": "`changedetectionio/blueprint/ui/templates/diff.html:16` <script src=…cdn.jsdelivr.net…> without integrity= — `<script src=\"https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js\"></script>`",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "diff.html:16 jsdelivr html2canvas without integrity",
   "round": 11
  },
  "dgtlmoon/changedetection.io|Third-party scripts without integrity hashes|changedetectionio/blueprint/ui/templates/diff.html:18": {
@@ -6829,8 +6829,8 @@
   "check": "Third-party scripts without integrity hashes",
   "severity": "Medium",
   "location": "`changedetectionio/blueprint/ui/templates/diff.html:18` <script src=…cdn.jsdelivr.net…> without integrity= — `<script src=\"https://cdn.jsdelivr.net/npm/piexifjs@1.0.6/piexif.min.js\"></script>`",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "diff.html:18 jsdelivr piexifjs without integrity",
   "round": 11
  },
  "dgtlmoon/changedetection.io|Third-party scripts without integrity hashes|docs/api_v1/index.html:15": {
@@ -6838,8 +6838,8 @@
   "check": "Third-party scripts without integrity hashes",
   "severity": "Medium",
   "location": "`docs/api_v1/index.html:15` <script src=…cdn.redocly.com…> without integrity= — `<script src=\"https://cdn.redocly.com/redoc/v2.5.0/bundles/redoc.standalone.js\"></script><style data-styled=\"true\" data-styled-version=\"6.1.19\">.fqkwbU{width:…`",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "generated output: docs/package.json:7 redocly build-docs writes api_v1/index.html",
   "round": 11
  },
  "directus/directus|Any website may call this API (CORS *)|api/src/controllers/mcp/oauth.ts:182": {
@@ -7201,8 +7201,8 @@
   "check": "Raw HTML injected into pages",
   "severity": "Low",
   "location": "`src/oscar/apps/dashboard/catalogue/tables.py:106` value = mark_safe(  (no endpoint reaches it)",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "src/oscar/apps/dashboard/catalogue/tables.py:106 mark_safe on record.full_name (DB category name) with request-driven value",
   "round": 11
  },
  "django-oscar/django-oscar|Raw HTML injected into pages|src/oscar/apps/dashboard/vouchers/forms.py:102": {
@@ -7210,8 +7210,8 @@
   "check": "Raw HTML injected into pages",
   "severity": "Low",
   "location": "`src/oscar/apps/dashboard/vouchers/forms.py:102` mark_safe(  (no endpoint reaches it)",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "src/oscar/apps/dashboard/vouchers/forms.py:102 interpolates only an integer count and a reverse() URL with pk",
   "round": 11
  },
  "django-oscar/django-oscar|Request data reaches dangerous calls (N proven flow)|src/oscar/apps/dashboard/catalogue/views.py:684": {
@@ -7219,8 +7219,8 @@
   "check": "Request data reaches dangerous calls (N proven flow)",
   "severity": "High",
   "location": "`src/oscar/apps/dashboard/catalogue/views.py:684` ProductCreateUpdateView.forms_valid: self.request.GET.urlencode() → ProductCreateUpdateView.forms_valid → HttpResponseRedirect() — `return HttpResponseRedirect(self.get_success_url())`",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "redirect target is a reverse() path with only the urlencoded query string appended (views.py:712-716,750); host can't change",
   "round": 11
  },
  "django-oscar/django-oscar|Request data reaches dangerous calls (N proven flow)|src/oscar/templatetags/sorting_tags.py:43": {
@@ -7228,8 +7228,8 @@
   "check": "Request data reaches dangerous calls (N proven flow)",
   "severity": "High",
   "location": "`src/oscar/templatetags/sorting_tags.py:43` anchor: request.GET.copy() → anchor → mark_safe() — `icon = mark_safe(icon)`",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "icon is looked up from the fixed sort_directions dict (sorting_tags.py:42), not request text",
   "round": 11
  },
  "django-oscar/django-oscar|Third-party scripts without integrity hashes|src/oscar/templates/oscar/base.html:38": {
@@ -7237,8 +7237,8 @@
   "check": "Third-party scripts without integrity hashes",
   "severity": "Medium",
   "location": "`src/oscar/templates/oscar/base.html:38` <script src=…ajax.googleapis.com…> without integrity= — `<script src=\"https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js\"></script>`",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "base.html:38 jQuery from ajax.googleapis.com without integrity",
   "round": 11
  },
  "django-oscar/django-oscar|Third-party scripts without integrity hashes|src/oscar/templates/oscar/partials/google_analytics.html:2": {
@@ -7246,8 +7246,8 @@
   "check": "Third-party scripts without integrity hashes",
   "severity": "Medium",
   "location": "`src/oscar/templates/oscar/partials/google_analytics.html:2` <script src=…www.googletagmanager.com…> without integrity= — `<script async src=\"https://www.googletagmanager.com/gtag/js?id={{ google_analytics_id }}\"></script>`",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "google_analytics.html:2 googletagmanager script without integrity",
   "round": 11
  },
  "django-oscar/django-oscar|Writes inside loops in N place|src/oscar/apps/dashboard/vouchers/forms.py:130": {
@@ -7255,8 +7255,8 @@
   "check": "Writes inside loops in N place",
   "severity": "Low",
   "location": "`src/oscar/apps/dashboard/vouchers/forms.py:130` VoucherSetForm.save — `voucher = Voucher.objects.create(`",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "forms.py:129-130 Voucher.objects.create per voucher, count from instance.count",
   "round": 11
  },
  "django/django|Dynamic code execution (eval / exec / pickle / unsafe YAML)|django/core/cache/backends/filebased.py:152": {
@@ -7993,8 +7993,8 @@
   "check": "File or program operations inside loops in N place",
   "severity": "Low",
   "location": "`modules/pwa/index.ts:99` setup — ``await writeFile(join(manifestDir, `manifest-${wm}.webmanifest`), generateManifest(wm))``",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "modules/pwa/index.ts:98-99 writeFile per webmanifest entry (locales x themes)",
   "round": 11
  },
  "excalidraw/excalidraw|Container runs as root|Dockerfile:16": {
@@ -9858,8 +9858,8 @@
   "check": "HTTP servers without timeouts (Go)",
   "severity": "Low",
   "location": "`cmd/gogs/internal/web/web.go:132` server := &http.Server{Addr: listenAddr, Handler: handler}",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "web.go:132 http.Server without Read/Write/Idle timeouts; none set later",
   "round": 11
  },
  "gogs/gogs|Module-level mutable state (N place)|web/src/lib/emoji-completion.ts:25": {
@@ -9867,8 +9867,8 @@
   "check": "Module-level mutable state (N place)",
   "severity": "Low",
   "location": "`web/src/lib/emoji-completion.ts:25` let table: Promise<Completion[]> | undefined;",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "table reassigned in options() (:32) and reset in catch (:39)",
   "round": 11
  },
  "gogs/gogs|Network calls without a timeout|web/src/lib/emoji-completion.ts:32": {
@@ -9876,8 +9876,8 @@
   "check": "Network calls without a timeout",
   "severity": "Medium",
   "location": "`web/src/lib/emoji-completion.ts:32` table ??= fetch(emojiURL)",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "plain browser fetch(emojiURL) (:32) with no signal or timeout",
   "round": 11
  },
  "gogs/gogs|Network calls without a timeout|web/src/lib/user-info.ts:12": {
@@ -9885,8 +9885,8 @@
   "check": "Network calls without a timeout",
   "severity": "Medium",
   "location": "`web/src/lib/user-info.ts:12` const res = await fetch(subUrl(\"/api/web/user/info\"), { credentials: \"same-origin\" });",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "fetch(...,{credentials}) (:12) with no signal or timeout",
   "round": 11
  },
  "gogs/gogs|Network calls without a timeout|web/src/pages/user/Activate.tsx:46": {
@@ -9894,8 +9894,8 @@
   "check": "Network calls without a timeout",
   "severity": "Medium",
   "location": "`web/src/pages/user/Activate.tsx:46` const res = await fetch(subUrl(\"/api/web/user/activate/complete\"), {",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "fetch POST (:46-51) with no signal or timeout",
   "round": 11
  },
  "gogs/gogs|Personal data written to logs|cmd/gogs/internal/web/web_files.go:329": {
@@ -9903,8 +9903,8 @@
   "check": "Personal data written to logs",
   "severity": "Medium",
   "location": "`cmd/gogs/internal/web/web_files.go:329` logger.Debug(\"Email activated\", \"email\", email.Email)",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "cmd/gogs/internal/web/web_files.go:329 logs the user's email address email.Email",
   "round": 11
  },
  "gogs/gogs|Personal data written to logs|cmd/gogs/internal/web/webapi_admin_system.go:525": {
@@ -9912,8 +9912,8 @@
   "check": "Personal data written to logs",
   "severity": "Medium",
   "location": "`cmd/gogs/internal/web/webapi_admin_system.go:525` logger.Error(\"Failed to send test mail\", \"email\", req.Email, \"error\", err)",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "cmd/gogs/internal/web/webapi_admin_system.go:525 logs req.Email, an email address (validated email, line 517)",
   "round": 11
  },
  "gogs/gogs|Personal data written to logs|cmd/gogs/internal/web/webapi_search.go:428": {
@@ -9921,8 +9921,8 @@
   "check": "Personal data written to logs",
   "severity": "Medium",
   "location": "`cmd/gogs/internal/web/webapi_search.go:428` logger.Error(\"Failed to get repository\", \"repo\", fullName, \"error\", err)",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "cmd/gogs/internal/web/webapi_search.go:428 logs a repository full name from the query, not personal data",
   "round": 11
  },
  "gogs/gogs|Plain-HTTP URLs in code|web/src/pages/repo/Code.tsx:1574": {
@@ -9930,8 +9930,8 @@
   "check": "Plain-HTTP URLs in code",
   "severity": "Low",
   "location": "`web/src/pages/repo/Code.tsx:1574` links={[\"http://git-scm.com/book/en/Git-Basics-Getting-a-Git-Repository\"]}",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "web/src/pages/repo/Code.tsx:1574 documentation link rendered in help text",
   "round": 11
  },
  "gogs/gogs|SQL assembled from strings|internal/database/backup.go:283": {
@@ -9939,8 +9939,8 @@
   "check": "SQL assembled from strings",
   "severity": "Low",
   "location": "`internal/database/backup.go:283` if err = db.WithContext(ctx).Exec(fmt.Sprintf(`SELECT setval('%s', COALESCE((SELECT MAX(id)+1 FROM \"%s\"), 1), false)`, seqName, rawTableN…  (no endpoint reaches it)",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "rawTableName is the gorm schema table name of the fixed Tables list (backup.go:120,234)",
   "round": 11
  },
  "gogs/gogs|TLS certificate checks turned off|cmd/gogs/serv.go:159": {
@@ -9948,8 +9948,8 @@
   "check": "TLS certificate checks turned off",
   "severity": "High",
   "location": "`cmd/gogs/serv.go:159` TLSClientConfig:   &tls.Config{InsecureSkipVerify: true},",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "cmd/gogs/serv.go:159 InsecureSkipVerify: true unconditionally on the trigger client",
   "round": 11
  },
  "gogs/gogs|Writes inside loops in N place|internal/database/organizations.go:380": {
@@ -9957,8 +9957,8 @@
   "check": "Writes inside loops in N place",
   "severity": "Low",
   "location": "`internal/database/organizations.go:380` OrganizationsStore.RemoveMember — `if err = teams.removeMember(ctx, orgID, t.ID, userID); err != nil {`",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "organizations.go:379-380 removeMember deletes/updates per team (teams.go:290-294)",
   "round": 11
  },
  "gohugoio/hugo|HTTP servers without timeouts (Go)|commands/server.go:489": {
@@ -10970,8 +10970,8 @@
   "check": "Code-signing protections turned off (entitlements)",
   "severity": "Medium",
   "location": "`iina/IINA.entitlements:5` com.apple.security.cs.allow-unsigned-executable-memory — `<key>com.apple.security.cs.allow-unsigned-executable-memory</key>`",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "iina/IINA.entitlements:5 app target entitlements (project.pbxproj) allow unsigned executable memory",
   "round": 11
  },
  "iina/iina|Code-signing protections turned off (entitlements)|iina/IINA.entitlements:7": {
@@ -10979,8 +10979,8 @@
   "check": "Code-signing protections turned off (entitlements)",
   "severity": "Medium",
   "location": "`iina/IINA.entitlements:7` com.apple.security.cs.disable-library-validation — `<key>com.apple.security.cs.disable-library-validation</key>`",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "iina/IINA.entitlements:7 app target entitlements disable library validation",
   "round": 11
  },
  "iina/iina|Credentials committed in source|iina/AssrtSubtitle.swift:137": {
@@ -10988,8 +10988,8 @@
   "check": "Credentials committed in source",
   "severity": "Critical",
   "location": "`iina/AssrtSubtitle.swift:137` self.token = \"5IzW…\"",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "AssrtSubtitle.swift:137 default API token built into a publicly distributed app (public client key)",
   "round": 11
  },
  "iina/iina|Credentials committed in source|iina/OpenSubClient.swift:108": {
@@ -10997,8 +10997,8 @@
   "check": "Credentials committed in source",
   "severity": "Critical",
   "location": "`iina/OpenSubClient.swift:108` private let apiKey = \"SPX8…\"",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "OpenSubClient.swift:105-108 app's API key identifying IINA in a distributed app (public client key)",
   "round": 11
  },
  "iina/iina|Possible retain cycles: closures kept by self that capture self strongly|iina/AppDelegate.swift:652": {
@@ -11006,8 +11006,8 @@
   "check": "Possible retain cycles: closures kept by self that capture self strongly",
   "severity": "Medium",
   "location": "`iina/AppDelegate.swift:652` observer = center.addObserver(forName: .iinaPlayerShutdown, object: nil, queue: .main) { _ in",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "iina/AppDelegate.swift:652 observer token is held by NotificationCenter and local `observers` array (line ~590), not stored on self",
   "round": 11
  },
  "iina/iina|Possible retain cycles: closures kept by self that capture self strongly|iina/AppDelegate.swift:672": {
@@ -11015,8 +11015,8 @@
   "check": "Possible retain cycles: closures kept by self that capture self strongly",
   "severity": "Medium",
   "location": "`iina/AppDelegate.swift:672` observer = center.addObserver(forName: .iinaLogoutCompleted, object: nil, queue: .main) { _ in",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "iina/AppDelegate.swift:672 observer token kept in local `observers` array, not a property of self",
   "round": 11
  },
  "iina/iina|Possible retain cycles: closures kept by self that capture self strongly|iina/AppDelegate.swift:689": {
@@ -11024,8 +11024,8 @@
   "check": "Possible retain cycles: closures kept by self that capture self strongly",
   "severity": "Medium",
   "location": "`iina/AppDelegate.swift:689` observer = center.addObserver(forName: .iinaHistoryTaskFinished, object: nil, queue: .main) { _ in",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "iina/AppDelegate.swift:689 observer token kept in local `observers` array, not a property of self",
   "round": 11
  },
  "iina/iina|Required-reason API without a privacy manifest|iina/Equalizations.swift:24": {
@@ -11033,8 +11033,8 @@
   "check": "Required-reason API without a privacy manifest",
   "severity": "High",
   "location": "`iina/Equalizations.swift:24` UserDefaults API without a privacy manifest: UserDefaults.standard.set(encoded, forKey: Preference.Key.userEQPresets.rawValue)",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "IINA is a macOS app, not an iOS app (iina/ AppKit NSSlider, Equalizations.swift:16)",
   "round": 11
  },
  "iina/iina|Unused code (N function)|deps/include/libavutil/rational.h:71": {
@@ -11042,8 +11042,8 @@
   "check": "Unused code (N function)",
   "severity": "Low",
   "location": "`deps/include/libavutil/rational.h:71` av_make_q — `static inline AVRational av_make_q(int num, int den)`",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "vendored FFmpeg header; also used by AV_TIME_BASE_Q in deps/include/libavutil/avutil.h:261",
   "round": 11
  },
  "iina/iina|Unused code (N function)|other/download_libs.sh:183": {
@@ -11051,8 +11051,8 @@
   "check": "Unused code (N function)",
   "severity": "Low",
   "location": "`other/download_libs.sh:183` download_file — `download_file() {`",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "called via xargs bash -c 'download_file' at other/download_libs.sh:198",
   "round": 11
  },
  "iina/iina|`try!` / `as!` that crash on failure (Swift)|iina/AppDelegate.swift:1460": {
@@ -11060,8 +11060,8 @@
   "check": "`try!` / `as!` that crash on failure (Swift)",
   "severity": "Low",
   "location": "`iina/AppDelegate.swift:1460` PlayerCore.lastActive.seek(relativeSecond: (event as! MPSkipIntervalCommandEvent).interval, option: .exact)",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "AppDelegate.swift:1456 skipForwardCommand always delivers MPSkipIntervalCommandEvent",
   "round": 11
  },
  "iina/iina|`try!` / `as!` that crash on failure (Swift)|iina/MPVNode.swift:104": {
@@ -11069,8 +11069,8 @@
   "check": "`try!` / `as!` that crash on failure (Swift)",
   "severity": "Low",
   "location": "`iina/MPVNode.swift:104` let objArray = obj as! [Any?]",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "MPVNode.swift:101 guarded by case is [Any?]",
   "round": 11
  },
  "iina/iina|`try!` / `as!` that crash on failure (Swift)|iina/SettingsPageKeyBindings.swift:422": {
@@ -11078,8 +11078,8 @@
   "check": "`try!` / `as!` that crash on failure (Swift)",
   "severity": "Low",
   "location": "`iina/SettingsPageKeyBindings.swift:422` self.kbTableView.scrollRowToVisible((self.mappingController.arrangedObjects as! [AnyObject]).count - 1)",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "NSArrayController.arrangedObjects is always an array; cast to [AnyObject] cannot fail",
   "round": 11
  },
  "immich-app/immich|App allows unencrypted HTTP|mobile/android/app/src/main/AndroidManifest.xml:28": {
@@ -11409,8 +11409,8 @@
   "check": "Copied logic in N group (~N lines)",
   "severity": "Medium",
   "location": "Merge CompanySerializer.create, SalesOrderShipmentSerializer.create (identical, ~15 lines): `src/backend/InvenTree/company/serializers.py:208`, `src/backend/InvenTree/order/serializers.py:1594`",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "company/serializers.py:208 and order/serializers.py:1594 create() bodies are identical and could share a helper",
   "round": 11
  },
  "inventree/InvenTree|Copied logic in N group (~N lines)|src/backend/InvenTree/part/models.py:3617": {
@@ -11418,8 +11418,8 @@
   "check": "Copied logic in N group (~N lines)",
   "severity": "Medium",
   "location": "Merge 2 copies of update_pricing_after_delete (identical, ~13 lines): `src/backend/InvenTree/part/models.py:3617`, `src/backend/InvenTree/pricing/models.py:936`",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "part/models.py:3617 and pricing/models.py:936 receiver bodies identical; one helper could serve both",
   "round": 11
  },
  "inventree/InvenTree|Credentials committed in source|src/frontend/lib/enums/ApiEndpoints.tsx:30": {
@@ -11427,8 +11427,8 @@
   "check": "Credentials committed in source",
   "severity": "Critical",
   "location": "`src/frontend/lib/enums/ApiEndpoints.tsx:30` auth_login_2fa = 'auth…',",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "ApiEndpoints.tsx:30 URL path string, not a credential",
   "round": 11
  },
  "inventree/InvenTree|Credentials committed in source|src/frontend/lib/enums/ApiEndpoints.tsx:35": {
@@ -11436,8 +11436,8 @@
   "check": "Credentials committed in source",
   "severity": "Critical",
   "location": "`src/frontend/lib/enums/ApiEndpoints.tsx:35` auth_mfa_reauthenticate = 'auth…',",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "ApiEndpoints.tsx:35 URL path string, not a credential",
   "round": 11
  },
  "inventree/InvenTree|Credentials committed in source|src/frontend/lib/enums/ApiEndpoints.tsx:37": {
@@ -11445,8 +11445,8 @@
   "check": "Credentials committed in source",
   "severity": "Critical",
   "location": "`src/frontend/lib/enums/ApiEndpoints.tsx:37` auth_trust = 'auth…',",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "ApiEndpoints.tsx:37 URL path string, not a credential",
   "round": 11
  },
  "inventree/InvenTree|Endpoints that change data without an auth check (N)|src/backend/InvenTree/plugin/urls.py:59": {
@@ -11454,8 +11454,8 @@
   "check": "Endpoints that change data without an auth check (N)",
   "severity": "High",
   "location": "`ANY /` (`src/backend/InvenTree/plugin/urls.py:59`) → changes data in `PluginsRegistry.get_plugin_config` (`PluginConfig.objects.create, PluginConfig.objects.filter`)",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "plugin/urls.py:59 public .well-known index view; only side effect is lazy get-or-create of internal PluginConfig (registry.py:290-302)",
   "round": 11
  },
  "inventree/InvenTree|File or program operations inside loops in N place|src/backend/InvenTree/plugin/_internal/registry.py:715": {
@@ -11463,8 +11463,8 @@
   "check": "File or program operations inside loops in N place",
   "severity": "Low",
   "location": "`src/backend/InvenTree/plugin/_internal/registry.py:715` PluginsRegistry.plugin_dirs — `init_filename.write_text('# InvenTree plugin directory\\n')`",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "registry.py:693-715 one-time creation of missing __init__.py per configured plugin dir (usually one); not groupable",
   "round": 11
  },
  "inventree/InvenTree|Import loops (N)|src/frontend/src/pages/part/PartPricingPanel.tsx": {
@@ -11472,8 +11472,8 @@
   "check": "Import loops (N)",
   "severity": "High",
   "location": "src/frontend/src/pages/part/PartPricingPanel.tsx → src/frontend/src/pages/part/pricing/PricingOverviewPanel.tsx → src/frontend/src/pages/part/PartPricingPanel.tsx",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "PartPricingPanel.tsx:12 imports PricingOverviewPanel; PricingOverviewPanel.tsx:42 imports panelOptions back",
   "round": 11
  },
  "inventree/InvenTree|Module-level mutable state (N place)|src/backend/InvenTree/InvenTree/ready.py:22": {
@@ -11481,8 +11481,8 @@
   "check": "Module-level mutable state (N place)",
   "severity": "Medium",
   "location": "`src/backend/InvenTree/InvenTree/ready.py:22` global _loaded_apps",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "_loaded_apps reassigned in clearLoadedApps (:23) and mutated in setAppLoaded (:29)",
   "round": 11
  },
  "inventree/InvenTree|N error silently swallowed|src/backend/InvenTree/plugin/base/barcodes/api.py:557": {
@@ -11490,8 +11490,8 @@
   "check": "N error silently swallowed",
   "severity": "High",
   "location": "`src/backend/InvenTree/plugin/base/barcodes/api.py:557` except Exception: pass",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "except Exception: pass (:557-558) discards PurchaseOrder lookup errors",
   "round": 11
  },
  "inventree/InvenTree|Personal data written to logs|src/backend/InvenTree/InvenTree/auth_overrides.py:195": {
@@ -11499,8 +11499,8 @@
   "check": "Personal data written to logs",
   "severity": "Medium",
   "location": "`src/backend/InvenTree/InvenTree/auth_overrides.py:195` logger.error('The user %s has an invalid email address', email)",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "auth_overrides.py:195 logs the signup email address",
   "round": 11
  },
  "inventree/InvenTree|Personal data written to logs|src/backend/InvenTree/InvenTree/auth_overrides.py:209": {
@@ -11508,8 +11508,8 @@
   "check": "Personal data written to logs",
   "severity": "Medium",
   "location": "`src/backend/InvenTree/InvenTree/auth_overrides.py:209` logger.info('The provided email domain for %s is not approved', email)",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "auth_overrides.py:209 logs the signup email address",
   "round": 11
  },
  "inventree/InvenTree|Personal data written to logs|src/backend/InvenTree/InvenTree/magic_login.py:73": {
@@ -11517,8 +11517,8 @@
   "check": "Personal data written to logs",
   "severity": "Medium",
   "location": "`src/backend/InvenTree/InvenTree/magic_login.py:73` logger.warning('Multiple users found with email: %s', email)",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "magic_login.py:73 logs the email address used to look up a user",
   "round": 11
  },
  "inventree/InvenTree|Raw HTML injected into pages|src/frontend/src/components/editors/TemplateEditor/CodeEditor/CodeEditor.tsx:77": {
@@ -11526,8 +11526,8 @@
   "check": "Raw HTML injected into pages",
   "severity": "Low",
   "location": "`src/frontend/src/components/editors/TemplateEditor/CodeEditor/CodeEditor.tsx:77` dom.innerHTML = `Name: <code style=\"color: #4ec9b0;\">${tag.label}</code>  (no endpoint reaches it)",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "tag comes only from the constant tags array (CodeEditor.tsx:22-54) via tagsMap lookup (:98)",
   "round": 11
  },
  "inventree/InvenTree|Shell commands built at runtime|src/backend/InvenTree/plugin/base/event/events.py:161": {
@@ -11535,8 +11535,8 @@
   "check": "Shell commands built at runtime",
   "severity": "Critical",
   "location": "`src/backend/InvenTree/plugin/base/event/events.py:161` not canAppAccessDatabase(allow_shell=True)  (no endpoint reaches it)",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "canAppAccessDatabase(allow_shell=True) is a function argument, no shell command (events.py:161)",
   "round": 11
  },
  "inventree/InvenTree|Shell commands built at runtime|src/backend/InvenTree/script/update_icons.py:22": {
@@ -11544,8 +11544,8 @@
   "check": "Shell commands built at runtime",
   "severity": "Critical",
   "location": "`src/backend/InvenTree/script/update_icons.py:22` os.system(f'npm install --prefix {TMP_FOLDER} @tabler/icons @tabler/icons-webfont')  (no endpoint reaches it)",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "TMP_FOLDER from tempfile.gettempdir() (env-dependent, update_icons.py:13) interpolated into os.system",
   "round": 11
  },
  "inventree/InvenTree|Shell commands built at runtime|tasks.py:679": {
@@ -11553,8 +11553,8 @@
   "check": "Shell commands built at runtime",
   "severity": "Critical",
   "location": "`tasks.py:679` subprocess.check_output([cmd], stderr=subprocess.STDOUT, shell=True),  (no endpoint reaches it)",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "check() is only called with constants 'yarn --version' and 'node --version' (tasks.py:687-688)",
   "round": 11
  },
  "inventree/InvenTree|Unused code (N function)|src/backend/InvenTree/InvenTree/cache.py:183": {
@@ -11562,8 +11562,8 @@
   "check": "Unused code (N function)",
   "severity": "Low",
   "location": "`src/backend/InvenTree/InvenTree/cache.py:183` get_cached_content_types — `def get_cached_content_types(cache_key: str = 'all_content_types') -> list:`",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "called at InvenTree/helpers_model.py:349, audit/permissions.py:50, serializers.py:1092",
   "round": 11
  },
  "inventree/InvenTree|Unused code (N function)|src/backend/InvenTree/part/helpers.py:124": {
@@ -11571,8 +11571,8 @@
   "check": "Unused code (N function)",
   "severity": "Low",
   "location": "`src/backend/InvenTree/part/helpers.py:124` get_part_image_directory — `def get_part_image_directory() -> str:`",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "called at part/serializers.py:998",
   "round": 11
  },
  "inventree/InvenTree|Unused code (N function)|src/frontend/src/components/render/StatusRenderer.tsx:130": {
@@ -11580,8 +11580,8 @@
   "check": "Unused code (N function)",
   "severity": "Low",
   "location": "`src/frontend/src/components/render/StatusRenderer.tsx:130` getStatusCodeName — `export function getStatusCodeName(`",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "getStatusCodeName referenced nowhere else; not exported via src/frontend/lib",
   "round": 11
  },
  "jasontaylordev/CleanArchitecture|Copied logic in N group (~N lines)|src/Application/TodoItems/Commands/DeleteTodoItem/DeleteTodoItem.cs:16": {
@@ -11589,8 +11589,8 @@
   "check": "Copied logic in N group (~N lines)",
   "severity": "Medium",
   "location": "Merge DeleteTodoItemCommandHandler.Handle, UpdateTodoItemCommandHandler.Handle, UpdateTodoItemDetailCommandHandler.Handle (100% similar, ~23 lines): `src/Application/TodoItems/Commands/DeleteTodoItem/DeleteTodoItem.cs:16`, `src/Application/TodoItems/Commands/UpdateTodoItem/UpdateTodoItem.cs:23`, `src/Application/TodoItems/Commands/UpdateTodoItemDetail/UpdateTodoItemDetail.cs:26`",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "DeleteTodoItem.cs:23 removes the entity while UpdateTodoItem.cs:30 sets fields: CQRS handler boilerplate, different behavior",
   "round": 11
  },
  "javalin/javalin|Dependency loops (N)|javalin-ssl/src/main/kotlin/io/javalin/community/ssl/SslConfig.kt": {
@@ -11873,8 +11873,8 @@
   "check": "Credentials in configuration files",
   "severity": "Critical",
   "location": "`src/main/resources/config/application-secret-samples.yml:20` base64-secret = ******** — `base64-secret: bXkt…`",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "application-secret-samples.yml:11,20 sample secret; base64 decodes to 'my-secret-key-which-should-be-changed-in-production'",
   "round": 11
  },
  "jhipster/jhipster-sample-app|Endpoints that change data without an auth check (N)|src/main/java/io/github/jhipster/sample/web/rest/LabelResource.java:51": {
@@ -11882,8 +11882,8 @@
   "check": "Endpoints that change data without an auth check (N)",
   "severity": "High",
   "location": "`POST ` (`src/main/java/io/github/jhipster/sample/web/rest/LabelResource.java:51`) → changes data in `LabelResource.createLabel` (`labelRepository.save`)",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "SecurityConfiguration.java:75 /api/** requires authenticated()",
   "round": 11
  },
  "jhipster/jhipster-sample-app|Endpoints that change data without an auth check (N)|src/main/java/io/github/jhipster/sample/web/rest/OperationResource.java:188": {
@@ -11891,8 +11891,8 @@
   "check": "Endpoints that change data without an auth check (N)",
   "severity": "High",
   "location": "`DELETE ` (`src/main/java/io/github/jhipster/sample/web/rest/OperationResource.java:188`) → changes data in `OperationResource.deleteOperation` (`operationRepository.deleteById`)",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "SecurityConfiguration.java:75 /api/** requires authenticated()",
   "round": 11
  },
  "jhipster/jhipster-sample-app|Endpoints that change data without an auth check (N)|src/main/java/io/github/jhipster/sample/web/rest/OperationResource.java:56": {
@@ -11900,8 +11900,8 @@
   "check": "Endpoints that change data without an auth check (N)",
   "severity": "High",
   "location": "`POST ` (`src/main/java/io/github/jhipster/sample/web/rest/OperationResource.java:56`) → changes data in `OperationResource.createOperation` (`operationRepository.save`)",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "SecurityConfiguration.java:75 /api/** requires authenticated()",
   "round": 11
  },
  "jhipster/jhipster-sample-app|Passwords written into docker-compose|src/main/docker/jhipster-control-center.yml:45": {
@@ -11909,8 +11909,8 @@
   "check": "Passwords written into docker-compose",
   "severity": "Medium",
   "location": "`src/main/docker/jhipster-control-center.yml:45` JHIPSTER_SECURITY_AUTHENTICATION_JWT_BASE64_SECRET: ******** — `- JHIPSTER_SECURITY_AUTHENTICATION_JWT_BASE64_SECRET=bXkt…`",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "src/main/docker/jhipster-control-center.yml:45 base64 decodes to 'my-secret-key-which-should-be-changed-in-production...', a placeholder; dev compose bound to 127.0.0.1 (line 51)",
   "round": 11
  },
  "jhipster/jhipster-sample-app|Raw HTML injected into pages|src/main/webapp/app/shared/language/translate.directive.ts:47": {
@@ -11918,8 +11918,8 @@
   "check": "Raw HTML injected into pages",
   "severity": "Low",
   "location": "`src/main/webapp/app/shared/language/translate.directive.ts:47` this.el.nativeElement.innerHTML = value;  (no endpoint reaches it)",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "translation interpolates translateValues such as {username: account()?.login} (account/password/password.html:5) into innerHTML unescaped",
   "round": 11
  },
  "jhipster/jhipster-sample-app|SQL assembled from strings|src/main/java/io/github/jhipster/sample/repository/BankAccountRepository.java:17": {
@@ -11927,8 +11927,8 @@
   "check": "SQL assembled from strings",
   "severity": "Low",
   "location": "`src/main/java/io/github/jhipster/sample/repository/BankAccountRepository.java:17` @Query(\"select bankAccount from BankAccount bankAccount where bankAccount.user.login = ?#{authentication.name}\")  (interpolates: authentication.name)  (no endpoint reaches it)",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "?#{authentication.name} is a Spring Data SpEL bind parameter, not string concatenation (BankAccountRepository.java:17)",
   "round": 11
  },
  "jhipster/jhipster-sample-app|Unused code (N function)|src/main/webapp/app/shared/jhipster/problem-details.ts:35": {
@@ -11936,8 +11936,8 @@
   "check": "Unused code (N function)",
   "severity": "Low",
   "location": "`src/main/webapp/app/shared/jhipster/problem-details.ts:35` isProblemWithMessage — `export const isProblemWithMessage = (data: any): data is ProblemWithMessage => data?.type === ProblemWithMessageType;`",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "isProblemWithMessage referenced nowhere else in src/",
   "round": 11
  },
  "junegunn/fzf|Container runs as root|Dockerfile:1": {
@@ -12005,8 +12005,8 @@
   "check": "Container runs as root",
   "severity": "Medium",
   "location": "`Dockerfile:1` no USER after alpine:3.24 — `FROM alpine:3.24`",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "docker/etc/php85/php-fpm.conf:8 user = nginx and nginx.conf:1 user nginx: the app runs as non-root (like uwsgi uid)",
   "round": 11
  },
  "kanboard/kanboard|Copied logic in N group (~N lines)|assets/js/components/select-dropdown-autocomplete.js:118": {
@@ -12014,8 +12014,8 @@
   "check": "Copied logic in N group (~N lines)",
   "severity": "Medium",
   "location": "Merge 2 copies of moveDown (identical, ~9 lines): `assets/js/components/select-dropdown-autocomplete.js:118`, `assets/js/components/suggest-menu.js:101`",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "select-dropdown-autocomplete.js:118 and suggest-menu.js:101 moveDown identical, differing only by resetSelection's selector",
   "round": 11
  },
  "kanboard/kanboard|Important code no test reaches (N function)|app/Schema/Mysql.php:1474": {
@@ -12023,8 +12023,8 @@
   "check": "Important code no test reaches (N function)",
   "severity": "Medium",
   "location": "`app/Schema/Mysql.php:1474` version_18: does I/O ($pdo.exec) — `function version_18(PDO $pdo)`",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "tests/units/Base.php registers DatabaseProvider which runs runMigrations (DatabaseProvider.php:30-31,102) from version 1 on a fresh DB; unit_tests.yml runs MySQL suite",
   "round": 11
  },
  "kanboard/kanboard|Important code no test reaches (N function)|app/Schema/Postgres.php:33": {
@@ -12032,8 +12032,8 @@
   "check": "Important code no test reaches (N function)",
   "severity": "Medium",
   "location": "`app/Schema/Postgres.php:33` version_113: does I/O ($pdo.exec) — `function version_113(PDO $pdo)`",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "tests/units/Base.php -> DatabaseProvider runMigrations runs every version_N on a fresh Postgres DB (units.postgres.xml, unit_tests.yml)",
   "round": 11
  },
  "kanboard/kanboard|Important code no test reaches (N function)|app/Schema/Sqlite.php:111": {
@@ -12041,8 +12041,8 @@
   "check": "Important code no test reaches (N function)",
   "severity": "Medium",
   "location": "`app/Schema/Sqlite.php:111` version_120: does I/O ($pdo.exec) — `function version_120(PDO $pdo)`",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "tests/units/Base.php -> DatabaseProvider::runMigrations runs every version_N on the fresh SQLite test DB",
   "round": 11
  },
  "kanboard/kanboard|Plain-HTTP URLs in code|libs/swiftmailer/swiftmailer_generate_mimes_config.php:4": {
@@ -12050,8 +12050,8 @@
   "check": "Plain-HTTP URLs in code",
   "severity": "Low",
   "location": "`libs/swiftmailer/swiftmailer_generate_mimes_config.php:4` define('APACHE_MIME_TYPES_URL', 'http://svn.apache.org/repos/asf/httpd/httpd/trunk/docs/conf/mime.types');",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "libs/swiftmailer/swiftmailer_generate_mimes_config.php:4 vendored SwiftMailer library under libs/",
   "round": 11
  },
  "kanboard/kanboard|Writes inside loops in N place|libs/swiftmailer/classes/Swift/ByteStream/AbstractFilterableInputStream.php:176": {
@@ -12059,8 +12059,8 @@
   "check": "Writes inside loops in N place",
   "severity": "Low",
   "location": "`libs/swiftmailer/classes/Swift/ByteStream/AbstractFilterableInputStream.php:176` Swift_ByteStream_AbstractFilterableInputStream._doWrite — `$stream->write($bytes);`",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "vendored swiftmailer under libs/",
   "round": 11
  },
  "kanboard/kanboard|Writes inside loops in N place|libs/swiftmailer/classes/Swift/ByteStream/ArrayByteStream.php:179": {
@@ -12068,8 +12068,8 @@
   "check": "Writes inside loops in N place",
   "severity": "Low",
   "location": "`libs/swiftmailer/classes/Swift/ByteStream/ArrayByteStream.php:179` Swift_ByteStream_ArrayByteStream.flushBuffers — `$stream->flushBuffers();`",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "vendored swiftmailer under libs/",
   "round": 11
  },
  "karakeep-app/karakeep|Any website may call this API (CORS *)|packages/api/index.ts:72": {
@@ -12631,8 +12631,8 @@
   "check": "Import loops (N)",
   "severity": "High",
   "location": "packages/fields-document/src/DocumentEditor/lists-shared.ts → packages/fields-document/src/DocumentEditor/toolbar-state-shared.ts → packages/fields-document/src/DocumentEditor/lists-shared.ts",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "lists-shared.ts:3 imports toolbar-state-shared; toolbar-state-shared.ts:9 imports lists-shared, value imports",
   "round": 11
  },
  "knadh/listmonk|Array searches inside loops over loaded data (N)|static/admin/assets/js/views/campaign.js:41": {
@@ -12640,8 +12640,8 @@
   "check": "Array searches inside loops over loaded data (N)",
   "severity": "Low",
   "location": "`static/admin/assets/js/views/campaign.js:41` component — `lists = (window._lists || []).filter((l) => sel.includes(l.id));`",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "static/admin/assets/js/views/campaign.js:41 searched array sel is a few ?list_id query params, not loaded data",
   "round": 11
  },
  "knadh/listmonk|Array searches inside loops over loaded data (N)|static/admin/assets/js/views/campaigns.js:136": {
@@ -12649,8 +12649,8 @@
   "check": "Array searches inside loops over loaded data (N)",
   "severity": "Low",
   "location": "`static/admin/assets/js/views/campaigns.js:136` component — `const stats = data.find((c) => c.id === Number(row.dataset.campaignId));`",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "static/admin/assets/js/views/campaigns.js:136 data.find for every running row; data loaded from the API",
   "round": 11
  },
  "knadh/listmonk|Dependency loops (N)|static/admin/assets/js/email-builder/src/documents/blocks/ColumnsContainer/ColumnsContainerEditor.tsx": {
@@ -12658,8 +12658,8 @@
   "check": "Dependency loops (N)",
   "severity": "Medium",
   "location": "static/admin/assets/js/email-builder/src/documents/blocks/ColumnsContainer/ColumnsContainerEditor.tsx → static/admin/assets/js/email-builder/src/documents/editor/EditorBlock.tsx → static/admin/assets/js/email-builder/src/documents/editor/core.tsx → static/admin/assets/js/email-builder/src/documents/blocks/ColumnsContainer/ColumnsContainerEditor.tsx (7 files in the loop)",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "ColumnsContainerEditor.tsx:5 -> EditorBlock.tsx:3 -> core.tsx:18 value imports; project-maintained customized source (README)",
   "round": 11
  },
  "knadh/listmonk|HTTP servers without timeouts (Go)|cmd/init.go:1156": {
@@ -12667,8 +12667,8 @@
   "check": "HTTP servers without timeouts (Go)",
   "severity": "Low",
   "location": "`cmd/init.go:1156` httpSrv := &http.Server{Addr: ko.String(\"app.address\"), Handler: srv}",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "init.go:1156 http.Server without timeouts",
   "round": 11
  },
  "knadh/listmonk|N error silently swallowed|static/admin/assets/js/main.js:68": {
@@ -12676,8 +12676,8 @@
   "check": "N error silently swallowed",
   "severity": "Medium",
   "location": "`static/admin/assets/js/main.js:68` }).catch(() => { });",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": ".catch(() => { }) (:68) discards fetch errors with no log",
   "round": 11
  },
  "knadh/listmonk|N error silently swallowed|static/admin/assets/js/views/settings.js:478": {
@@ -12685,8 +12685,8 @@
   "check": "N error silently swallowed",
   "severity": "Medium",
   "location": "`static/admin/assets/js/views/settings.js:478` }).catch(() => { });",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": ".catch(() => { }) (:478) discards errors, including from the settings api call in the then-handler",
   "round": 11
  },
  "knadh/listmonk|Third-party scripts without integrity hashes|docs/site/layouts/partials/footer.html:12": {
@@ -12694,8 +12694,8 @@
   "check": "Third-party scripts without integrity hashes",
   "severity": "Medium",
   "location": "`docs/site/layouts/partials/footer.html:12` <script src=…buttons.github.io…> without integrity= — `<script async defer src=\"https://buttons.github.io/buttons.js\"></script>`",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "footer.html:12 buttons.github.io script without integrity",
   "round": 11
  },
  "knadh/listmonk|Third-party scripts without integrity hashes|static/public/templates/subscription-form.html:41": {
@@ -12703,8 +12703,8 @@
   "check": "Third-party scripts without integrity hashes",
   "severity": "Medium",
   "location": "`static/public/templates/subscription-form.html:41` <script src=…js.hcaptcha.com…> without integrity= — `<script src=\"https://js.hcaptcha.com/1/api.js\" async defer></script>`",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "subscription-form.html:41 hcaptcha script without integrity",
   "round": 11
  },
  "knadh/listmonk|`rm -rf` on a variable that may be empty|Makefile:112": {
@@ -12712,8 +12712,8 @@
   "check": "`rm -rf` on a variable that may be empty",
   "severity": "Medium",
   "location": "`Makefile:112` rm -rf \"$(EMAIL_BUILDER)/dist\" dist",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "EMAIL_BUILDER constant at Makefile:20 (FRONTEND=static/admin at :14)",
   "round": 11
  },
  "koel/koel|Import loops (N)|app/Jobs/DeleteUserJob.php": {
@@ -13081,8 +13081,8 @@
   "check": "Container runs as root",
   "severity": "Medium",
   "location": "`extra/linux/docker/alpine/Dockerfile:122` no USER after scratch — `FROM scratch AS cross-binary`",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "extra/linux/docker/alpine/Dockerfile:122 FROM scratch artifact-export stage holding a binary; never run",
   "round": 11
  },
  "lapce/lapce|Container runs as root|extra/linux/docker/debian/Dockerfile:185": {
@@ -13090,8 +13090,8 @@
   "check": "Container runs as root",
   "severity": "Medium",
   "location": "`extra/linux/docker/debian/Dockerfile:185` no USER after scratch — `FROM scratch AS cross-package`",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "extra/linux/docker/debian/Dockerfile:185 FROM scratch stage only holds a .deb for export; never run",
   "round": 11
  },
  "lapce/lapce|Container runs as root|extra/linux/docker/ubuntu/Dockerfile:212": {
@@ -13099,8 +13099,8 @@
   "check": "Container runs as root",
   "severity": "Medium",
   "location": "`extra/linux/docker/ubuntu/Dockerfile:212` no USER after scratch — `FROM scratch AS cross-package`",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "extra/linux/docker/ubuntu/Dockerfile:212 FROM scratch stage only holds a .deb for export; never run",
   "round": 11
  },
  "laravel/framework|Container runs as root|.oss-scanner/Dockerfile:7": {
@@ -13240,8 +13240,8 @@
   "check": "Container runs as root",
   "severity": "Medium",
   "location": "`.dev/dockerfile:1` no USER after php:8.4-apache — `FROM php:8.4-apache`",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": ".dev/dockerfile:1 development-only image",
   "round": 11
  },
  "leantime/leantime|Copied logic in N group (~N lines)|public/assets/css/libs/fontawesome-free/js/brands.js:88": {
@@ -13249,8 +13249,8 @@
   "check": "Copied logic in N group (~N lines)",
   "severity": "Medium",
   "location": "Merge 6 copies of _arrayLikeToArray (identical, ~35 lines): `public/assets/css/libs/fontawesome-free/js/brands.js:88`, `public/assets/css/libs/fontawesome-free/js/conflict-detection.js:84`, `public/assets/css/libs/fontawesome-free/js/fontawesome.js:219`, `public/assets/css/libs/fontawesome-free/js/regular.js:88`, `public/assets/css/libs/fontawesome-free/js/solid.js:88`, `public/assets/css/libs/fontawesome-free/js/v4-shims.js:65`",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "public/assets/css/libs/fontawesome-free/js/brands.js:88 vendored Font Awesome build (Babel helpers)",
   "round": 11
  },
  "leantime/leantime|Credentials committed in source|app/Core/Configuration/DefaultConfig.php:212": {
@@ -13258,8 +13258,8 @@
   "check": "Credentials committed in source",
   "severity": "Critical",
   "location": "`app/Core/Configuration/DefaultConfig.php:212` public string $sessionPassword = '3evB…';",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "DefaultConfig.php:211-212 secret-shaped session key used as app.key default when not overridden",
   "round": 11
  },
  "leantime/leantime|Credentials committed in source|config/configuration.sample.php:76": {
@@ -13267,8 +13267,8 @@
   "check": "Credentials committed in source",
   "severity": "Critical",
   "location": "`config/configuration.sample.php:76` public $sessionPassword = '3evB…';  // Salting sessions. Replace with a strong password",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "configuration.sample.php:76 sample config template with 'Replace with a strong password' comment",
   "round": 11
  },
  "leantime/leantime|N error silently swallowed|app/Domain/Reports/Templates/partials/stakeholder/page-overview.blade.php:628": {
@@ -13276,8 +13276,8 @@
   "check": "N error silently swallowed",
   "severity": "Medium",
   "location": "`app/Domain/Reports/Templates/partials/stakeholder/page-overview.blade.php:628` try { localStorage.setItem(KEY, isNowCollapsed ? '1' : '0'); } catch (e) {}",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "catch (e) {} (:628) discards localStorage errors",
   "round": 11
  },
  "leantime/leantime|Pages loading scripts, styles or forms over plain HTTP|public/assets/js/libs/simple-color-picker-master/example.html:17": {
@@ -13285,8 +13285,8 @@
   "check": "Pages loading scripts, styles or forms over plain HTTP",
   "severity": "Medium",
   "location": "`public/assets/js/libs/simple-color-picker-master/example.html:17` <script type=\"text/javascript\" src=\"http://code.jquery.com/jquery-1.4.3.min.js\"></script>",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "public/assets/js/libs/simple-color-picker-master/example.html:17 is the example page of a vendored third-party library under public/assets/js/libs",
   "round": 11
  },
  "leantime/leantime|Pages loading scripts, styles or forms over plain HTTP|public/assets/js/libs/simple-color-picker-master/spec-runner.html:15": {
@@ -13294,8 +13294,8 @@
   "check": "Pages loading scripts, styles or forms over plain HTTP",
   "severity": "Medium",
   "location": "`public/assets/js/libs/simple-color-picker-master/spec-runner.html:15` <script type=\"text/javascript\" src=\"http://code.jquery.com/jquery-1.4.3.min.js\"></script>",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "public/assets/js/libs/simple-color-picker-master/spec-runner.html:15 is the spec runner of a vendored third-party library",
   "round": 11
  },
  "leantime/leantime|Plain-HTTP URLs in code|public/assets/js/libs/jquery.nyroModal/js/jquery.nyroModal.custom.js:1751": {
@@ -13303,8 +13303,8 @@
   "check": "Plain-HTTP URLs in code",
   "severity": "Low",
   "location": "`public/assets/js/libs/jquery.nyroModal/js/jquery.nyroModal.custom.js:1751` url: 'http://api.embed.ly/1/oembed',",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "public/assets/js/libs/jquery.nyroModal/js/jquery.nyroModal.custom.js:1751 vendored third-party jQuery plugin",
   "round": 11
  },
  "leantime/leantime|Raw HTML injected into pages|app/Domain/Gamecenter/Js/game-snake.js:1055": {
@@ -13312,8 +13312,8 @@
   "check": "Raw HTML injected into pages",
   "severity": "Medium",
   "location": "`app/Domain/Gamecenter/Js/game-snake.js:1055` elmHighscorePanel.innerHTML = leantime.i18n.__(\"label.snake_highscore\").replace(\"%s\", localStorage.jsSnakeHighScore);",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "value is the snake length number just stored at game-snake.js:1054 plus a fixed i18n label; a number can't carry HTML",
   "round": 11
  },
  "leantime/leantime|Raw HTML injected into pages|app/Domain/Gamecenter/Js/game-snake.js:785": {
@@ -13321,8 +13321,8 @@
   "check": "Raw HTML injected into pages",
   "severity": "Medium",
   "location": "`app/Domain/Gamecenter/Js/game-snake.js:785` gameEndTxt.innerHTML = \"JavaScript Snake<p></p>\" + message + \"<p></p>\";",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "message is only i18n of fixed keys text.snake_you_died/you_win (game-snake.js:813,817)",
   "round": 11
  },
  "leantime/leantime|Writes inside loops in N place|app/Domain/Plugins/Services/Plugins.php:1175": {
@@ -13330,8 +13330,8 @@
   "check": "Writes inside loops in N place",
   "severity": "Low",
   "location": "`app/Domain/Plugins/Services/Plugins.php:1175` Plugins.checkForUpdates — `$this->notifyUpdateOnce($plugin, $version);`",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "notifyUpdateOnce writes notification + saveSetting per plugin (Plugins.php:1545-1550)",
   "round": 11
  },
  "linkwarden/linkwarden|Important code no test reaches (N function)|apps/extension/src/@/lib/auth/auth.ts:24": {
@@ -13546,8 +13546,8 @@
   "check": "Container runs as root",
   "severity": "Medium",
   "location": "`docker/nginx/Dockerfile:1` no USER after nginx:alpine — `FROM nginx:alpine`",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "docker/compose.yaml dev setup (xdebug, source volume mounts); not shipped",
   "round": 11
  },
  "linuxserver/Heimdall|Container runs as root|docker/php/Dockerfile:1": {
@@ -13555,8 +13555,8 @@
   "check": "Container runs as root",
   "severity": "Medium",
   "location": "`docker/php/Dockerfile:1` no USER after php:8.4-fpm — `FROM php:8.4-fpm`",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "docker/php/Dockerfile:3 installs xdebug for docker/compose.yaml dev setup; not shipped",
   "round": 11
  },
  "linuxserver/Heimdall|Import loops (N)|vendor/filp/whoops/src/Whoops/Handler/HandlerInterface.php": {
@@ -13564,8 +13564,8 @@
   "check": "Import loops (N)",
   "severity": "High",
   "location": "vendor/filp/whoops/src/Whoops/Handler/HandlerInterface.php → vendor/filp/whoops/src/Whoops/RunInterface.php → vendor/filp/whoops/src/Whoops/Handler/HandlerInterface.php",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "vendor/filp/whoops is vendored third-party code",
   "round": 11
  },
  "linuxserver/Heimdall|Import loops (N)|vendor/laravel/framework/src/Illuminate/Bus/Batch.php": {
@@ -13573,8 +13573,8 @@
   "check": "Import loops (N)",
   "severity": "High",
   "location": "vendor/laravel/framework/src/Illuminate/Bus/Batch.php → vendor/laravel/framework/src/Illuminate/Bus/Events/BatchCanceled.php → vendor/laravel/framework/src/Illuminate/Bus/Batch.php (4 files in the loop)",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "vendor/laravel/framework/... is a vendored Composer library, not the project's code",
   "round": 11
  },
  "linuxserver/Heimdall|Import loops (N)|vendor/myclabs/deep-copy/src/DeepCopy/DeepCopy.php": {
@@ -13582,8 +13582,8 @@
   "check": "Import loops (N)",
   "severity": "High",
   "location": "vendor/myclabs/deep-copy/src/DeepCopy/DeepCopy.php → vendor/myclabs/deep-copy/src/DeepCopy/TypeFilter/Spl/ArrayObjectFilter.php → vendor/myclabs/deep-copy/src/DeepCopy/DeepCopy.php (3 files in the loop)",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "vendor/myclabs/deep-copy/... is a vendored Composer library",
   "round": 11
  },
  "livebook-dev/livebook|Code-signing protections turned off (entitlements)|rel/app/src-tauri/App.entitlements:11": {
@@ -15149,8 +15149,8 @@
   "check": "App allows unencrypted HTTP",
   "severity": "Medium",
   "location": "`android/app/src/debug/AndroidManifest.xml:6` usesCleartextTraffic=\"true — `android:usesCleartextTraffic=\"true\"`",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "android/app/src/debug/AndroidManifest.xml:6 debug build manifest only, not shipped config",
   "round": 11
  },
  "mattermost/mattermost-mobile|App allows unencrypted HTTP|android/app/src/main/AndroidManifest.xml:57": {
@@ -15158,8 +15158,8 @@
   "check": "App allows unencrypted HTTP",
   "severity": "Medium",
   "location": "`android/app/src/main/AndroidManifest.xml:57` usesCleartextTraffic=\"true — `android:usesCleartextTraffic=\"true\"`",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "android/app/src/main/AndroidManifest.xml:57 plus res/xml/network_security_config.xml base-config cleartextTrafficPermitted=true in release app",
   "round": 11
  },
  "mattermost/mattermost-mobile|App allows unencrypted HTTP|ios/Mattermost/Info.plist:47": {
@@ -15167,8 +15167,8 @@
   "check": "App allows unencrypted HTTP",
   "severity": "Medium",
   "location": "`ios/Mattermost/Info.plist:47` NSAllowsArbitraryLoads</key>\n\t\t<true/> — `<key>NSAllowsArbitraryLoads</key>`",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "ios/Mattermost/Info.plist:47 NSAllowsArbitraryLoads true in the shipped app's ATS config",
   "round": 11
  },
  "mattermost/mattermost-mobile|Array searches inside loops over loaded data (N)|app/database/operator/utils/general.ts:122": {
@@ -15176,8 +15176,8 @@
   "check": "Array searches inside loops over loaded data (N)",
   "severity": "Low",
   "location": "`app/database/operator/utils/general.ts:122` prepareDestroyPermanentlyChildrenAssociatedRecords — `const promises = Object.entries(associations).`",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "app/database/operator/utils/general.ts:122 filters the model class's static associations schema, not a search over loaded records",
   "round": 11
  },
  "mattermost/mattermost-mobile|File or program operations inside loops in N place|detox/utils/check-server-mutation-manifest.js:74": {
@@ -15185,8 +15185,8 @@
   "check": "File or program operations inside loops in N place",
   "severity": "Low",
   "location": "`detox/utils/check-server-mutation-manifest.js:74` main — `fs.readFileSync(file, 'utf8'),`",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "check-server-mutation-manifest.js:72-74 readFileSync per spec file listed from disk",
   "round": 11
  },
  "mattermost/mattermost-mobile|Import loops (N)|app/products/calls/screens/call_screen/call_screen.tsx": {
@@ -15194,8 +15194,8 @@
   "check": "Import loops (N)",
   "severity": "High",
   "location": "app/products/calls/screens/call_screen/call_screen.tsx → app/products/calls/screens/call_screen/participant_card.tsx → app/products/calls/screens/call_screen/call_screen.tsx",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "call_screen.tsx:42 imports ParticipantCard; participant_card.tsx:12 imports avatarL etc. from call_screen (value imports both ways)",
   "round": 11
  },
  "mattermost/mattermost-mobile|Important code no test reaches (N function)|ios/Gekidou/Sources/Gekidou/Storage/Database+Channels.swift:63": {
@@ -15203,8 +15203,8 @@
   "check": "Important code no test reaches (N function)",
   "severity": "High",
   "location": "`ios/Gekidou/Sources/Gekidou/Storage/Database+Channels.swift:63` Database.getCurrentChannelWithTeam: does I/O (db.prepareRowIterator) — `public func getCurrentChannelWithTeam<T: Codable>(_ serverUrl: String) -> T? {`",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "only caller is ios/MattermostShare/Services/ChannelService.swift; Gekidou/Tests only test connection/iteration, MattermostTests never reference it",
   "round": 11
  },
  "mattermost/mattermost-mobile|Network calls without a timeout|app/screens/browse_channels/search_handler.tsx:174": {
@@ -15212,8 +15212,8 @@
   "check": "Network calls without a timeout",
   "severity": "Medium",
   "location": "`app/screens/browse_channels/search_handler.tsx:174` fetch(",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "app/screens/browse_channels/search_handler.tsx:174 `fetch` is a local alias for fetchChannels (app/actions/remote/channel.ts:960), which goes through NetworkManager's native client with session timeout config (app/managers/network_manager.ts:145)",
   "round": 11
  },
  "mattermost/mattermost-mobile|Plain-HTTP URLs in code|detox/utils/webhook_utils.js:246": {
@@ -15221,8 +15221,8 @@
   "check": "Plain-HTTP URLs in code",
   "severity": "Medium",
   "location": "`detox/utils/webhook_utils.js:246` 'http://www.mattermost.org/wp-content/uploads/2016/04/icon.png',",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "detox/utils/webhook_utils.js:246 icon URL in an e2e test fixture dialog",
   "round": 11
  },
  "mattermost/mattermost-mobile|Plain-HTTP URLs in code|detox/webhook_server.js:298": {
@@ -15230,8 +15230,8 @@
   "check": "Plain-HTTP URLs in code",
   "severity": "Medium",
   "location": "`detox/webhook_server.js:298` icon_url: 'http://www.mattermost.org/wp-content/uploads/2016/04/icon.png',",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "detox/webhook_server.js:298 icon URL in an e2e test webhook server fixture",
   "round": 11
  },
  "mattermost/mattermost-mobile|Queries or requests inside loops (N) in N place|app/managers/redaction_revalidation_manager.ts:183": {
@@ -15239,8 +15239,8 @@
   "check": "Queries or requests inside loops (N) in N place",
   "severity": "Medium",
   "location": "`app/managers/redaction_revalidation_manager.ts:183` RedactionRevalidationManager.drain: RedactionRevalidationManager.drain calls RedactionRevalidationManager.runPage() inside a loop (line 183), and that reaches query.fetch() — `this.runPage(serverUrl, batch);`",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "redaction_revalidation_manager.ts:172 concurrency-capped scheduler (MAX_CONCURRENT_REQUESTS = 3, line 30); pageable posts already batched into one page",
   "round": 11
  },
  "mattermost/mattermost-mobile|Queries or requests inside loops (N) in N place|ios/Gekidou/Sources/Gekidou/Storage/Database+Mentions.swift:10": {
@@ -15248,8 +15248,8 @@
   "check": "Queries or requests inside loops (N) in N place",
   "severity": "Medium",
   "location": "`ios/Gekidou/Sources/Gekidou/Storage/Database+Mentions.swift:10` Database.getTotalMentions: Database.getTotalMentions calls Database.getThreadMentions() inside a loop (line 10), and that reaches db.scalar() — `mentions += (getChannelMentions(db) + getThreadMentions(db))`",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "Database+Mentions.swift:10 two SQL queries per active server database",
   "round": 11
  },
  "mattermost/mattermost-mobile|Queries or requests inside loops (N) in N place|ios/MattermostShare/Services/ServerService.swift:26": {
@@ -15257,8 +15257,8 @@
   "check": "Queries or requests inside loops (N) in N place",
   "severity": "Medium",
   "location": "`ios/MattermostShare/Services/ServerService.swift:26` ServerService.getServers: ServerService.getServers calls ServerService.updateServerSettings() inside a loop (line 26), and that reaches db.scalar() — `if let s = updateServerSettings(server) {`",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "ServerService.swift:26 updateServerSettings issues several getConfig queries per server (lines 34-38)",
   "round": 11
  },
  "mattermost/mattermost-mobile|SQL assembled from strings|app/queries/servers/channel.ts:692": {
@@ -15266,8 +15266,8 @@
   "check": "SQL assembled from strings",
   "severity": "Low",
   "location": "`app/queries/servers/channel.ts:692` Q.unsafeSqlQuery(`SELECT DISTINCT my.* FROM ${MY_CHANNEL} my  (interpolates: displayname, take)  (no endpoint reaches it)",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "term passes sanitizeLikeString which replaces every non-letter/digit (app/helpers/database/index.ts:93-94); take is a number",
   "round": 11
  },
  "mattermost/mattermost-mobile|SQL assembled from strings|app/queries/servers/user.ts:143": {
@@ -15275,8 +15275,8 @@
   "check": "SQL assembled from strings",
   "severity": "Low",
   "location": "`app/queries/servers/user.ts:143` Q.unsafeSqlQuery(`SELECT DISTINCT u.* FROM User u  (interpolates: General.DM_CHANNEL)  (no endpoint reaches it)",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "memberIds joined into the SQL unescaped (user.ts:147) in this statement",
   "round": 11
  },
  "mattermost/mattermost-mobile|SQL assembled from strings|app/screens/find_channels/utils.ts:20": {
@@ -15284,8 +15284,8 @@
   "check": "SQL assembled from strings",
   "severity": "Low",
   "location": "`app/screens/find_channels/utils.ts:20` Q.unsafeSqlQuery(`select distinct c.* from ${MY_CHANNEL} my  (interpolates: idsStr)  (no endpoint reaches it)",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "idsStr built from model ids joined into SQL without escaping (utils.ts:17)",
   "round": 11
  },
  "mattermost/mattermost-mobile|Shell commands built at runtime|detox/maestro/scripts/set_timezone.js:23": {
@@ -15293,8 +15293,8 @@
   "check": "Shell commands built at runtime",
   "severity": "Low",
   "location": "`detox/maestro/scripts/set_timezone.js:23` execSync(`xcrun simctl spawn booted launchctl setenv TZ \"${timezone}\"`, {stdio: 'pipe'});  (no endpoint reaches it) *(script)*",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "timezone validated by /^[A-Za-z0-9/_+-]+$/ before use (set_timezone.js:10)",
   "round": 11
  },
  "mattermost/mattermost-mobile|Unused code (N function)|app/products/agents/database/queries/thread.ts:71": {
@@ -15302,8 +15302,8 @@
   "check": "Unused code (N function)",
   "severity": "Low",
   "location": "`app/products/agents/database/queries/thread.ts:71` getAIThreadById — `export async function getAIThreadById(database: Database, threadId: string) {`",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "getAIThreadById referenced nowhere else in app/ or tests",
   "round": 11
  },
  "mattermost/mattermost-mobile|Writes inside loops in N place|android/app/src/main/java/com/mattermost/helpers/database_extension/Post.kt:238": {
@@ -15311,8 +15311,8 @@
   "check": "Writes inside loops in N place",
   "severity": "Low",
   "location": "`android/app/src/main/java/com/mattermost/helpers/database_extension/Post.kt:238` handlePosts — `insertPost(db, jsonPost)`",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "Post.kt:237-240 insert/update per post in data loop",
   "round": 11
  },
  "mattermost/mattermost-mobile|`rm -rf` on a variable that may be empty|detox/create_android_emulator.sh:59": {
@@ -15320,8 +15320,8 @@
   "check": "`rm -rf` on a variable that may be empty",
   "severity": "Medium",
   "location": "`detox/create_android_emulator.sh:59` rm -rf \"${AVD_NAME}/snapshots\" 2>/dev/null || true",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "AVD_NAME always non-empty: create_android_emulator.sh:12 contains literal _api_",
   "round": 11
  },
  "mattermost/mattermost-mobile|`try!` / `as!` that crash on failure (Swift)|ios/Gekidou/Sources/Gekidou/Networking/ShareExtension.swift:36": {
@@ -15329,8 +15329,8 @@
   "check": "`try!` / `as!` that crash on failure (Swift)",
   "severity": "Low",
   "location": "`ios/Gekidou/Sources/Gekidou/Networking/ShareExtension.swift:36` let fileIds = dict[\"fileIds\"] as! [String]",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "dict always written by toDictionary (ShareExtension.swift:19-27) with non-optional fileIds",
   "round": 11
  },
  "mattermost/mattermost-mobile|`try!` / `as!` that crash on failure (Swift)|ios/Gekidou/Sources/Gekidou/Networking/ShareExtension.swift:37": {
@@ -15338,8 +15338,8 @@
   "check": "`try!` / `as!` that crash on failure (Swift)",
   "severity": "Low",
   "location": "`ios/Gekidou/Sources/Gekidou/Networking/ShareExtension.swift:37` let message = dict[\"message\"] as! String",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "dict always written by toDictionary (ShareExtension.swift:19-27) with non-optional message",
   "round": 11
  },
  "mattermost/mattermost-mobile|`try!` / `as!` that crash on failure (Swift)|ios/Gekidou/Sources/Gekidou/Networking/ShareExtension.swift:38": {
@@ -15347,8 +15347,8 @@
   "check": "`try!` / `as!` that crash on failure (Swift)",
   "severity": "Low",
   "location": "`ios/Gekidou/Sources/Gekidou/Networking/ShareExtension.swift:38` let totalFiles = dict[\"totalFiles\"] as! Int",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "dict always written by toDictionary (ShareExtension.swift:19-27) with non-optional totalFiles",
   "round": 11
  },
  "maybe-finance/maybe|Network calls without a timeout|app/javascript/controllers/plaid_controller.js:31": {
@@ -17519,8 +17519,8 @@
   "check": "Any website may call this API (CORS *)",
   "severity": "Medium",
   "location": "`app/ui/ui.go:199` w.Header().Set(\"Access-Control-Allow-Origin\", \"*\")",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "app/ui/ui.go:44 CORS = envconfig.Bool(\"OLLAMA_CORS\"): headers only sent when the dev env var is set",
   "round": 11
  },
  "ollama/ollama|Any website may call this API (CORS *)|app/ui/ui.go:401": {
@@ -17528,8 +17528,8 @@
   "check": "Any website may call this API (CORS *)",
   "severity": "Medium",
   "location": "`app/ui/ui.go:401` w.Header().Set(\"Access-Control-Allow-Origin\", \"*\")",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "app/ui/ui.go:44 CORS() is opt-in via OLLAMA_CORS (dev work), off by default",
   "round": 11
  },
  "ollama/ollama|Container runs as root|Dockerfile:296": {
@@ -17537,8 +17537,8 @@
   "check": "Container runs as root",
   "severity": "Medium",
   "location": "`Dockerfile:296` no USER after ubuntu:24.04 — `FROM ubuntu:24.04`",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "Dockerfile:296 final shipped stage runs /bin/ollama serve with no USER (Dockerfile:319)",
   "round": 11
  },
  "ollama/ollama|Copied logic in N group (~N lines)|mlxrunner/model/kev/score.go:92": {
@@ -17546,8 +17546,8 @@
   "check": "Copied logic in N group (~N lines)",
   "severity": "Medium",
   "location": "Merge 3 copies of Model.Score (93% similar, ~42 lines): `mlxrunner/model/kev/score.go:92`, `mlxrunner/model/laya/score.go:143`, `mlxrunner/model/strands/score.go:100`",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "mlxrunner/model/kev/score.go:92 and strands/score.go:100 Score bodies identical except ScorePrefix field; shareable",
   "round": 11
  },
  "ollama/ollama|HTTP servers without timeouts (Go)|app/cmd/app/app.go:280": {
@@ -17555,8 +17555,8 @@
   "check": "HTTP servers without timeouts (Go)",
   "severity": "Low",
   "location": "`app/cmd/app/app.go:280` srv := &http.Server{",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "app.go:280 http.Server with only Handler, no timeouts",
   "round": 11
  },
  "ollama/ollama|HTTP servers without timeouts (Go)|mlxrunner/runner.go:444": {
@@ -17564,8 +17564,8 @@
   "check": "HTTP servers without timeouts (Go)",
   "severity": "Low",
   "location": "`mlxrunner/runner.go:444` return http.ListenAndServe(net.JoinHostPort(host, port), mux)",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "runner.go:444 http.ListenAndServe has no timeouts",
   "round": 11
  },
  "ollama/ollama|HTTP servers without timeouts (Go)|server/routes.go:2547": {
@@ -17573,8 +17573,8 @@
   "check": "HTTP servers without timeouts (Go)",
   "severity": "Low",
   "location": "`server/routes.go:2547` srvr := &http.Server{",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "routes.go:2547 http.Server with Handler nil, no timeouts",
   "round": 11
  },
  "ollama/ollama|Personal data written to logs|app/updater/updater.go:318": {
@@ -17582,8 +17582,8 @@
   "check": "Personal data written to logs",
   "severity": "Medium",
   "location": "`app/updater/updater.go:318` slog.Debug(\"cleaning up old download: \" + fullname)",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "app/updater/updater.go:318 logs a staged update download path, not personal data",
   "round": 11
  },
  "ollama/ollama|Required-reason API without a privacy manifest|app/cmd/app/app_darwin.m:60": {
@@ -17591,8 +17591,8 @@
   "check": "Required-reason API without a privacy manifest",
   "severity": "High",
   "location": "`app/cmd/app/app_darwin.m:60` UserDefaults API without a privacy manifest: NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "macOS desktop app code (app_darwin.m, NSAlert/NSImage), not an iOS target",
   "round": 11
  },
  "ollama/ollama|Unused code (N function)|app/webview/webview.h:1088": {
@@ -17600,8 +17600,8 @@
   "check": "Unused code (N function)",
   "severity": "Low",
   "location": "`app/webview/webview.h:1088` ref_count — `static std::atomic_uint ref_count{0};`",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "ref_count is a variable returned and used via window_ref_count() at webview.h:1092-1095 (vendored webview lib)",
   "round": 11
  },
  "ollama/ollama|Writes inside loops in N place|cmd/launch/vscode.go:95": {
@@ -17609,8 +17609,8 @@
   "check": "Writes inside loops in N place",
   "severity": "Low",
   "location": "`cmd/launch/vscode.go:95` VSCode.Quit — `_ = exec.Command(\"pkill\", \"-f\", pattern).Run()`",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "vscode.go:94-95 fixed two-pattern loop running pkill, not a write",
   "round": 11
  },
  "ollama/ollama|`rm -rf` on a variable that may be empty|scripts/create-dmg.sh:546": {
@@ -17618,8 +17618,8 @@
   "check": "`rm -rf` on a variable that may be empty",
   "severity": "Medium",
   "location": "`scripts/create-dmg.sh:546` rm -rf \"${MOUNT_DIR}/.fseventsd\" || true *(script)*",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "create-dmg.sh:436-440 exits if MOUNT_DIR empty",
   "round": 11
  },
  "open-webui/open-webui|Copied logic in N group (~N lines)|backend/open_webui/retrieval/vector/dbs/milvus_multitenancy.py:106": {
@@ -19498,8 +19498,8 @@
   "check": "Container runs as root",
   "severity": "Medium",
   "location": "`dependencies/Dockerfile:47` no USER after debian:trixie-slim — `FROM debian:trixie-slim AS release`",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "dependencies/Dockerfile:47 is an artifact carrier used as a build stage (Dockerfile:44); shipped image sets USER photoview (Dockerfile:177)",
   "round": 11
  },
  "photoview/photoview|File or program operations inside loops in N place|ui/apollo.config.js:13": {
@@ -19507,8 +19507,8 @@
   "check": "File or program operations inside loops in N place",
   "severity": "Low",
   "location": "`ui/apollo.config.js:13` — `return readFileSync(filePath, 'utf-8');`",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "apollo.config.js:9-13 readFileSync per .graphql file in directory",
   "round": 11
  },
  "photoview/photoview|HTTP servers without timeouts (Go)|api/server.go:128": {
@@ -19516,8 +19516,8 @@
   "check": "HTTP servers without timeouts (Go)",
   "severity": "Low",
   "location": "`api/server.go:128` srv := &http.Server{",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "server.go:128 http.Server without timeouts",
   "round": 11
  },
  "photoview/photoview|Important code no test reaches (N function)|api/graphql/resolvers/media.go:214": {
@@ -19525,8 +19525,8 @@
   "check": "Important code no test reaches (N function)",
   "severity": "Medium",
   "location": "`api/graphql/resolvers/media.go:214` queryResolver.MediaList: does I/O (db.Model) — `func (r *queryResolver) MediaList(ctx context.Context, ids []int) ([]*models.Media, error) {`",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "no *_test.go in api/ references MediaList or the mediaList query",
   "round": 11
  },
  "photoview/photoview|Network calls without a timeout|ui/src/components/sidebar/SidebarDownloadMedia.tsx:72": {
@@ -19534,8 +19534,8 @@
   "check": "Network calls without a timeout",
   "severity": "Medium",
   "location": "`ui/src/components/sidebar/SidebarDownloadMedia.tsx:72` const response = await fetch(imgUrl.href, {",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "ui/src/components/sidebar/SidebarDownloadMedia.tsx:72 browser fetch with only credentials option, no signal or timeout",
   "round": 11
  },
  "photoview/photoview|Network calls without a timeout|ui/src/serviceWorkerRegistration.ts:112": {
@@ -19543,8 +19543,8 @@
   "check": "Network calls without a timeout",
   "severity": "Medium",
   "location": "`ui/src/serviceWorkerRegistration.ts:112` fetch(swUrl, {",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "ui/src/serviceWorkerRegistration.ts:112 fetch with only headers, no signal or timeout",
   "round": 11
  },
  "photoview/photoview|TLS certificate checks turned off|api/server/websocket.go:27": {
@@ -19552,8 +19552,8 @@
   "check": "TLS certificate checks turned off",
   "severity": "High",
   "location": "`api/server/websocket.go:27` InsecureSkipVerify: true,",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "api/server/websocket.go:27 coder/websocket AcceptOptions.InsecureSkipVerify disables the origin check, not TLS; origin checked at :35",
   "round": 11
  },
  "photoview/photoview|Writes inside loops in N place|api/scanner/scanner_queue/queue.go:152": {
@@ -19561,8 +19561,8 @@
   "check": "Writes inside loops in N place",
   "severity": "Low",
   "location": "`api/scanner/scanner_queue/queue.go:152` ScannerQueue.processQueue — `nextJob.Run(queue.db)`",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "queue.go:143-152 concurrency-limited job dispatcher launching goroutines, not groupable writes",
   "round": 11
  },
  "plausible/analytics|Personal data written to logs|lib/workers/accept_traffic_until_notification.ex:100": {
@@ -19710,8 +19710,8 @@
   "check": "Any website may call this API (CORS *)",
   "severity": "Medium",
   "location": "`src/pretalx/agenda/views/widget.py:81` \"Access-Control-Allow-Origin\": \"*\",",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "src/pretalx/agenda/views/widget.py:81 shipped widget endpoint always sends Access-Control-Allow-Origin: *",
   "round": 11
  },
  "pretalx/pretalx|Dependency loops (N)|src/pretalx/event/models/__init__.py": {
@@ -19719,8 +19719,8 @@
   "check": "Dependency loops (N)",
   "severity": "Medium",
   "location": "src/pretalx/event/models/__init__.py → src/pretalx/event/models/organiser.py → src/pretalx/person/models/__init__.py → src/pretalx/person/models/user.py → src/pretalx/event/models/__init__.py",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "event/models/__init__.py:5 -> organiser.py:27 -> person/models/__init__.py:10 -> user.py:24, all module-level",
   "round": 11
  },
  "pretalx/pretalx|Personal data written to logs|src/pretalx/submission/domain/invitation.py:37": {
@@ -19728,8 +19728,8 @@
   "check": "Personal data written to logs",
   "severity": "Medium",
   "location": "`src/pretalx/submission/domain/invitation.py:37` logger.warning(\"Failed to send invitation to %s: %s\", email, exc)",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "src/pretalx/submission/domain/invitation.py:37 logs the invitee's email address",
   "round": 11
  },
  "pretalx/pretalx|Queries or requests inside loops (N) in N place|src/pretalx/person/domain/user.py:55": {
@@ -19737,8 +19737,8 @@
   "check": "Queries or requests inside loops (N) in N place",
   "severity": "Medium",
   "location": "`src/pretalx/person/domain/user.py:55` deactivate_user: deactivate_user calls User.objects.filter() inside a loop (line 55) — `while User.objects.filter(email__iexact=user.email).exists():`",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "src/pretalx/person/domain/user.py:55 retry loop until a random email is unique",
   "round": 11
  },
  "pretalx/pretalx|Raw HTML injected into pages|src/pretalx/static/common/js/forms/availabilities.js:441": {
@@ -19746,8 +19746,8 @@
   "check": "Raw HTML injected into pages",
   "severity": "Low",
   "location": "`src/pretalx/static/common/js/forms/availabilities.js:441` summary.innerHTML = Array.from({ length: dayCount }, (_, day) => {  (no endpoint reaches it)",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "every interpolated value passes escapeHtml (availabilities.js:446)",
   "round": 11
  },
  "pretalx/pretalx|Raw HTML injected into pages|src/pretalx/static/common/js/forms/password.js:84": {
@@ -19755,8 +19755,8 @@
   "check": "Raw HTML injected into pages",
   "severity": "Low",
   "location": "`src/pretalx/static/common/js/forms/password.js:84` passwordStrengthInfo.querySelector(\".password_strength_time\").innerHTML =  (no endpoint reaches it)",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "crackTime is zxcvbn's crack_times_display string (password.js:66): a number plus fixed unit wording, no user text",
   "round": 11
  },
  "pretalx/pretalx|Request data reaches dangerous calls (N proven flow)|src/pretalx/common/views/mixins.py:733": {
@@ -19764,8 +19764,8 @@
   "check": "Request data reaches dangerous calls (N proven flow)",
   "severity": "High",
   "location": "`src/pretalx/common/views/mixins.py:733` AsyncTaskProgressMixin._check_task_progress: request.GET['async_id'] → AsyncTaskProgressMixin._check_task_progress → redirect() — `return redirect(redirect_url)`",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "redirect_url comes from get_task_success_url/error_url returning event orga URLs (orga/views/mails.py:120-124); async_id never reaches it",
   "round": 11
  },
  "pretalx/pretalx|Request data reaches dangerous calls (N proven flow)|src/pretalx/common/views/redirect.py:51": {
@@ -19773,8 +19773,8 @@
   "check": "Request data reaches dangerous calls (N proven flow)",
   "severity": "High",
   "location": "`src/pretalx/common/views/redirect.py:51` redirect_view: request.GET.get('url', '') → redirect_view → HttpResponseRedirect() — `return HttpResponseRedirect(url)`",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "url must pass signer.unsign (redirect.py:33-35) plus scheme and same-site referer checks before redirect",
   "round": 11
  },
  "pretalx/pretalx|Workflow runs a fork's code with this repository's secrets|.github/workflows/strings.yml:17": {
@@ -19782,8 +19782,8 @@
   "check": "Workflow runs a fork's code with this repository's secrets",
   "severity": "Critical",
   "location": "`.github/workflows/strings.yml:17` pull_request_target + checks out the PR's code — `pull_request_target:`",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "strings.yml:68-87 PR checkout never executed; only locale data rsynced onto trusted base checkout",
   "round": 11
  },
  "pretix/pretix|Credentials committed in source|src/pretix/plugins/paypal2/static/pretixplugins/paypal2/pretix-paypal.js:249": {
@@ -20213,8 +20213,8 @@
   "check": "Any website may call this API (CORS *)",
   "severity": "Medium",
   "location": "`warehouse/utils/cors.py:6` \"Access-Control-Allow-Origin\": \"*\",",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "warehouse/utils/cors.py:6 shipped CORS headers with origin * applied to public endpoints",
   "round": 11
  },
  "pypi/warehouse|Array searches inside loops over loaded data (N)|warehouse/admin/static/js/warehouse.js:83": {
@@ -20222,8 +20222,8 @@
   "check": "Array searches inside loops over loaded data (N)",
   "severity": "Low",
   "location": "`warehouse/admin/static/js/warehouse.js:83` — `tokens = toke… => options.includes(token) ? option : token);`",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "warehouse/admin/static/js/warehouse.js:83 options is a fixed button-group option list, tokens from one input field",
   "round": 11
  },
  "pypi/warehouse|Copied logic in N group (~N lines)|warehouse/email/__init__.py:567": {
@@ -20231,8 +20231,8 @@
   "check": "Copied logic in N group (~N lines)",
   "severity": "Medium",
   "location": "Share one body between send_organization_member_removed_email, send_removed_as_organization_member_email (identical, ~12 lines): `warehouse/email/__init__.py:567`, `warehouse/email/__init__.py:583`",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "warehouse/email/__init__.py:567/583 per-template @_email context functions with different signatures; registry boilerplate",
   "round": 11
  },
  "pypi/warehouse|Copied logic in N group (~N lines)|warehouse/migrations/versions/f47d2f06c13e_cascade_deletes_from_project_release_.py:16": {
@@ -20240,8 +20240,8 @@
   "check": "Copied logic in N group (~N lines)",
   "severity": "Medium",
   "location": "Merge downgrade, upgrade (86% similar, ~31 lines): `warehouse/migrations/versions/f47d2f06c13e_cascade_deletes_from_project_release_.py:52`, `warehouse/migrations/versions/f47d2f06c13e_cascade_deletes_from_project_release_.py:16`",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "f47d2f06c13e_...py:16/52 upgrade and downgrade are inverse operations, different behavior",
   "round": 11
  },
  "pypi/warehouse|Copied logic in N group (~N lines)|warehouse/utils/organization.py:37": {
@@ -20249,8 +20249,8 @@
   "check": "Copied logic in N group (~N lines)",
   "severity": "Medium",
   "location": "Merge confirm_organization, confirm_project, confirm_team (93% similar, ~51 lines): `warehouse/utils/organization.py:6`, `warehouse/utils/organization.py:37`, `warehouse/utils/project.py:70`",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "warehouse/utils/organization.py:6/37 and project.py:70 same confirm-by-retyped-name logic; confirm_project is already generic",
   "round": 11
  },
  "pypi/warehouse|Databases published on every interface (docker-compose)|docker-compose.yml:42": {
@@ -20258,8 +20258,8 @@
   "check": "Databases published on every interface (docker-compose)",
   "severity": "Medium",
   "location": "`docker-compose.yml:42` - \"5433:5432\"  (PostgreSQL on every interface)",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "docker-compose.yml:44 development compose (POSTGRES_HOST_AUTH_METHOD trust, 'never do this in production')",
   "round": 11
  },
  "pypi/warehouse|JWT checks turned off|warehouse/oidc/services.py:396": {
@@ -20267,8 +20267,8 @@
   "check": "JWT checks turned off",
   "severity": "High",
   "location": "`warehouse/oidc/services.py:396` \"verify_signature\": False,",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "in NullOIDCPublisherService (dev-only); config.py:513-518 defaults oidc.backend to the verifying OIDCPublisherService, only dev/environment:51 opts in",
   "round": 11
  },
  "pypi/warehouse|JWT checks turned off|warehouse/oidc/services.py:402": {
@@ -20276,8 +20276,8 @@
   "check": "JWT checks turned off",
   "severity": "High",
   "location": "`warehouse/oidc/services.py:402` \"verify_exp\": False,",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "same dev-only NullOIDCPublisherService; production default OIDCPublisherService (config.py:517) verifies",
   "round": 11
  },
  "pypi/warehouse|Module-level mutable state (N place)|warehouse/admin/static/js/warehouse.js:118": {
@@ -20285,8 +20285,8 @@
   "check": "Module-level mutable state (N place)",
   "severity": "Medium",
   "location": "`warehouse/admin/static/js/warehouse.js:118` let organizationApplicationTurboModeSwitch = document.getElementById(\"organizationApplicationTurboMode\");",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "a DOM element handle never reassigned (only uses at :118-134); setting .checked updates the page widget, not module state",
   "round": 11
  },
  "pypi/warehouse|Network calls without a timeout|warehouse/static/js/warehouse/controllers/gitlab_repo_stats_controller.js:17": {
@@ -20294,8 +20294,8 @@
   "check": "Network calls without a timeout",
   "severity": "Medium",
   "location": "`warehouse/static/js/warehouse/controllers/gitlab_repo_stats_controller.js:17` return fetch(",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "gitlab_repo_stats_controller.js:17 fetch with fetchParams = {method, mode} (line 43), no signal",
   "round": 11
  },
  "pypi/warehouse|Network calls without a timeout|warehouse/static/js/warehouse/utils/statuspage.js:9": {
@@ -20303,8 +20303,8 @@
   "check": "Network calls without a timeout",
   "severity": "Medium",
   "location": "`warehouse/static/js/warehouse/utils/statuspage.js:9` fetch(`${statusPageDomain}/api/v2/status.json`).then((response) => {",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "warehouse/utils/statuspage.js:9 fetch with no options, no signal",
   "round": 11
  },
  "pypi/warehouse|Passwords written into docker-compose|docker-compose.yml:77": {
@@ -20312,8 +20312,8 @@
   "check": "Passwords written into docker-compose",
   "severity": "Medium",
   "location": "`docker-compose.yml:77` OPENSEARCH_INITIAL_ADMIN_PASSWORD: ******** — `- OPENSEARCH_INITIAL_ADMIN_PASSWORD=gqYe…`",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "docker-compose.yml:77 is the local development compose, and the security plugin is disabled (line 79), so the password guards nothing",
   "round": 11
  },
  "pypi/warehouse|Plain-HTTP URLs in code|warehouse/cli/sponsors.py:209": {
@@ -20321,8 +20321,8 @@
   "check": "Plain-HTTP URLs in code",
   "severity": "Low",
   "location": "`warehouse/cli/sponsors.py:209` \"url\": \"http://www.cockroachlabs.com/\",",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "warehouse/cli/sponsors.py:209 sponsor website link data, not requested",
   "round": 11
  },
  "pypi/warehouse|Raw HTML injected into pages|warehouse/static/js/warehouse/utils/html-include.js:50": {
@@ -20330,8 +20330,8 @@
   "check": "Raw HTML injected into pages",
   "severity": "Medium",
   "location": "`warehouse/static/js/warehouse/utils/html-include.js:50` .then(content => { element.innerHTML = content; });",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "fetched response text is assigned to innerHTML (html-include.js:45-50); not a constant",
   "round": 11
  },
  "pypi/warehouse|Third-party scripts without integrity hashes|warehouse/static/html/mirror.html:176": {
@@ -20339,8 +20339,8 @@
   "check": "Third-party scripts without integrity hashes",
   "severity": "Medium",
   "location": "`warehouse/static/html/mirror.html:176` <script src=…cdn.statuspage.io…> without integrity= — `<script type=\"text/javascript\" src=\"https://cdn.statuspage.io/se-v2.js\"></script>`",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "mirror.html:176 cdn.statuspage.io script without integrity",
   "round": 11
  },
  "redwoodjs/redwood|Array searches inside loops over loaded data (N)|packages/cli-packages/dataMigrate/src/commands/upHandler.ts:163": {
@@ -20348,8 +20348,8 @@
   "check": "Array searches inside loops over loaded data (N)",
   "severity": "Low",
   "location": "`packages/cli-packages/dataMigrate/src/commands/upHandler.ts:163` getPendingDataMigrations — `return !ranDataMigrationVersions.includes(version)`",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "upHandler.ts:163 ranDataMigrationVersions.includes per data migration file; versions loaded from DB (line 152)",
   "round": 11
  },
  "redwoodjs/redwood|Copied logic in N group (~N lines)|__fixtures__/empty-project/web/src/App.tsx:9": {
@@ -20357,8 +20357,8 @@
   "check": "Copied logic in N group (~N lines)",
   "severity": "Medium",
   "location": "Merge 16 copies of App (87% similar, ~159 lines): `__fixtures__/empty-project/web/src/App.tsx:9`, `packages/cli/src/commands/setup/graphql/features/fragments/__testfixtures__/config-simple/input/App.tsx:12`, `packages/cli/src/commands/setup/graphql/features/fragments/__testfixtures__/config-simple/output/App.tsx:18`, `packages/cli/src/commands/setup/graphql/features/fragments/__testfixtures__/existingImport/input/App.tsx:12`, `packages/cli/src/commands/setup/graphql/features/fragments/__testfixtures__/existingImport/output/App.tsx:12`, `packages/cli/src/commands/setup/graphql/features/fragments/__testfixtures__/existingPropInline/output/App.tsx:23`, `packages/cli/src/commands/setup/graphql/features/fragments/__testfixtures__/existingPropVariable/input/App.tsx:22`, `packages/cli/src/commands/setup/graphql/features/fragments/__testfixtures__/existingPropVariable/output/App.tsx:23`, `packages/cli/src/commands/setup/graphql/features/fragments/__testfixtures__/existingPropVariableCustomName/input/App.tsx:18`, `packages/cli/src/commands/setup/graphql/features/fragments/__testfixtures__/existingPropVariableCustomName/output/App.tsx:22`, `packages/cli/src/commands/setup/graphql/features/fragments/__testfixtures__/existingPropVariableNoCacheConfig/input/App.tsx:18`, `packages/cli/src/commands/setup/graphql/features/fragments/__testfixtures__/existingPropVariableNoCacheConfig/output/App.tsx:22`, `packages/cli/src/commands/setup/graphql/features/fragments/__testfixtures__/import-simple/input/App.tsx:10`, `packages/cli/src/commands/setup/graphql/features/fragments/__testfixtures__/import-simple/output/App.tsx:12`, `packages/codemods/src/codemods/v6.x.x/convertJsToJsx/__testfixtures__/example/input/web/src/App.js:9`, `packages/codemods/src/codemods/v6.x.x/convertJsToJsx/__testfixtures__/example/output/web/src/App.jsx:9`",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "__fixtures__/empty-project/web/src/App.tsx:9 test fixtures and codemod input/output copies by design",
   "round": 11
  },
  "redwoodjs/redwood|Dynamic code execution (eval / exec / pickle / unsafe YAML)|packages/internal/src/generate/templates.ts:27": {
@@ -20366,8 +20366,8 @@
   "check": "Dynamic code execution (eval / exec / pickle / unsafe YAML)",
   "severity": "Medium",
   "location": "`packages/internal/src/generate/templates.ts:27` const handler = new Function(  (no endpoint reaches it)",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "templates.ts:27-31 new Function built from template text and var names passed in",
   "round": 11
  },
  "redwoodjs/redwood|File or program operations inside loops in N place|packages/cli/src/commands/generate/scaffold/scaffold.js:475": {
@@ -20375,8 +20375,8 @@
   "check": "File or program operations inside loops in N place",
   "severity": "Low",
   "location": "`packages/cli/src/commands/generate/scaffold/scaffold.js:475` layoutFiles — `const template = await generateTemplate(`",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "scaffold.js:461-475 generateTemplate reads template file (lib/index.js:63) per layout in directory",
   "round": 11
  },
  "redwoodjs/redwood|Import loops (N)|packages/babel-config/src/common.ts": {
@@ -20384,8 +20384,8 @@
   "check": "Import loops (N)",
   "severity": "High",
   "location": "packages/babel-config/src/common.ts → packages/babel-config/src/web.ts → packages/babel-config/src/common.ts",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "web.ts:10 imports from ./common only as `import type`, so the back edge is type-only",
   "round": 11
  },
  "redwoodjs/redwood|Import loops (N)|packages/internal/src/ast.ts": {
@@ -20393,8 +20393,8 @@
   "check": "Import loops (N)",
   "severity": "High",
   "location": "packages/internal/src/ast.ts → packages/internal/src/files.ts → packages/internal/src/ast.ts",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "ast.ts:12 imports isFileInsideFolder from ./files; files.ts:7 imports getNamedExports etc. from ./ast (runtime imports)",
   "round": 11
  },
  "redwoodjs/redwood|Important code no test reaches (N function)|packages/codemods/src/codemods/v2.x.x/updateResolverTypes/__testfixtures__/default.output.ts:39": {
@@ -20402,8 +20402,8 @@
   "check": "Important code no test reaches (N function)",
   "severity": "Medium",
   "location": "`packages/codemods/src/codemods/v2.x.x/updateResolverTypes/__testfixtures__/default.output.ts:39` author: does I/O (post.findUnique) — `author: (_obj, gqlArgs) =>`",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "__testfixtures__/default.output.ts is expected-output test data compared as text by the codemod test, not important application code",
   "round": 11
  },
  "redwoodjs/redwood|Module-level mutable state (N place)|packages/realtime/src/graphql/plugins/useRedwoodRealtime.ts:152": {
@@ -20411,8 +20411,8 @@
   "check": "Module-level mutable state (N place)",
   "severity": "Medium",
   "location": "`packages/realtime/src/graphql/plugins/useRedwoodRealtime.ts:152` export let liveQueryStore: LiveQueryStorageMechanism | undefined = undefined",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "exported let liveQueryStore reassigned in useRedwoodRealtime (:162,174,181)",
   "round": 11
  },
  "redwoodjs/redwood|Network calls without a timeout|packages/cli-helpers/src/lib/version.ts:42": {
@@ -20420,8 +20420,8 @@
   "check": "Network calls without a timeout",
   "severity": "Medium",
   "location": "`packages/cli-helpers/src/lib/version.ts:42` const res = await fetch(`https://registry.npmjs.org/${packageName}`)",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "packages/cli-helpers/src/lib/version.ts:42 fetch to npm registry with no signal or timeout",
   "round": 11
  },
  "redwoodjs/redwood|Raw HTML injected into pages|packages/router/src/splash-page.tsx:24": {
@@ -20429,8 +20429,8 @@
   "check": "Raw HTML injected into pages",
   "severity": "Low",
   "location": "`packages/router/src/splash-page.tsx:24` dangerouslySetInnerHTML={{  (no endpoint reaches it)",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "__html is a constant CSS template literal with no interpolation (splash-page.tsx:25ff)",
   "round": 11
  },
  "redwoodjs/redwood|Shell commands built at runtime|tasks/generateDependencyGraph.mjs:81": {
@@ -20438,8 +20438,8 @@
   "check": "Shell commands built at runtime",
   "severity": "Medium",
   "location": "`tasks/generateDependencyGraph.mjs:81` execSync(`${depcruiseCommand} | ${dotCommand}`)  (no endpoint reaches it)",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "targetDir from CLI args/prompt (generateDependencyGraph.mjs:45-56) reaches execSync shell string unquoted",
   "round": 11
  },
  "redwoodjs/redwood|Shell commands built at runtime|tasks/generateDependencyGraph.mjs:91": {
@@ -20447,8 +20447,8 @@
   "check": "Shell commands built at runtime",
   "severity": "Medium",
   "location": "`tasks/generateDependencyGraph.mjs:91` execSync(`open ${outputPath}`)  (no endpoint reaches it)",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "outputPath derived from targetDir (generateDependencyGraph.mjs:58,77) reaches execSync",
   "round": 11
  },
  "redwoodjs/redwood|Third-party scripts without integrity hashes|tasks/nmHoisting/nmHoistingVisualize.html:54": {
@@ -20456,8 +20456,8 @@
   "check": "Third-party scripts without integrity hashes",
   "severity": "Medium",
   "location": "`tasks/nmHoisting/nmHoistingVisualize.html:54` <script src=…cdn.jsdelivr.net…> without integrity= — `<script src=\"https://cdn.jsdelivr.net/npm/chart.js\"></script>`",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "nmHoistingVisualize.html:54 unpinned jsdelivr chart.js without integrity",
   "round": 11
  },
  "redwoodjs/redwood|Third-party scripts without integrity hashes|tasks/nmHoisting/nmHoistingVisualize.html:7": {
@@ -20465,8 +20465,8 @@
   "check": "Third-party scripts without integrity hashes",
   "severity": "Medium",
   "location": "`tasks/nmHoisting/nmHoistingVisualize.html:7` <script src=…cdn.tailwindcss.com…> without integrity= — `<script src=\"https://cdn.tailwindcss.com\"></script>`",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "nmHoistingVisualize.html:7 cdn.tailwindcss.com without integrity",
   "round": 11
  },
  "redwoodjs/redwood|Unused code (N function)|packages/vite/src/utils.ts:10": {
@@ -20474,8 +20474,8 @@
   "check": "Unused code (N function)",
   "severity": "Low",
   "location": "`packages/vite/src/utils.ts:10` stripQueryStringAndHashFromPath — `export function stripQueryStringAndHashFromPath(url: string) {`",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "no references; utils.ts not in packages/vite/package.json exports",
   "round": 11
  },
  "refinedev/refine|Any website may call this API (CORS *)|packages/devtools-server/src/serve-api.ts:40": {
@@ -20708,8 +20708,8 @@
   "check": "Any website may call this API (CORS *)",
   "severity": "Medium",
   "location": "`packages/node-hmr/src/lib/runner.ts:1082` 'Access-Control-Allow-Origin': '*',",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "packages/node-hmr/src/lib/runner.ts:1055 dev-time HMR event channel on 127.0.0.1, development-only",
   "round": 11
  },
  "remix-run/remix|Any website may call this API (CORS *)|packages/node-hmr/src/lib/runner.ts:1173": {
@@ -20717,8 +20717,8 @@
   "check": "Any website may call this API (CORS *)",
   "severity": "Medium",
   "location": "`packages/node-hmr/src/lib/runner.ts:1173` 'Access-Control-Allow-Origin': '*',",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "packages/node-hmr/src/lib/runner.ts:1170 CORS for local dev HMR SSE channel only",
   "round": 11
  },
  "remix-run/remix|Array searches inside loops over loaded data (N)|packages/component/bench/runner.ts:988": {
@@ -20726,8 +20726,8 @@
   "check": "Array searches inside loops over loaded data (N)",
   "severity": "Low",
   "location": "`packages/component/bench/runner.ts:988` main — `let invalidFrameworks = frameworkFilter.filter((f) => !allFrameworks.includes(f))`",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "packages/component/bench/runner.ts:988 CLI framework filter vs a handful of framework dirs (runner.ts:527), fixed few",
   "round": 11
  },
  "remix-run/remix|Copied logic in N group (~N lines)|packages/component/bench/frameworks/preact-signals/index.tsx:602": {
@@ -20735,8 +20735,8 @@
   "check": "Copied logic in N group (~N lines)",
   "severity": "Medium",
   "location": "Merge 4 copies of Dashboard (99% similar, ~550 lines): `packages/component/bench/frameworks/preact-signals/index.tsx:602`, `packages/component/bench/frameworks/preact/index.tsx:469`, `packages/component/bench/frameworks/react/index.tsx:469`, `packages/component/bench/frameworks/remix/index.tsx:560`",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "packages/component/bench/frameworks/preact-signals/index.tsx:602 per-framework benchmark implementations kept separate by design",
   "round": 11
  },
  "remix-run/remix|Copied logic in N group (~N lines)|packages/multipart-parser/src/lib/future/multipart.ts:379": {
@@ -20744,8 +20744,8 @@
   "check": "Copied logic in N group (~N lines)",
   "severity": "Medium",
   "location": "Merge MultipartParser.finish, MultipartScanner.finish (identical, ~16 lines): `packages/multipart-parser/src/lib/future/multipart.ts:379`, `packages/multipart-parser/src/lib/multipart.ts:556`",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "multipart-parser/src/lib/future/multipart.ts:379 and multipart.ts:556 finish() bodies identical",
   "round": 11
  },
  "remix-run/remix|Important code no test reaches (N function)|demos/frames/app/actions/controller.tsx:17": {
@@ -20753,8 +20753,8 @@
   "check": "Important code no test reaches (N function)",
   "severity": "Medium",
   "location": "`demos/frames/app/actions/controller.tsx:17` assets: does I/O (assets.fetch) — `async assets({ request }) {`",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "scroll-anchoring.test.e2e.ts:10-13 serves router.fetch and waits for hydration, which loads the client entry from /assets (routes.ts:6) through this action",
   "round": 11
  },
  "remix-run/remix|Important code no test reaches (N function)|demos/record-store/app/actions/auth/reset-password/controller.tsx:22": {
@@ -20762,8 +20762,8 @@
   "check": "Important code no test reaches (N function)",
   "severity": "Medium",
   "location": "`demos/record-store/app/actions/auth/reset-password/controller.tsx:22` action: does I/O (db.delete, db.update) — `async action({ db, formData, params, render, session }) {`",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "record-store/app/actions/auth/controller.test.ts:147-187 POSTs /reset-password/:token",
   "round": 11
  },
  "remix-run/remix|Module-level mutable state (N place)|packages/tar-parser/bench/update-readme.ts:25": {
@@ -20771,8 +20771,8 @@
   "check": "Module-level mutable state (N place)",
   "severity": "Medium",
   "location": "`packages/tar-parser/bench/update-readme.ts:25` let output: RunnerOutput = JSON.parse(result.stdout.trim().split('\\n').at(-1)!)",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "output in a one-shot bench script, assigned once and never reassigned or mutated",
   "round": 11
  },
  "remix-run/remix|N error silently swallowed|packages/component/src/runtime/vdom.ts:2430": {
@@ -20780,8 +20780,8 @@
   "check": "N error silently swallowed",
   "severity": "High",
   "location": "`packages/component/src/runtime/vdom.ts:2430` } catch {}",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "empty catch {} (:2427-2430) discards the property-assignment error",
   "round": 11
  },
  "remix-run/remix|N error silently swallowed|packages/data-table-mysql/src/lib/driver.ts:483": {
@@ -20789,8 +20789,8 @@
   "check": "N error silently swallowed",
   "severity": "High",
   "location": "`packages/data-table-mysql/src/lib/driver.ts:483` await this.#closePool().catch(() => undefined)",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": ".catch(() => undefined) (:483) discards pool-close errors",
   "round": 11
  },
  "remix-run/remix|Plain-HTTP URLs in code|packages/route-pattern/bench/src/match/pathological.bench.ts:78": {
@@ -20798,8 +20798,8 @@
   "check": "Plain-HTTP URLs in code",
   "severity": "Low",
   "location": "`packages/route-pattern/bench/src/match/pathological.bench.ts:78` 'http://subdomain.example100.com/api',",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "pathological.bench.ts:78 URL string used as benchmark input for pattern matching, not requested",
   "round": 11
  },
  "remix-run/remix|Queries or requests inside loops (N) in N place|docs/shared/prerender/crawl.ts:43": {
@@ -20807,8 +20807,8 @@
   "check": "Queries or requests inside loops (N) in N place",
   "severity": "Medium",
   "location": "`docs/shared/prerender/crawl.ts:43` crawl: crawl calls crawl.fetchOne() inside a loop (line 43), and that reaches router.fetch() — `fetchOne(queue.shift()!)`",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "docs/shared/prerender/crawl.ts:58 router.fetch is an in-process router handler against http://localhost (line 5), not network I/O",
   "round": 11
  },
  "remix-run/remix|Raw HTML injected into pages|packages/component/src/runtime/vdom.ts:1530": {
@@ -20816,8 +20816,8 @@
   "check": "Raw HTML injected into pages",
   "severity": "Low",
   "location": "`packages/component/src/runtime/vdom.ts:1530` dom.innerHTML = resolved.innerHTML  (no endpoint reaches it)",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "caller-supplied resolved.innerHTML prop is written to dom.innerHTML (vdom.ts:1530); not a constant",
   "round": 11
  },
  "remix-run/remix|SQL assembled from strings|packages/data-table-mysql/src/lib/driver.ts:377": {
@@ -20825,8 +20825,8 @@
   "check": "SQL assembled from strings",
   "severity": "Low",
   "location": "`packages/data-table-mysql/src/lib/driver.ts:377` await connection.query('drop database if exists ' + quoteIdentifier(database))  (no endpoint reaches it)",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "database name passes quoteIdentifier, which escapes backticks (data-table-mysql/src/lib/sql-compiler.ts:22-23)",
   "round": 11
  },
  "remix-run/remix|SQL assembled from strings|packages/data-table-postgres/src/lib/driver.ts:338": {
@@ -20834,8 +20834,8 @@
   "check": "SQL assembled from strings",
   "severity": "Low",
   "location": "`packages/data-table-postgres/src/lib/driver.ts:338` await maintenance.query('drop database if exists ' + quoteIdentifier(database))  (no endpoint reaches it)",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "database name passes quoteIdentifier, which escapes double quotes (data-table-postgres/src/lib/sql-compiler.ts:23-24)",
   "round": 11
  },
  "remix-run/remix|Session cookies without Secure / HttpOnly|packages/session-middleware/src/lib/session.ts:25": {
@@ -20843,8 +20843,8 @@
   "check": "Session cookies without Secure / HttpOnly",
   "severity": "Medium",
   "location": "`packages/session-middleware/src/lib/session.ts:25` `Session cookie \"${sessionCookie.name}\" is configured with httpOnly: false and may be accessible to client-side JavaScript.`,",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "line is a console.warn about httpOnly:false, not a cookie setting (session.ts:23-26)",
   "round": 11
  },
  "requarks/wiki|Credentials in configuration files|backend/base.yml:210": {
@@ -20960,8 +20960,8 @@
   "check": "Container runs as root",
   "severity": "Medium",
   "location": "`Dockerfile:39` no USER after nginx:stable-alpine — `FROM nginx:stable-alpine AS runner`",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "Dockerfile:39 shipped nginx:stable-alpine runner with no USER; nginx master and entrypoint scripts run as root",
   "round": 11
  },
  "saleor/saleor-dashboard|Import loops (N)|src/configuration/settingsCatalog/catalog.ts": {
@@ -20969,8 +20969,8 @@
   "check": "Import loops (N)",
   "severity": "High",
   "location": "src/configuration/settingsCatalog/catalog.ts → src/configuration/settingsCatalog/useSettingsCatalogSearch.ts → src/configuration/settingsCatalog/catalog.ts",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "catalog.ts:28 re-exports useSettingsCatalogSearch from ./useSettingsCatalogSearch; useSettingsCatalogSearch.ts:6 imports settingsCatalogEntries from ./catalog",
   "round": 11
  },
  "saleor/saleor-dashboard|Import loops (N)|src/extensions/components/AppExtensionContext/AppExtensionContextProvider.tsx": {
@@ -20978,8 +20978,8 @@
   "check": "Import loops (N)",
   "severity": "High",
   "location": "src/extensions/components/AppExtensionContext/AppExtensionContextProvider.tsx → src/extensions/views/ViewManifestExtension/components/AppFrame/AppFrame.tsx → src/extensions/views/ViewManifestExtension/components/AppFrame/useAppActions.ts → src/extensions/views/ViewManifestExtension/components/AppFrame/appActionsHandler.ts → src/extensions/components/AppExtensionContext/AppExtensionContextProvider.tsx",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "Provider:10 imports AppFrame; AppFrame.tsx:13 useAppActions; useAppActions.ts:5 AppActionsHandler; appActionsHandler.ts:2 imports useActiveAppExtension from the Provider, all value imports",
   "round": 11
  },
  "saleor/saleor-dashboard|Raw HTML injected into pages|src/components/GraphiQL/shared.tsx:93": {
@@ -20987,8 +20987,8 @@
   "check": "Raw HTML injected into pages",
   "severity": "Medium",
   "location": "`src/components/GraphiQL/shared.tsx:93` dangerouslySetInnerHTML={{",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "rootStyle values are design-system font sizes/theme constants (GraphiQL/styles.ts:93-101)",
   "round": 11
  },
  "saleor/saleor-dashboard|Shell commands built at runtime|scripts/release.cjs:34": {
@@ -20996,8 +20996,8 @@
   "check": "Shell commands built at runtime",
   "severity": "Medium",
   "location": "`scripts/release.cjs:34` execSync(`git tag ${minorTag} -f`, { stdio: \"inherit\" }); *(script)*",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "minorTag derived from package.json version read at runtime (release.cjs:15-17,30-32) into execSync",
   "round": 11
  },
  "saleor/saleor-dashboard|Shell commands built at runtime|scripts/release.cjs:42": {
@@ -21005,8 +21005,8 @@
   "check": "Shell commands built at runtime",
   "severity": "Medium",
   "location": "`scripts/release.cjs:42` execSync(`git push origin tag ${minorTag} -f`, { stdio: \"inherit\" }); *(script)*",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "minorTag derived from package.json version (release.cjs:17,32) into execSync",
   "round": 11
  },
  "saleor/saleor-dashboard|Unused code (N function)|src/ripples/components/RippleVideoAnnouncement/RippleVideoAnnouncement.tsx:97": {
@@ -21014,8 +21014,8 @@
   "check": "Unused code (N function)",
   "severity": "Low",
   "location": "`src/ripples/components/RippleVideoAnnouncement/RippleVideoAnnouncement.tsx:97` RippleVideoAnnouncement.startVideoAfterDelay.clearDelayedPlayback — `return function clearDelayedPlayback(): void {`",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "RippleVideoAnnouncement.tsx:97 effect cleanup function invoked by React",
   "round": 11
  },
  "saleor/saleor|Container runs as root|Dockerfile:21": {
@@ -21536,8 +21536,8 @@
   "check": "Shell `eval` of a variable",
   "severity": "Medium",
   "location": "`doc/screencast.sh:20` eval \"$INPUT\"",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "enter() is only called with constant strings (doc/screencast.sh:35-53)",
   "round": 11
  },
  "shlinkio/shlink|Container runs as root|data/infra/php.Dockerfile:1": {
@@ -22623,8 +22623,8 @@
   "check": "Array searches inside loops over loaded data (N)",
   "severity": "Low",
   "location": "`packages/kit/src/core/postbuild/prerender.js:687` prerender — `const segments = get_route_segments(id).filter((segment) => !segment.startsWith('[['));`",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "packages/kit/src/core/postbuild/prerender.js:687 filter transforms one route's own segments; no search of another collection",
   "round": 11
  },
  "sveltejs/kit|Array searches inside loops over loaded data (N)|packages/kit/src/core/sync/write_types/index.js:147": {
@@ -22632,8 +22632,8 @@
   "check": "Array searches inside loops over loaded data (N)",
   "severity": "Low",
   "location": "`packages/kit/src/core/sync/write_types/index.js:147` write_all_types — `!meta_data[route.id]?.every((file) => input_files.includes(file));`",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "write_types/index.js:147 compares a route's own few files (bounded by SvelteKit file conventions), not a growing loaded set",
   "round": 11
  },
  "sveltejs/kit|Array searches inside loops over loaded data (N)|packages/kit/src/utils/filesystem.js:147": {
@@ -22641,8 +22641,8 @@
   "check": "Array searches inside loops over loaded data (N)",
   "severity": "Low",
   "location": "`packages/kit/src/utils/filesystem.js:147` resolve_entry — `const matches = file === base || extensions.some((extension) => file === base + extension);`",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "packages/kit/src/utils/filesystem.js:147 inner search is over the fixed small extensions config list",
   "round": 11
  },
  "sveltejs/kit|File or program operations inside loops in N place|packages/adapter-vercel/index.js:271": {
@@ -22650,8 +22650,8 @@
   "check": "File or program operations inside loops in N place",
   "severity": "Low",
   "location": "`packages/adapter-vercel/index.js:271` plugin — ``write(`${base}.prerender-config.json`, json);``",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "adapter-vercel/index.js:271 write per ISR route",
   "round": 11
  },
  "sveltejs/kit|File or program operations inside loops in N place|packages/kit/src/core/sync/sync.js:49": {
@@ -22659,8 +22659,8 @@
   "check": "File or program operations inside loops in N place",
   "severity": "Low",
   "location": "`packages/kit/src/core/sync/sync.js:49` update — `node.page_options = node_analyser.get_page_options(node);`",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "static_analysis/index.js:219 get_page_options reads the file per manifest node",
   "round": 11
  },
  "sveltejs/kit|File or program operations inside loops in N place|packages/package/src/index.js:51": {
@@ -22668,8 +22668,8 @@
   "check": "File or program operations inside loops in N place",
   "severity": "Low",
   "location": "`packages/package/src/index.js:51` do_build — `await process_file(`",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "package/src/index.js:50-51 process_file reads/writes each scanned file (index.js:303)",
   "round": 11
  },
  "sveltejs/kit|Module-level mutable state (N place)|packages/adapter-node/src/index.js:31": {
@@ -22677,8 +22677,8 @@
   "check": "Module-level mutable state (N place)",
   "severity": "Medium",
   "location": "`packages/adapter-node/src/index.js:31` let requests = 0;",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "requests incremented/decremented per request (:52,59)",
   "round": 11
  },
  "sveltejs/kit|Module-level mutable state (N place)|packages/adapter-node/src/index.js:35": {
@@ -22686,8 +22686,8 @@
   "check": "Module-level mutable state (N place)",
   "severity": "Medium",
   "location": "`packages/adapter-node/src/index.js:35` let idle_timeout_id;",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "idle_timeout_id reassigned (:55,66)",
   "round": 11
  },
  "sveltejs/kit|Module-level mutable state (N place)|packages/kit/src/runtime/app/state/client.svelte.js:96": {
@@ -22695,8 +22695,8 @@
   "check": "Module-level mutable state (N place)",
   "severity": "Medium",
   "location": "`packages/kit/src/runtime/app/state/client.svelte.js:96` let navigation = $state.raw(null);",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "navigation reassigned by exported set_navigation (:101-103)",
   "round": 11
  },
  "sveltejs/kit|Network calls without a timeout|packages/adapter-netlify/files/edge.js:20": {
@@ -22704,8 +22704,8 @@
   "check": "Network calls without a timeout",
   "severity": "Medium",
   "location": "`packages/adapter-netlify/files/edge.js:20` const response = await fetch(url);",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "packages/adapter-netlify/files/edge.js:20 fetch(url) with no signal or timeout",
   "round": 11
  },
  "sveltejs/kit|Queries or requests inside loops (N) in N place|packages/kit/src/runtime/client/remote-functions/query-live/iterator.js:66": {
@@ -22713,8 +22713,8 @@
   "check": "Queries or requests inside loops (N) in N place",
   "severity": "Medium",
   "location": "`packages/kit/src/runtime/client/remote-functions/query-live/iterator.js:66` create_live_iterator: create_live_iterator calls handle_side_channel_response() inside a loop (line 66), and that reaches fetch() — `await handle_side_channel_response(node);`",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "query-live/iterator.js:66-67 handle_side_channel_response is followed by throw, so it runs at most once",
   "round": 11
  },
  "sveltejs/kit|Request data reaches dangerous calls (N proven flow)|packages/kit/src/exports/vite/dev/index.js:525": {
@@ -22722,8 +22722,8 @@
   "check": "Request data reaches dangerous calls (N proven flow)",
   "severity": "High",
   "location": "`packages/kit/src/exports/vite/dev/index.js:525` has_correct_case: req.headers[':authority'] → dev → has_correct_case() → fs.readdirSync() — `if (fs.readdirSync(parent).includes(path.basename(file))) {`",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "authority header only sets the URL base; file is the URL-normalized pathname under assets, checked with existsSync (dev/index.js:281-298), and readdirSync is only used for a case check",
   "round": 11
  },
  "sveltejs/svelte|Import loops (N)|packages/svelte/src/compiler/phases/3-transform/client/visitors/RegularElement.js": {
@@ -24702,8 +24702,8 @@
   "check": "Credentials committed in source",
   "severity": "Critical",
   "location": "`bakerydemo/settings/base.py:262` GOOGLE_MAP_API_KEY = \"AIza…\"",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "base.py:262 + locations/models.py:251 Google Maps browser key rendered into pages (public client key, demo)",
   "round": 11
  },
  "wagtail/bakerydemo|Debug mode switched on in code|bakerydemo/settings/base.py:28": {
@@ -24711,8 +24711,8 @@
   "check": "Debug mode switched on in code",
   "severity": "Medium",
   "location": "`bakerydemo/settings/base.py:28` DEBUG = True",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "base.py:28 overridden by production.py:8 DEBUG=False; Dockerfile:59 uses production settings",
   "round": 11
  },
  "wagtail/bakerydemo|Debug mode switched on in code|bakerydemo/settings/dev.py:3": {
@@ -24720,8 +24720,8 @@
   "check": "Debug mode switched on in code",
   "severity": "Medium",
   "location": "`bakerydemo/settings/dev.py:3` DEBUG = True",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "dev.py:3 development-only settings module",
   "round": 11
  },
  "wagtail/bakerydemo|Network calls without a timeout|bakerydemo/static/js/location-status.js:20": {
@@ -24729,8 +24729,8 @@
   "check": "Network calls without a timeout",
   "severity": "Medium",
   "location": "`bakerydemo/static/js/location-status.js:20` return fetch(this.url)",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "bakerydemo/static/js/location-status.js:20 fetch(this.url) with no signal or timeout",
   "round": 11
  },
  "wagtail/bakerydemo|Signing key written in the code|bakerydemo/settings/base.py:25": {
@@ -24738,8 +24738,8 @@
   "check": "Signing key written in the code",
   "severity": "High",
   "location": "`bakerydemo/settings/base.py:25` SECRET_KEY = \"c6u0-9c!7nilj_ysatsda0(f@e_2mws2f!6m0n^o*4#*q#kzp)\" — `SECRET_KEY = \"c6u0…\"`",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "dev-only key; production.py:11-18 replaces it with DJANGO_SECRET_KEY from env or a random ephemeral key",
   "round": 11
  },
  "wagtail/wagtail|Debug mode switched on in code|wagtail/project_template/project_name/settings/dev.py:4": {
