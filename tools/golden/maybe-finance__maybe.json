@@ -671,163 +671,163 @@
   "Unused code (N function)|app/components/DS/dialog_controller.js:20": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`app/components/DS/dialog_controller.js:20` clickOutside — `clickOutside(e) {`"
   },
   "Unused code (N function)|app/components/DS/menu_controller.js:29": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`app/components/DS/menu_controller.js:29` disconnect — `disconnect() {`"
   },
   "Unused code (N function)|app/components/DS/tooltip_controller.js:24": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`app/components/DS/tooltip_controller.js:24` disconnect — `disconnect() {`"
   },
   "Unused code (N function)|app/javascript/controllers/auto_submit_form_controller.js:18": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`app/javascript/controllers/auto_submit_form_controller.js:18` disconnect — `disconnect() {`"
   },
   "Unused code (N function)|app/javascript/controllers/bulk_select_controller.js:24": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`app/javascript/controllers/bulk_select_controller.js:24` disconnect — `disconnect() {`"
   },
   "Unused code (N function)|app/javascript/controllers/bulk_select_controller.js:28": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`app/javascript/controllers/bulk_select_controller.js:28` bulkEditDrawerHeaderTargetConnected — `bulkEditDrawerHeaderTargetConnected(element) {`"
   },
   "Unused code (N function)|app/javascript/controllers/bulk_select_controller.js:81": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`app/javascript/controllers/bulk_select_controller.js:81` selectedIdsValueChanged — `selectedIdsValueChanged() {`"
   },
   "Unused code (N function)|app/javascript/controllers/chat_controller.js:10": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`app/javascript/controllers/chat_controller.js:10` disconnect — `disconnect() {`"
   },
   "Unused code (N function)|app/javascript/controllers/color_avatar_controller.js:12": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`app/javascript/controllers/color_avatar_controller.js:12` disconnect — `disconnect() {`"
   },
   "Unused code (N function)|app/javascript/controllers/color_select_controller.js:15": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`app/javascript/controllers/color_select_controller.js:15` selectionValueChanged — `selectionValueChanged() {`"
   },
   "Unused code (N function)|app/javascript/controllers/color_select_controller.js:46": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`app/javascript/controllers/color_select_controller.js:46` #options — `get #options() {`"
   },
   "Unused code (N function)|app/javascript/controllers/confirm_dialog_controller.js:8": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`app/javascript/controllers/confirm_dialog_controller.js:8` handleConfirm — `handleConfirm(rawData) {`"
   },
   "Unused code (N function)|app/javascript/controllers/donut_chart_controller.js:24": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`app/javascript/controllers/donut_chart_controller.js:24` disconnect — `disconnect() {`"
   },
   "Unused code (N function)|app/javascript/controllers/donut_chart_controller.js:30": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`app/javascript/controllers/donut_chart_controller.js:30` #data — `get #data() {`"
   },
   "Unused code (N function)|app/javascript/controllers/file_upload_controller.js:18": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`app/javascript/controllers/file_upload_controller.js:18` disconnect — `disconnect() {`"
   },
   "Unused code (N function)|app/javascript/controllers/hotkey_controller.js:10": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`app/javascript/controllers/hotkey_controller.js:10` disconnect — `disconnect() {`"
   },
   "Unused code (N function)|app/javascript/controllers/hotkey_controller.js:14": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`app/javascript/controllers/hotkey_controller.js:14` navigateBack — `navigateBack(event) {`"
   },
   "Unused code (N function)|app/javascript/controllers/mobile_cell_interaction_controller.js:134": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`app/javascript/controllers/mobile_cell_interaction_controller.js:134` selectCell — `selectCell(event) {`"
   },
   "Unused code (N function)|app/javascript/controllers/mobile_cell_interaction_controller.js:17": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`app/javascript/controllers/mobile_cell_interaction_controller.js:17` disconnect — `disconnect() {`"
   },
   "Unused code (N function)|app/javascript/controllers/preserve_scroll_controller.js:21": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`app/javascript/controllers/preserve_scroll_controller.js:21` disconnect — `disconnect() {`"
   },
   "Unused code (N function)|app/javascript/controllers/sankey_chart_controller.js:20": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`app/javascript/controllers/sankey_chart_controller.js:20` disconnect — `disconnect() {`"
   },
   "Unused code (N function)|app/javascript/controllers/selectable_link_controller.js:9": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`app/javascript/controllers/selectable_link_controller.js:9` disconnect — `disconnect() {`"
   },
   "Unused code (N function)|app/javascript/controllers/theme_controller.js:10": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`app/javascript/controllers/theme_controller.js:10` disconnect — `disconnect() {`"
   },
   "Unused code (N function)|app/javascript/controllers/theme_controller.js:15": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`app/javascript/controllers/theme_controller.js:15` userPreferenceValueChanged — `userPreferenceValueChanged() {`"
   },
   "Unused code (N function)|app/javascript/controllers/time_series_chart_controller.js:28": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`app/javascript/controllers/time_series_chart_controller.js:28` disconnect — `disconnect() {`"
   },
   "Unused code (N function)|app/javascript/controllers/tooltip_controller.js:26": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`app/javascript/controllers/tooltip_controller.js:26` disconnect — `disconnect() {`"
   },
   "Unused code (N function)|app/javascript/controllers/turbo_frame_timeout_controller.js:16": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`app/javascript/controllers/turbo_frame_timeout_controller.js:16` disconnect — `disconnect() {`"
   },
   "Writes inside loops in N place|app/helpers/settings_helper.rb:20": {

@@ -38,12 +38,6 @@
    "tier": "findings",
    "location": "`backend/app/api/deps.py:30` get_current_user: does I/O (session.get) — `def get_current_user(session: SessionDep, token: Toke… -> User:`"
   },
-  "Important code no test reaches (N function)|frontend/src/client/client/client.gen.ts:12": {
-   "check": "Important code no test reaches (N function)",
-   "severity": "Medium",
-   "tier": "findings",
-   "location": "`frontend/src/client/client/client.gen.ts:12` createClient: does I/O (axios.create) — `export const createClient = (config: Config = {}): Client => {`"
-  },
   "Tokens or passwords in unencrypted storage|frontend/src/hooks/useAuth.ts:45": {
    "check": "Tokens or passwords in unencrypted storage",
    "severity": "Medium",

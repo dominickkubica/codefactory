@@ -248,18 +248,6 @@
    "tier": "findings",
    "location": "`src/api/icons.rs:380` get_page_with_referer: does I/O (client.header, client.send) — `async fn get_page_with_referer(url: &str, referer: &str) -> Result<Response, Error> {`"
   },
-  "Important code no test reaches (N function)|src/api/notifications.rs:384": {
-   "check": "Important code no test reaches (N function)",
-   "severity": "Medium",
-   "tier": "findings",
-   "location": "`src/api/notifications.rs:384` WebSocketUsers.send_update: does I/O (sender.send) — `async fn send_update(&self, user_id: &UserId, data: &Bytes) {`"
-  },
-  "Important code no test reaches (N function)|src/api/notifications.rs:629": {
-   "check": "Important code no test reaches (N function)",
-   "severity": "Medium",
-   "tier": "findings",
-   "location": "`src/api/notifications.rs:629` AnonymousWebSocketSubscriptions.send_update: does I/O (sender.send) — `async fn send_update(&self, token: &str, data: &Bytes) {`"
-  },
   "Important code no test reaches (N function)|src/config.rs:1629": {
    "check": "Important code no test reaches (N function)",
    "severity": "Medium",
@@ -296,12 +284,6 @@
    "tier": "findings",
    "location": "`src/db/mod.rs:194` DbPool.from_config: does I/O (Pool::builder, diesel::connection::set_default_instrumentation) — `pub fn from_config() -> Result<Self, Error> {`"
   },
-  "Important code no test reaches (N function)|src/db/mod.rs:337": {
-   "check": "Important code no test reaches (N function)",
-   "severity": "Medium",
-   "tier": "findings",
-   "location": "`src/db/mod.rs:337` DbConn.transaction: does I/O (conn.batch_execute), called from 3 files — `pub async fn transaction<F, Fut, T>(&self, operation: F) -> Result<T, Error>`"
-  },
   "Important code no test reaches (N function)|src/db/mod.rs:513": {
    "check": "Important code no test reaches (N function)",
    "severity": "Medium",
@@ -319,12 +301,6 @@
    "severity": "Medium",
    "tier": "findings",
    "location": "`src/db/mod.rs:562` run_migrations: does I/O (connection.run_pending_migrations) — `pub fn run_migrations(db_url: &str) -> Result<(), super::Error> {`"
-  },
-  "Important code no test reaches (N function)|src/db/models/organization.rs:237": {
-   "check": "Important code no test reaches (N function)",
-   "severity": "Medium",
-   "tier": "findings",
-   "location": "`src/db/models/organization.rs:237` lt, called from 9 files — `fn lt(&self, other: &MembershipType) -> bool {`"
   },
   "Important code no test reaches (N function)|src/error.rs:322": {
    "check": "Important code no test reaches (N function)",
@@ -349,12 +325,6 @@
    "severity": "Medium",
    "tier": "findings",
    "location": "`src/mail.rs:273` send_invite: does I/O (query.query) — `pub async fn send_invite(`"
-  },
-  "Important code no test reaches (N function)|src/mail.rs:332": {
-   "check": "Important code no test reaches (N function)",
-   "severity": "Medium",
-   "tier": "findings",
-   "location": "`src/mail.rs:332` send_emergency_access_invite: does I/O (query.query) — `pub async fn send_emergency_access_invite(`"
   },
   "Important code no test reaches (N function)|src/main.rs:122": {
    "check": "Important code no test reaches (N function)",
@@ -391,12 +361,6 @@
    "severity": "Medium",
    "tier": "findings",
    "location": "`src/sso_client.rs:84` OidcHttpClient.call: does I/O (self.client.execute) — `fn call(&'c self, request: HttpRequest) -> Self::Future {`"
-  },
-  "Important code no test reaches (N function)|src/storage.rs:3": {
-   "check": "Important code no test reaches (N function)",
-   "severity": "Medium",
-   "tier": "findings",
-   "location": "`src/storage.rs:3` join_path: does I/O (s3::join_path) — `pub(crate) fn join_path(base: &str, child: &str) -> String {`"
   },
   "Important code no test reaches (N function)|src/util.rs:176": {
    "check": "Important code no test reaches (N function)",
@@ -503,7 +467,7 @@
   "Unused code (N function)|src/error.rs:218": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`src/error.rs:218` serialize — `fn serialize(e: &impl Serialize, _msg: &str) -> String {`"
   },
   "Writes inside loops in N place|src/api/core/accounts.rs:1759": {
