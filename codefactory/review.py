@@ -323,6 +323,7 @@ class Review:
         # (with tests left out of the results, what they reach was kept: coverage still counts them)
         with phase("review.test_reach"):
             static = set(g["tests"]["reached"]) if g.get("tests") else test_reach(self.v, self._tested_unlinked())
+            static |= self._hooks_reached(static)
         self.coverage = measured(root, g["functions"])
         if self.coverage:  # what ran, where the report knows; the static estimate for files it doesn't cover
             seen = self.coverage.seen
@@ -364,9 +365,11 @@ class Review:
             if rel.endswith(JS):
                 js.append(text)
         blob = "\n".join(texts)
+        # Rust tests written next to the code (#[cfg(test)], #[test]): tests, and what they call is reached
+        rust = {fid for fid, f in self.v.fn.items() if f["file"].endswith(".rs") and self._rust_test(f["file"], f["line"])}
         if not blob:
-            return {}
-        out = set()
+            return dict.fromkeys(rust, set())
+        out = set(rust)
         quoted = _QuotedTexts(blob)
         found: dict[str, bool] = {}
         for e in self.surface.entries:
@@ -402,6 +405,10 @@ class Review:
             # a function a test calls by a distinctive name (`clean_dist(tmp)`): imported through a package path or
             # a test helper the call graph didn't link
             for name in set(re.findall(r"(?<![\w.])([A-Za-z_]\w{7,})\s*\(", text)):
+                if "_" in name.strip("_") or re.search(r"[a-z][A-Z]", name):
+                    plain[name].add(rel)
+            # …or names in a string, for a framework to dispatch: ckan's call_action("resource_view_list"), a task name
+            for name in set(re.findall(r"""["']([A-Za-z_]\w{7,})["']""", text)):
                 if "_" in name.strip("_") or re.search(r"[a-z][A-Z]", name):
                     plain[name].add(rel)
         by: dict[str, set[str]] = defaultdict(set)
@@ -455,9 +462,81 @@ class Review:
                 by[fid] |= {t for t in tests if fid in linked[t] or name not in resolved.get(t, ())}
         # a page a browser test opens by URL (Playwright, Puppeteer, Cypress): its code and what it renders run
         out |= pages_reached(self.root, self.g, self.v.fn, js)
+        # a source file a test runs by its path: Textual's snap_compare("examples/merlin.py"), a script a test executes
+        out |= self._files_named(blob)
+        # a Laravel route a test requests by name: route('accounts.show') -> the controller's show
+        out |= self._laravel_named(set(re.findall(r"""\broute\(\s*["']([\w.-]+)["']""", blob)))
+        self._test_blob = blob
         # migrations: a test run builds its database by applying them (pytest-django, Rails, Laravel)
         out |= {fid for fid, f in self.v.fn.items() if re.search(r"(?:^|/)(?:migrations|db/migrate)/", f["file"])}
         return {fid: set() for fid in out} | {fid: tests for fid, tests in by.items() if tests and fid not in out}
+
+    def _hooks_reached(self, reached: set[str]) -> set[str]:
+        """Validation hooks a framework runs whenever their class is used: Django forms' `clean` / `clean_<field>`,
+        DRF serializers' `validate` / `validate_<field>`, model `clean` (netbox, Tandoor, paperless: "no test reaches"
+        was wrong while tests posted the forms). Reached when another method of the class is, or a test names it."""
+        blob = getattr(self, "_test_blob", "")
+        hooks = {fid: f for fid, f in self.v.fn.items() if f["kind"] == "method" and fid not in reached
+                 and re.fullmatch(r"(?:clean|validate)(?:_\w+)?", f["name"]) and "." in f["qualname"]}  # fmt: skip
+        if not hooks:
+            return set()
+        used = {(self.v.fn[r]["file"], self.v.fn[r]["qualname"].rsplit(".", 1)[0]) for r in reached if r in self.v.fn}
+        start = set()
+        for fid, f in hooks.items():
+            cls = f["qualname"].rsplit(".", 1)[0]
+            if (f["file"], cls) in used or re.search(rf"\b{re.escape(cls.split('.')[-1])}\b", blob):
+                start.add(fid)
+        return test_reach(self.v, start) - reached if start else set()
+
+    def _files_named(self, blob: str) -> set[str]:
+        """The functions of each source file a test names by its path (it runs or imports the file by path)."""
+        by_file: dict[str, list[str]] = defaultdict(list)
+        for fid, f in self.v.fn.items():
+            if not is_test(f["file"]):
+                by_file[f["file"]].append(fid)
+        names: dict[str, list[str]] = defaultdict(list)
+        for rel in by_file:
+            names[rel.rsplit("/", 1)[-1]].append(rel)
+        out: set[str] = set()
+        for path in set(
+            re.findall(r"""["'`]((?:\.{0,2}/)?[\w.-]+(?:/[\w.-]+)*\.(?:py|rb|php|js|mjs|ts|tsx|jsx|go|rs))["'`]""", blob)
+        ):
+            path = re.sub(r"^(?:\.{1,2}/)+", "", path)
+            if "/" in path:
+                hits = [rel for rel in by_file if rel == path or rel.endswith("/" + path)]
+            else:  # (a bare file name only when one file has it)
+                hits = names.get(path, []) if len(names.get(path, [])) == 1 else []
+            for rel in hits:
+                out.update(by_file[rel])
+        return out
+
+    def _laravel_named(self, names: set[str]) -> set[str]:
+        """Laravel controller actions behind the route names a test requests (`route('accounts.show')`): a resource
+        route `Route::resource('accounts', Accounts::class)` names its actions accounts.index … accounts.destroy, and
+        `->name('x')` names one route explicitly."""
+        if not names:
+            return set()
+        actions: dict[str, tuple[str, str]] = {}  # route name -> (controller class, method)
+        for rel in (f["id"] for f in self.g["files"] if f["id"].endswith(".php") and "routes/" in f["id"]):
+            try:
+                text = (self.root / rel).read_text(encoding="utf-8", errors="replace")
+            except OSError:
+                continue
+            for res, ctrl in re.findall(r"""Route::(?:api)?[Rr]esource\(\s*['"]([\w./-]+)['"]\s*,\s*['"]?([\w\\]+)""", text):
+                cls = ctrl.split("\\")[-1].removesuffix("::class")
+                for act in ("index", "create", "store", "show", "edit", "update", "destroy"):
+                    actions[f"{res.split('/')[-1].split('.')[-1]}.{act}"] = (cls, act)
+            for cls, meth, name in re.findall(
+                r"""\[\s*([\w\\]+)::class\s*,\s*['"](\w+)['"]\s*\][^;\n]*->name\(\s*['"]([\w.-]+)['"]""", text
+            ):
+                actions[name] = (cls.split("\\")[-1], meth)
+        wanted = set()
+        for name in names:
+            for key, target in actions.items():
+                if name == key or name.endswith("." + key):  # (a group's `as` prefix: banking.accounts.show)
+                    wanted.add(target)
+        return {fid for fid, f in self.v.fn.items() if f["kind"] == "method" and f["file"].endswith(".php")
+                and tuple(f["qualname"].split(".")[-2:]) in wanted}  # fmt: skip
 
     def n(self, shown: int) -> int:
         """How many locations a finding lists: a few in the report, all of them in the export."""
@@ -1156,7 +1235,8 @@ class Review:
             and not is_script(f["file"])
             and not self._di_provider(f)
             # (vendored libraries, migrations CI runs once, a bundler's config: not the code this finding is about)
-            and not is_vendored(f["file"])
+            and not self._not_written_here(f["file"])
+            and not self._rust_test(f["file"], f["line"])  # (a Rust test written next to the code is test code)
             and not MIGRATION_FILE.search(f["file"])
             and not re.search(r"(?:^|/)[\w.-]+\.config\.[cm]?[jt]s$", f["file"])
         ]

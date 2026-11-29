@@ -16,6 +16,8 @@ TEST_DIRS = (
     "t",
     "testdata",
     "fixtures",
+    "__testfixtures__",  # (jscodeshift's input/output files for codemod tests: redwood, round 11)
+    "__fixtures__",
     "playwright",
     "cypress",
 )  # t/: celery's; playwright/, cypress/: end-to-end suites
