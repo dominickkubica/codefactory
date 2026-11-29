@@ -3,6 +3,29 @@
 All notable changes. Versions follow [semantic versioning](https://semver.org); before 1.0, minor versions may
 change command-line output.
 
+## 0.26.0 · 2026-11-29
+
+Fewer wrong "no test reaches it" findings: tests reach code through more than direct calls, and the check now follows
+the common ways. Fewer wrong findings in vendored, minified and generated code. Unused code is listed as a hint.
+
+- **Test reach follows how tests run code**: a function a test names in a string for a framework to dispatch (ckan's
+  `call_action("…")`); Rust tests written next to the code; `__testfixtures__` / `__fixtures__`; Laravel routes a
+  test requests by name; route URLs a test finishes by concatenation (`'/atom/item/save/' . $id`); Django and DRF
+  `clean_*` / `validate_*` hooks of forms and serializers tests use; source files a test runs by path (not ones it
+  imports, mocks or lists in a coverage config).
+- **Registrations a framework looks up at run time**: `getattr(self, "handle_%s" % cmd)` handlers; Django signal
+  handlers (`post_save.connect(fn, sender=Model)`, `@receiver`) when tests save the model; `@X.implementation_for(Cls)`
+  and `@f.register(Cls)` when the class is used; modules a test imports by a built name (`import_module(f"pkg.{x}")`).
+- **Unused code is a hint**, not a counted finding: right 36% of the time on held-out code, under half.
+- **Code not written here**: a bundled library's licence banner, a minified file or a generator's header keeps loop
+  and unused findings out of it; a pull request's preview image or a toolchain image doesn't ship; an endless loop
+  draining a list is still per item; a cached function's I/O happens once; what a package's `__init__.py` imports
+  is its API; Python `on_<event>` methods and functions named by import path in a string are used; Puppeteer's
+  `page.$eval` isn't eval; `child_process.exec` of one literal runs only what's written.
+- **Reliability**: worker processes start from a forkserver (a fork of the threaded analysis could hang).
+- Measured on held-out repositories, blind: rounds 10-12 in [docs/ACCURACY.md](docs/ACCURACY.md); the registration
+  rules are measured next round.
+
 ## 0.25.0 · 2026-11-28
 
 No more timeouts on the largest projects, and fewer wrong loop findings in Java and Kotlin code.
