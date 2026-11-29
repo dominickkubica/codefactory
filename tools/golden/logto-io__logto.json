@@ -4985,61 +4985,61 @@
   "Unused code (N function)|packages/connectors/connector-tencent-sms/src/http.ts:13": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/connectors/connector-tencent-sms/src/http.ts:13` sha256Hmac — `function sha256Hmac(`"
   },
   "Unused code (N function)|packages/core/src/caches/well-known.ts:68": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/core/src/caches/well-known.ts:68` getValueGuard — `function getValueGuard(type: WellKnownCacheType): ZodType<WellKnownMap[typeof type]> {`"
   },
   "Unused code (N function)|packages/core/src/libraries/custom-profile-fields/index.ts:41": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/core/src/libraries/custom-profile-fields/index.ts:41` removeProfileFieldByName — `function removeProfileFieldByName(`"
   },
   "Unused code (N function)|packages/core/src/libraries/custom-profile-fields/index.ts:45": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/core/src/libraries/custom-profile-fields/index.ts:45` removeProfileFieldByName — `function removeProfileFieldByName(`"
   },
   "Unused code (N function)|packages/core/src/middleware/koa-pagination.ts:51": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/core/src/middleware/koa-pagination.ts:51` koaPagination — `function koaPagination<StateT, ContextT, ResponseBodyT, IsOptional extends boolean>({`"
   },
   "Unused code (N function)|packages/experience/src/utils/index.ts:49": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/experience/src/utils/index.ts:49` fromEntries — `export const fromEntries = <T extends Record<string, unknown>>(entries: Entries<T>) =>`"
   },
   "Unused code (N function)|packages/experience/src/utils/sign-in-experience.ts:58": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/experience/src/utils/sign-in-experience.ts:58` isEmailOrPhoneMethod — `export const isEmailOrPhoneMethod = (`"
   },
   "Unused code (N function)|packages/experience/src/utils/sign-in-experience.ts:63": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/experience/src/utils/sign-in-experience.ts:63` parseHtmlTitle — `export const parseHtmlTitle = (path: string) => {`"
   },
   "Unused code (N function)|packages/experience/src/utils/social-connectors.ts:269": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/experience/src/utils/social-connectors.ts:269` isAppleConnector — `export const isAppleConnector = (target?: string) => target === 'apple';`"
   },
   "Unused code (N function)|packages/schemas/alterations/1.13.0-1703229996-daily-token-usage.ts:5": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/schemas/alterations/1.13.0-1703229996-daily-token-usage.ts:5` getId — `const getId = (value: string) => sql.identifier([value]);`"
   }
  }

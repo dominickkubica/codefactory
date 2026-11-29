@@ -623,121 +623,121 @@
   "Unused code (N function)|assets/controllers/annotations_controller.js:56": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`assets/controllers/annotations_controller.js:56` disconnect — `disconnect() {`"
   },
   "Unused code (N function)|assets/controllers/clipboard_controller.js:13": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`assets/controllers/clipboard_controller.js:13` disconnect — `disconnect() {`"
   },
   "Unused code (N function)|assets/controllers/dark_theme_controller.js:12": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`assets/controllers/dark_theme_controller.js:12` disconnect — `disconnect() {`"
   },
   "Unused code (N function)|assets/controllers/dark_theme_controller.js:16": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`assets/controllers/dark_theme_controller.js:16` useLight — `useLight() {`"
   },
   "Unused code (N function)|assets/controllers/dark_theme_controller.js:21": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`assets/controllers/dark_theme_controller.js:21` useDark — `useDark() {`"
   },
   "Unused code (N function)|assets/controllers/dark_theme_controller.js:26": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`assets/controllers/dark_theme_controller.js:26` useAuto — `useAuto() {`"
   },
   "Unused code (N function)|assets/controllers/entries_navigation_controller.js:22": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`assets/controllers/entries_navigation_controller.js:22` selectRightCard — `selectRightCard() {`"
   },
   "Unused code (N function)|assets/controllers/entries_navigation_controller.js:38": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`assets/controllers/entries_navigation_controller.js:38` selectLeftCard — `selectLeftCard() {`"
   },
   "Unused code (N function)|assets/controllers/entries_navigation_controller.js:54": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`assets/controllers/entries_navigation_controller.js:54` selectCurrentCard — `selectCurrentCard() {`"
   },
   "Unused code (N function)|assets/controllers/materialize/collapsible_controller.js:29": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`assets/controllers/materialize/collapsible_controller.js:29` disconnect — `disconnect() {`"
   },
   "Unused code (N function)|assets/controllers/materialize/dropdown_controller.js:13": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`assets/controllers/materialize/dropdown_controller.js:13` disconnect — `disconnect() {`"
   },
   "Unused code (N function)|assets/controllers/materialize/fab_controller.js:12": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`assets/controllers/materialize/fab_controller.js:12` autoDisplay — `autoDisplay() {`"
   },
   "Unused code (N function)|assets/controllers/materialize/fab_controller.js:28": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`assets/controllers/materialize/fab_controller.js:28` disconnect — `disconnect() {`"
   },
   "Unused code (N function)|assets/controllers/materialize/form_select_controller.js:9": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`assets/controllers/materialize/form_select_controller.js:9` disconnect — `disconnect() {`"
   },
   "Unused code (N function)|assets/controllers/materialize/range_controller.js:9": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`assets/controllers/materialize/range_controller.js:9` disconnect — `disconnect() {`"
   },
   "Unused code (N function)|assets/controllers/materialize/sidenav_controller.js:21": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`assets/controllers/materialize/sidenav_controller.js:21` disconnect — `disconnect() {`"
   },
   "Unused code (N function)|assets/controllers/materialize/tabs_controller.js:9": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`assets/controllers/materialize/tabs_controller.js:9` disconnect — `disconnect() {`"
   },
   "Unused code (N function)|assets/controllers/materialize/toast_controller.js:9": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`assets/controllers/materialize/toast_controller.js:9` disconnect — `disconnect() {`"
   },
   "Unused code (N function)|assets/controllers/materialize/tooltip_controller.js:24": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`assets/controllers/materialize/tooltip_controller.js:24` disconnect — `disconnect() {`"
   },
   "Unused code (N function)|assets/controllers/shortcuts_controller.js:152": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`assets/controllers/shortcuts_controller.js:152` disconnect — `disconnect() {`"
   },
   "Writes inside loops in N place|src/Command/CleanDuplicatesCommand.php:100": {

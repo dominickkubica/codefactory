@@ -587,43 +587,43 @@
   "Unused code (N function)|machine-learning/immich_ml/config.py:171": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`machine-learning/immich_ml/config.py:171` CustomUvicornWorker._serve — `async def _serve(self) -> None:`"
   },
   "Unused code (N function)|machine-learning/immich_ml/gunicorn_conf.py:15": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`machine-learning/immich_ml/gunicorn_conf.py:15` pre_fork — `def pre_fork(arbiter: Arbiter, _: Worker) -> None:`"
   },
   "Unused code (N function)|server/src/decorators.ts:43": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`server/src/decorators.ts:43` chunks — `function chunks<T>(collection: Set<T>, size: number): Array<Set<T>>;`"
   },
   "Unused code (N function)|server/src/decorators.ts:44": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`server/src/decorators.ts:44` chunks — `function chunks<T>(collection: Array<T> | Set<T>, size: number): Array<Array<T>> | Array<Set<T>> {`"
   },
   "Unused code (N function)|web/src/lib/utils.ts:128": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`web/src/lib/utils.ts:128` downloadRequest — `export const downloadRequest = <TBody = unknown>(options: DownloadRequestOptions<TBody> | string) => {`"
   },
   "Unused code (N function)|web/src/lib/utils.ts:356": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`web/src/lib/utils.ts:356` asyncTimeout — `export const asyncTimeout = (ms: number) => {`"
   },
   "Unused code (N function)|web/src/lib/utils/navigation.ts:136": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`web/src/lib/utils/navigation.ts:136` clearQueryParam — `export const clearQueryParam = async (queryParam: string, url: URL) => {`"
   },
   "Writes inside loops in N place|server/src/repositories/database.repository.ts:178": {

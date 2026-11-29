@@ -3266,12 +3266,6 @@
    "tier": "findings",
    "location": "`packages/trpc/server/routers/viewer/me/updateProfile.handler.ts:41` updateProfileHandler: does I/O (secondaryEmail.findMany, secondaryEmail.findUnique) — `export const updateProfileHandler = async ({ ctx, input }: UpdateProfileOptions) => {`"
   },
-  "Important code no test reaches (N function)|packages/trpc/server/routers/viewer/ooo/outOfOfficeEntriesList.handler.ts:17": {
-   "check": "Important code no test reaches (N function)",
-   "severity": "Medium",
-   "tier": "findings",
-   "location": "`packages/trpc/server/routers/viewer/ooo/outOfOfficeEntriesList.handler.ts:17` outOfOfficeEntriesList: does I/O (membership.findMany, outOfOfficeEntry.findMany) — `export const outOfOfficeEntriesList = async ({ ctx, input }: GetOptions) => {`"
-  },
   "Important code no test reaches (N function)|packages/trpc/server/routers/viewer/ooo/outOfOfficeEntryDelete.handler.ts:18": {
    "check": "Important code no test reaches (N function)",
    "severity": "Medium",
@@ -4955,757 +4949,757 @@
   "Unused code (N function)|apps/api/v2/src/modules/stripe/utils/getReturnToValueFromQueryState.ts:1": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`apps/api/v2/src/modules/stripe/utils/getReturnToValueFromQueryState.ts:1` getReturnToValueFromQueryState — `export const getReturnToValueFromQueryState = (queryState: string | string[] | undefined) => {`"
   },
   "Unused code (N function)|apps/web/app/GeoContext.tsx:15": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`apps/web/app/GeoContext.tsx:15` useGeo — `export function useGeo() {`"
   },
   "Unused code (N function)|apps/web/components/apps/layouts/InstalledAppsLayout.tsx:20": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`apps/web/components/apps/layouts/InstalledAppsLayout.tsx:20` getLayout — `export const getLayout = (page: React.ReactElement) => <InstalledAppsLayout>{page}</InstalledAppsLayout>;`"
   },
   "Unused code (N function)|apps/web/lib/config/next-seo.config.ts:21": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`apps/web/lib/config/next-seo.config.ts:21` getSeoImage — `export const getSeoImage = (key: keyof typeof seoImages): string => {`"
   },
   "Unused code (N function)|apps/web/modules/blocklist/components/BlockedEntriesTable.tsx:55": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`apps/web/modules/blocklist/components/BlockedEntriesTable.tsx:55` BlockedEntriesTable — `export function BlockedEntriesTable<T extends BlocklistEntry>({`"
   },
   "Unused code (N function)|apps/web/modules/blocklist/components/CreateBlocklistEntryModal.tsx:25": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`apps/web/modules/blocklist/components/CreateBlocklistEntryModal.tsx:25` CreateBlocklistEntryModal — `export function CreateBlocklistEntryModal({`"
   },
   "Unused code (N function)|apps/web/modules/blocklist/components/PendingReportsBadge.tsx:9": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`apps/web/modules/blocklist/components/PendingReportsBadge.tsx:9` PendingReportsBadge — `export function PendingReportsBadge({ count }: PendingReportsBadgeProps) {`"
   },
   "Unused code (N function)|apps/web/modules/blocklist/components/PendingReportsTable.tsx:33": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`apps/web/modules/blocklist/components/PendingReportsTable.tsx:33` PendingReportsTable — `export function PendingReportsTable<T extends GroupedBookingReport>({`"
   },
   "Unused code (N function)|apps/web/modules/bookings/components/Unavailable.tsx:12": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`apps/web/modules/bookings/components/Unavailable.tsx:12` Away — `export const Away = () => {`"
   },
   "Unused code (N function)|apps/web/modules/bookings/store/bookingDetailsSheetStore.tsx:261": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`apps/web/modules/bookings/store/bookingDetailsSheetStore.tsx:261` useBookingDetailsSheetStoreApi — `export function useBookingDetailsSheetStoreApi() {`"
   },
   "Unused code (N function)|apps/web/modules/calendars/components/CalendarSwitch.tsx:118": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`apps/web/modules/calendars/components/CalendarSwitch.tsx:118` EventCalendarSwitch — `export const EventCalendarSwitch = (props: EventCalendarSwitchProps) => {`"
   },
   "Unused code (N function)|apps/web/modules/event-types/components/EventTypeLayout.tsx:82": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`apps/web/modules/event-types/components/EventTypeLayout.tsx:82` EventTypeSingleLayout.shouldLockDisableProps — `const shouldLockDisableProps = (_field: string) => ({ disabled: false, LockedIcon: false as const, isLocked: false });`"
   },
   "Unused code (N function)|apps/web/modules/event-types/components/EventTypeLayout.tsx:83": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`apps/web/modules/event-types/components/EventTypeLayout.tsx:83` EventTypeSingleLayout.shouldLockIndicator — `const shouldLockIndicator = (_field: string) => false;`"
   },
   "Unused code (N function)|apps/web/modules/event-types/components/tabs/advanced/DisableReschedulingController.tsx:60": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`apps/web/modules/event-types/components/tabs/advanced/DisableReschedulingController.tsx:60` DisableReschedulingController.shouldLockIndicator — `const shouldLockIndicator = (_field: string) => false;`"
   },
   "Unused code (N function)|apps/web/modules/event-types/components/tabs/advanced/RequiresConfirmationController.tsx:64": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`apps/web/modules/event-types/components/tabs/advanced/RequiresConfirmationController.tsx:64` RequiresConfirmationController.shouldLockIndicator — `const shouldLockIndicator = (_field: string) => false;`"
   },
   "Unused code (N function)|apps/web/modules/event-types/components/tabs/apps/EventAppsTab.tsx:47": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`apps/web/modules/event-types/components/tabs/apps/EventAppsTab.tsx:47` EventAppsTab.shouldLockIndicator — `const shouldLockIndicator = (_field: string) => false;`"
   },
   "Unused code (N function)|apps/web/modules/event-types/components/tabs/availability/EventAvailabilityTabWebWrapper.tsx:27": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`apps/web/modules/event-types/components/tabs/availability/EventAvailabilityTabWebWrapper.tsx:27` EventAvailabilityTabWebWrapper.shouldLockDisableProps — `const shouldLockDisableProps = (_field: string) => ({ disabled: false, LockedIcon: false as const, isLocked: false });`"
   },
   "Unused code (N function)|apps/web/modules/event-types/components/tabs/availability/EventAvailabilityTabWebWrapper.tsx:28": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`apps/web/modules/event-types/components/tabs/availability/EventAvailabilityTabWebWrapper.tsx:28` EventAvailabilityTabWebWrapper.shouldLockIndicator — `const shouldLockIndicator = (_field: string) => false;`"
   },
   "Unused code (N function)|apps/web/modules/event-types/components/tabs/webhooks/EventWebhooksTab.tsx:114": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`apps/web/modules/event-types/components/tabs/webhooks/EventWebhooksTab.tsx:114` EventWebhooksTab.shouldLockIndicator — `const shouldLockIndicator = (_field: string) => false;`"
   },
   "Unused code (N function)|packages/app-store/_utils/installation.ts:14": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/app-store/_utils/installation.ts:14` isAppInstalled — `export async function isAppInstalled({ appId, userId }: { appId: string; userId: number }) {`"
   },
   "Unused code (N function)|packages/app-store/delegationCredential.ts:138": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/app-store/delegationCredential.ts:138` getFirstDelegationConferencingCredential — `export function getFirstDelegationConferencingCredential(_args: {`"
   },
   "Unused code (N function)|packages/app-store/delegationCredential.ts:169": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/app-store/delegationCredential.ts:169` getUsersCredentials — `export async function getUsersCredentials(user: { id: number; email: string }) {`"
   },
   "Unused code (N function)|packages/app-store/delegationCredential.ts:21": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/app-store/delegationCredential.ts:21` getAllDelegatedCalendarCredentialsForUser — `export async function getAllDelegatedCalendarCredentialsForUser(_args: {`"
   },
   "Unused code (N function)|packages/app-store/delegationCredential.ts:27": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/app-store/delegationCredential.ts:27` assertSuccessfullyConfiguredInWorkspace — `export async function assertSuccessfullyConfiguredInWorkspace(_args: {`"
   },
   "Unused code (N function)|packages/app-store/stripepayment/lib/utils.ts:13": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/app-store/stripepayment/lib/utils.ts:13` getPremiumPlanProductId — `export function getPremiumPlanProductId(): string {`"
   },
   "Unused code (N function)|packages/app-store/stripepayment/lib/utils.ts:17": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/app-store/stripepayment/lib/utils.ts:17` getPerSeatPlanPrice — `export function getPerSeatPlanPrice(): string {`"
   },
   "Unused code (N function)|packages/app-store/stripepayment/lib/utils.ts:21": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/app-store/stripepayment/lib/utils.ts:21` getPhoneNumberMonthlyPriceId — `export function getPhoneNumberMonthlyPriceId(): string {`"
   },
   "Unused code (N function)|packages/app-store/utils.ts:114": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/app-store/utils.ts:114` hasIntegrationInstalled — `export function hasIntegrationInstalled(type: App[\"type\"]): boolean {`"
   },
   "Unused code (N function)|packages/app-store/utils.ts:122": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/app-store/utils.ts:122` getAppType — `export function getAppType(name: string): string {`"
   },
   "Unused code (N function)|packages/emails/email-manager.ts:212": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/emails/email-manager.ts:212` sendReassignedUpdatedEmailsAndSMS — `export const sendReassignedUpdatedEmailsAndSMS = async ({`"
   },
   "Unused code (N function)|packages/emails/email-manager.ts:257": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/emails/email-manager.ts:257` sendReassignedEmailsAndSMS — `export const sendReassignedEmailsAndSMS = async (args: {`"
   },
   "Unused code (N function)|packages/emails/email-manager.ts:666": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/emails/email-manager.ts:666` sendAddGuestsEmails — `export const sendAddGuestsEmails = async (calEvent: CalendarEvent, newGuests: string[]) => {`"
   },
   "Unused code (N function)|packages/emails/integration-email-service.ts:45": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/emails/integration-email-service.ts:45` sendSlugReplacementEmail — `export const sendSlugReplacementEmail = async ({`"
   },
   "Unused code (N function)|packages/emails/oauth-email-service.ts:30": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/emails/oauth-email-service.ts:30` sendOAuthClientApprovedNotification — `export const sendOAuthClientApprovedNotification = async (input: OAuthClientApprovedNotification) => {`"
   },
   "Unused code (N function)|packages/emails/oauth-email-service.ts:34": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/emails/oauth-email-service.ts:34` sendOAuthClientRejectedNotification — `export const sendOAuthClientRejectedNotification = async (input: OAuthClientRejectedNotification) => {`"
   },
   "Unused code (N function)|packages/emails/organization-email-service.ts:25": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/emails/organization-email-service.ts:25` sendTeamInviteEmail — `export const sendTeamInviteEmail = async (teamInviteEvent: TeamInvite) => {`"
   },
   "Unused code (N function)|packages/emails/organization-email-service.ts:29": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/emails/organization-email-service.ts:29` sendOrganizationCreationEmail — `export const sendOrganizationCreationEmail = async (organizationCreationEvent: OrganizationCreation) => {`"
   },
   "Unused code (N function)|packages/emails/organization-email-service.ts:39": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/emails/organization-email-service.ts:39` sendOrganizationEmailVerification — `export const sendOrganizationEmailVerification = async (sendOrgInput: OrganizationEmailVerify) => {`"
   },
   "Unused code (N function)|packages/emails/organization-email-service.ts:43": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/emails/organization-email-service.ts:43` sendAdminOrganizationNotification — `export const sendAdminOrganizationNotification = async (input: OrganizationNotification) => {`"
   },
   "Unused code (N function)|packages/emails/workflow-email-service.ts:21": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/emails/workflow-email-service.ts:21` sendFeedbackEmail — `export const sendFeedbackEmail = async (feedback: Feedback) => {`"
   },
   "Unused code (N function)|packages/emails/workflow-email-service.ts:25": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/emails/workflow-email-service.ts:25` sendMonthlyDigestEmail — `export const sendMonthlyDigestEmail = async (eventData: MonthlyDigestEmailData) => {`"
   },
   "Unused code (N function)|packages/embeds/embed-core/src/embed-iframe/lib/utils.ts:160": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/embeds/embed-core/src/embed-iframe/lib/utils.ts:160` recordResponseIfQueued — `export const recordResponseIfQueued = async (_params: Record<string, string | string[]>) => {`"
   },
   "Unused code (N function)|packages/embeds/embed-core/src/lib/utils.ts:142": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/embeds/embed-core/src/lib/utils.ts:142` submitResponseAndGetRoutingResult — `export async function submitResponseAndGetRoutingResult({`"
   },
   "Unused code (N function)|packages/embeds/embed-core/src/lib/utils.ts:187": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/embeds/embed-core/src/lib/utils.ts:187` buildSearchParamsFromConfig — `export function buildSearchParamsFromConfig(config: PrefillAndIframeAttrsConfig) {`"
   },
   "Unused code (N function)|packages/embeds/embed-core/src/lib/utils.ts:95": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/embeds/embed-core/src/lib/utils.ts:95` getQueryParamProvidedByConfig — `export function getQueryParamProvidedByConfig<TProp extends keyof KnownConfig>(`"
   },
   "Unused code (N function)|packages/features/auth/lib/dub.ts:7": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/features/auth/lib/dub.ts:7` getDubCustomer — `export const getDubCustomer = async (userId: string) => {`"
   },
   "Unused code (N function)|packages/features/booking-audit/lib/makeActor.ts:100": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/features/booking-audit/lib/makeActor.ts:100` getUniqueIdentifier — `export function getUniqueIdentifier({ prefix }: { prefix: string }): string {`"
   },
   "Unused code (N function)|packages/features/booking-audit/lib/makeActor.ts:23": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/features/booking-audit/lib/makeActor.ts:23` makeGuestActor — `export function makeGuestActor({ email, name }: { email: string; name: string | null }): GuestActor {`"
   },
   "Unused code (N function)|packages/features/booking-audit/lib/makeActor.ts:35": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/features/booking-audit/lib/makeActor.ts:35` makeSystemActor — `export function makeSystemActor(): ActorById {`"
   },
   "Unused code (N function)|packages/features/booking-audit/lib/makeActor.ts:55": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/features/booking-audit/lib/makeActor.ts:55` makeAttendeeActor — `export function makeAttendeeActor(attendeeId: number): AttendeeActor {`"
   },
   "Unused code (N function)|packages/features/booking-audit/lib/makeActor.ts:67": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/features/booking-audit/lib/makeActor.ts:67` makeAppActor — `export function makeAppActor(params: { credentialId: numb… }): AppActorByCredentialId {`"
   },
   "Unused code (N function)|packages/features/booking-audit/lib/makeActor.ts:79": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/features/booking-audit/lib/makeActor.ts:79` makeAppActorUsingSlug — `export function makeAppActorUsingSlug(params: { appSlug: string; name: string }): AppActorBySlug {`"
   },
   "Unused code (N function)|packages/features/bookings/lib/EventManager.ts:59": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/features/bookings/lib/EventManager.ts:59` delegatedCredentialLast — `const delegatedCredentialLast = <T extends { delegatedToId?: string | null }>(a: T, b: T) => {`"
   },
   "Unused code (N function)|packages/features/bookings/lib/client/decoyBookingStore.ts:75": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/features/bookings/lib/client/decoyBookingStore.ts:75` removeDecoyBooking — `export function removeDecoyBooking(uid: string): void {`"
   },
   "Unused code (N function)|packages/features/bookings/lib/rating.ts:45": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/features/bookings/lib/rating.ts:45` getRatingEmoji — `export function getRatingEmoji(rating: number): string {`"
   },
   "Unused code (N function)|packages/features/calendars/lib/CalendarManager.ts:100": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/features/calendars/lib/CalendarManager.ts:100` getCalendarCredentialsWithoutDelegation — `export const getCalendarCredentialsWithoutDelegation = (cre… CredentialPayload[]) => {`"
   },
   "Unused code (N function)|packages/features/calendars/weeklyview/utils/index.ts:103": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/features/calendars/weeklyview/utils/index.ts:103` calculateHourSizeInPx — `export function calculateHourSizeInPx(`"
   },
   "Unused code (N function)|packages/features/conferencing/lib/videoClient.ts:191": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/features/conferencing/lib/videoClient.ts:191` createInstantMeetingWithCalVideo — `export const createInstantMeetingWithCalVideo = async (endTime: string) => {`"
   },
   "Unused code (N function)|packages/features/data-table/lib/server.ts:18": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/features/data-table/lib/server.ts:18` makeOrderBy — `export function makeOrderBy(sorting: SortingState) {`"
   },
   "Unused code (N function)|packages/features/data-table/lib/server.ts:29": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/features/data-table/lib/server.ts:29` makeWhereClause — `export function makeWhereClause(props: MakeWhereClauseProps) {`"
   },
   "Unused code (N function)|packages/features/data-table/lib/utils.ts:135": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/features/data-table/lib/utils.ts:135` dataTableFilter — `export const dataTableFilter = (cellValue: unknown, filterValue: FilterValue) => {`"
   },
   "Unused code (N function)|packages/features/di/containers/BookingLimits.ts:24": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/features/di/containers/BookingLimits.ts:24` getCheckBookingAndDurationLimitsService — `export function getCheckBookingAndDurationLimitsService() {`"
   },
   "Unused code (N function)|packages/features/di/di.ts:101": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/features/di/di.ts:101` bindModuleToClassOnToken.loadModule — `return function loadModule(container: Container) {`"
   },
   "Unused code (N function)|packages/features/di/watchlist/containers/watchlist.ts:123": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/features/di/watchlist/containers/watchlist.ts:123` getOrganizationWatchlistQueryService — `export function getOrganizationWatchlistQueryService(): OrganizationWatchlistQueryService {`"
   },
   "Unused code (N function)|packages/features/di/watchlist/containers/watchlist.ts:51": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/features/di/watchlist/containers/watchlist.ts:51` getWatchlistService — `export function getWatchlistService() {`"
   },
   "Unused code (N function)|packages/features/di/watchlist/containers/watchlist.ts:65": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/features/di/watchlist/containers/watchlist.ts:65` getAuditService — `export function getAuditService() {`"
   },
   "Unused code (N function)|packages/features/di/watchlist/containers/watchlist.ts:69": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/features/di/watchlist/containers/watchlist.ts:69` getGlobalWatchlistRepository — `export function getGlobalWatchlistRepository() {`"
   },
   "Unused code (N function)|packages/features/di/watchlist/containers/watchlist.ts:73": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/features/di/watchlist/containers/watchlist.ts:73` getOrganizationWatchlistRepository — `export function getOrganizationWatchlistRepository() {`"
   },
   "Unused code (N function)|packages/features/di/watchlist/containers/watchlist.ts:95": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/features/di/watchlist/containers/watchlist.ts:95` getOrganizationWatchlistOperationsService — `export function getOrganizationWatchlistOperationsService(`"
   },
   "Unused code (N function)|packages/features/embed/lib/hooks/useEmbedDialogCtx.tsx:13": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/features/embed/lib/hooks/useEmbedDialogCtx.tsx:13` EmbedDialogProvider — `export function EmbedDialogProvider({ children }: { children: React.ReactNode }) {`"
   },
   "Unused code (N function)|packages/features/eventtypes/lib/defaultEvents.ts:174": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/features/eventtypes/lib/defaultEvents.ts:174` getDynamicEventDescription — `export const getDynamicEventDescription = (dynamicUsernames: string[], slug: string): string => {`"
   },
   "Unused code (N function)|packages/features/eventtypes/lib/defaultEvents.ts:178": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/features/eventtypes/lib/defaultEvents.ts:178` getDynamicEventName — `export const getDynamicEventName = (dynamicNames: string[], slug: string): string => {`"
   },
   "Unused code (N function)|packages/features/eventtypes/lib/defaultEvents.ts:190": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/features/eventtypes/lib/defaultEvents.ts:190` getGroupName — `export const getGroupName = (usernameList: string[]): string => {`"
   },
   "Unused code (N function)|packages/features/eventtypes/lib/defaultEvents.ts:194": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/features/eventtypes/lib/defaultEvents.ts:194` getUsernameSlugLink — `export const getUsernameSlugLink = ({ users, slug }: UsernameSlugLinkProps): string => {`"
   },
   "Unused code (N function)|packages/features/eventtypes/lib/getEventTypeById.ts:22": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/features/eventtypes/lib/getEventTypeById.ts:22` getOrganizationRepository — `const getOrganizationRepository = () => ({ findById: async (..._args: unknown[]) => null });`"
   },
   "Unused code (N function)|packages/features/eventtypes/lib/getPublicEvent.ts:257": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/features/eventtypes/lib/getPublicEvent.ts:257` getEventTypeHosts — `export async function getEventTypeHosts({`"
   },
   "Unused code (N function)|packages/features/eventtypes/lib/getPublicEvent.ts:753": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/features/eventtypes/lib/getPublicEvent.ts:753` processEventDataShared — `export const processEventDataShared = async ({`"
   },
   "Unused code (N function)|packages/features/profile/lib/hideBranding.ts:48": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/features/profile/lib/hideBranding.ts:48` getHideBranding — `export async function getHideBranding({`"
   },
   "Unused code (N function)|packages/features/profile/repositories/ProfileRepository.ts:1005": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/features/profile/repositories/ProfileRepository.ts:1005` ProfileRepository._getPrismaWhereForProfilesOfOrg — `static _getPrismaWhereForProfilesOfOrg({ orgSlug }: { orgSlug: string | null }) {`"
   },
   "Unused code (N function)|packages/features/users/lib/getRoutedUsers.ts:105": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/features/users/lib/getRoutedUsers.ts:105` getNormalizedHostsWithDelegationCredentials — `export async function getNormalizedHostsWithDelegationCredentials<`"
   },
   "Unused code (N function)|packages/lib/LinkBuilder.ts:158": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/lib/LinkBuilder.ts:158` buildCancelLink — `export function buildCancelLink(params: CancelLinkParams): string {`"
   },
   "Unused code (N function)|packages/lib/LinkBuilder.ts:196": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/lib/LinkBuilder.ts:196` buildRescheduleLink — `export function buildRescheduleLink(params: RescheduleLinkParams): string {`"
   },
   "Unused code (N function)|packages/lib/array.ts:1": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/lib/array.ts:1` notUndefined — `export const notUndefined = <T>(val: T | undefined): val is T => Boolean(val);`"
   },
   "Unused code (N function)|packages/lib/browser/browser.utils.ts:12": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/lib/browser/browser.utils.ts:12` getBrowserInfo — `export const getBrowserInfo = (): Partial<BrowserInfo> => {`"
   },
   "Unused code (N function)|packages/lib/cookie.ts:11": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/lib/cookie.ts:11` setCookie — `export const setCookie = (name: string, value: string, options: string) => {`"
   },
   "Unused code (N function)|packages/lib/crypto/keyring.ts:128": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/lib/crypto/keyring.ts:128` decryptAndMaybeReencrypt — `export const decryptAndMaybeReencrypt = ({`"
   },
   "Unused code (N function)|packages/lib/dayjs/index.ts:208": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/lib/dayjs/index.ts:208` getDSTDifference — `export const getDSTDifference = (timeZone: string): number => {`"
   },
   "Unused code (N function)|packages/lib/dayjs/index.ts:232": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/lib/dayjs/index.ts:232` isInDST — `export const isInDST = (date: Dayjs) => {`"
   },
   "Unused code (N function)|packages/lib/getOrgIdFromMemberOrTeamId.ts:64": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/lib/getOrgIdFromMemberOrTeamId.ts:64` getPublishedOrgIdFromMemberOrTeamId — `export async function getPublishedOrgIdFromMemberOrTeamId(args: {`"
   },
   "Unused code (N function)|packages/lib/intervalLimits/utils.ts:64": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/lib/intervalLimits/utils.ts:64` getUnitFromBusyTime — `export function getUnitFromBusyTime(start: Dayjs, end: Dayjs): IntervalLimitUnit {`"
   },
   "Unused code (N function)|packages/lib/next-seo.config.ts:23": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/lib/next-seo.config.ts:23` getSeoImage — `export const getSeoImage = (key: keyof typeof seoImages): string => {`"
   },
   "Unused code (N function)|packages/lib/parse-dates.ts:30": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/lib/parse-dates.ts:30` parseDate — `export const parseDate = (`"
   },
   "Unused code (N function)|packages/lib/parse-dates.ts:54": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/lib/parse-dates.ts:54` parseDateTimeWithTimeZone — `export const parseDateTimeWithTimeZone = (`"
   },
   "Unused code (N function)|packages/lib/redactSensitiveData.ts:37": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/lib/redactSensitiveData.ts:37` createReplacer.replacer — `return function replacer(key: stri…, value: unknown): unknown {`"
   },
   "Unused code (N function)|packages/lib/sentryWrapper.ts:193": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/lib/sentryWrapper.ts:193` withSpan — `export async function withSpan<T>(`"
   },
   "Unused code (N function)|packages/lib/server/avatar.ts:47": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/lib/server/avatar.ts:47` uploadLogo — `export const uploadLogo = async ({`"
   },
   "Unused code (N function)|packages/lib/server/resizeBase64Image.ts:3": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/lib/server/resizeBase64Image.ts:3` isBase64Image — `export function isBase64Image(value: string): boolean {`"
   },
   "Unused code (N function)|packages/lib/server/serviceAccountKey.ts:38": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/lib/server/serviceAccountKey.ts:38` decryptServiceAccountKey — `export function decryptServiceAccountKey(encryptedServiceAccountKey: Pris… ServiceAccountKey {`"
   },
   "Unused code (N function)|packages/lib/testSMS.ts:10": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/lib/testSMS.ts:10` setTestSMS — `export const setTestSMS = (sms: (typeof globalThis.testSMS)[number]) => {`"
   },
   "Unused code (N function)|packages/platform/libraries/organizations.ts:22": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/platform/libraries/organizations.ts:22` getActiveUserBillingService — `export function getActiveUserBillingService(): ActiveUserBillingServiceStub {`"
   },
   "Unused code (N function)|packages/platform/libraries/tasker.ts:5": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/platform/libraries/tasker.ts:5` getIncrementUsageIdempotencyKey — `export function getIncrementUsageIdempotencyKey(bookingUid: string): string {`"
   },
   "Unused code (N function)|packages/platform/libraries/tasker.ts:9": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/platform/libraries/tasker.ts:9` getIncrementUsageJobTag — `export function getIncrementUsageJobTag(bookingUid: string): string {`"
   },
   "Unused code (N function)|packages/platform/utils/permissions.ts:26": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/platform/utils/permissions.ts:26` hasEventTypeReadPermission — `export const hasEventTypeReadPermission = (userPermissions: number): boolean => {`"
   },
   "Unused code (N function)|packages/platform/utils/permissions.ts:30": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/platform/utils/permissions.ts:30` hasEventTypeWritePermission — `export const hasEventTypeWritePermission = (userPermissions: number): boolean => {`"
   },
   "Unused code (N function)|packages/platform/utils/permissions.ts:34": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/platform/utils/permissions.ts:34` hasBookingReadPermission — `export const hasBookingReadPermission = (userPermissions: number): boolean => {`"
   },
   "Unused code (N function)|packages/platform/utils/permissions.ts:38": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/platform/utils/permissions.ts:38` hasBookingWritePermission — `export const hasBookingWritePermission = (userPermissions: number): boolean => {`"
   },
   "Unused code (N function)|packages/platform/utils/permissions.ts:42": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/platform/utils/permissions.ts:42` hasScheduleReadPermission — `export const hasScheduleReadPermission = (userPermissions: number): boolean => {`"
   },
   "Unused code (N function)|packages/platform/utils/permissions.ts:46": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/platform/utils/permissions.ts:46` hasScheduleWritePermission — `export const hasScheduleWritePermission = (userPermissions: number): boolean => {`"
   },
   "Unused code (N function)|packages/platform/utils/permissions.ts:50": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/platform/utils/permissions.ts:50` hasAppsReadPermission — `export const hasAppsReadPermission = (userPermissions: number): boolean => {`"
   },
   "Unused code (N function)|packages/platform/utils/permissions.ts:54": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/platform/utils/permissions.ts:54` hasAppsWritePermission — `export const hasAppsWritePermission = (userPermissions: number): boolean => {`"
   },
   "Unused code (N function)|packages/platform/utils/permissions.ts:58": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/platform/utils/permissions.ts:58` hasProfileReadPermission — `export const hasProfileReadPermission = (userPermissions: number): boolean => {`"
   },
   "Unused code (N function)|packages/platform/utils/permissions.ts:62": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/platform/utils/permissions.ts:62` hasProfileWritePermission — `export const hasProfileWritePermission = (userPermissions: number): boolean => {`"
   },
   "Unused code (N function)|packages/prisma/zod-utils.ts:567": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/prisma/zod-utils.ts:567` denullishShape — `export function denullishShape<`"
   },
   "Unused code (N function)|packages/prisma/zod-utils.ts:638": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/prisma/zod-utils.ts:638` optionToValueSchema — `export const optionToValueSchema = <T extends z.ZodTypeAny>(valueSchema: T) =>`"
   },
   "Unused code (N function)|packages/prisma/zod-utils.ts:652": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/prisma/zod-utils.ts:652` getParserWithGeneric — `<T extends AnyZodObject>(valueSchema: T) =>`"
   },
   "Unused code (N function)|packages/prisma/zod-utils.ts:868": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/prisma/zod-utils.ts:868` getStringAsNumberRequiredSchema — `export const getStringAsNumberRequiredSchema = (t: TFunction) =>`"
   },
   "Unused code (N function)|packages/trpc/server/routers/publicViewer/timezones/_router.tsx:7": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/trpc/server/routers/publicViewer/timezones/_router.tsx:7` namespaced — ``const namespaced = (s: string) => `${NAMESPACE}.${s}`;``"
   },
   "Unused code (N function)|packages/trpc/server/routers/viewer/admin/_router.ts:18": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/trpc/server/routers/viewer/admin/_router.ts:18` namespaced — ``const namespaced = (s: string) => `${NAMESPACE}.${s}`;``"
   },
   "Unused code (N function)|packages/trpc/server/routers/viewer/eventTypes/heavy/update.handler.ts:30": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/trpc/server/routers/viewer/eventTypes/heavy/update.handler.ts:30` isUrlScanningEnabled — `const isUrlScanningEnabled = (..._args: unknown[]) => false;`"
   },
   "Unused code (N function)|packages/trpc/server/routers/viewer/eventTypes/heavy/update.handler.ts:32": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/trpc/server/routers/viewer/eventTypes/heavy/update.handler.ts:32` allowDisablingHostConfirmationEmails — `const allowDisablingHostConfirmationEmails = (..._args: unknown[]): boolean => false;`"
   },
   "Unused code (N function)|packages/trpc/server/routers/viewer/eventTypes/heavy/update.handler.ts:33": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/trpc/server/routers/viewer/eventTypes/heavy/update.handler.ts:33` allowDisablingAttendeeConfirmationEmails — `const allowDisablingAttendeeConfirmationEmails = (..._args: unknown[]): boolean => false;`"
   },
   "Unused code (N function)|packages/trpc/server/routers/viewer/me/getUserTopBanners.handler.ts:21": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/trpc/server/routers/viewer/me/getUserTopBanners.handler.ts:21` _checkInvalidGoogleCalendarCredentials — `const _checkInvalidGoogleCalendarCredentials = async ({ ctx }: Props) => {`"
   },
   "Unused code (N function)|packages/ui/components/form/select/components.tsx:97": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/ui/components/form/select/components.tsx:97` IconLeading — `export const IconLeading = ({ icon, children, ...props }: IconLeadingProps) => {`"
   },
   "Unused code (N function)|packages/ui/components/layout/WizardLayout.tsx:79": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/ui/components/layout/WizardLayout.tsx:79` getLayout — `export const getLayout = (page: React.ReactElement) => <WizardLayout>{page}</WizardLayout>;`"
   },
   "Unused code (N function)|packages/ui/components/table/TableExamples.tsx:42": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/ui/components/table/TableExamples.tsx:42` TableExampleComponent — `export const TableExampleComponent = () => (`"
   },
   "Unused code (N function)|scripts/seed-utils.ts:290": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`scripts/seed-utils.ts:290` seedAttributes *(script)* — `export async function seedAttributes(teamId: number) {`"
   },
   "Writes inside loops in N place|apps/web/app/api/cron/bookingReminder/route.ts:146": {

@@ -47,61 +47,61 @@
   "Unused code (N function)|shell/completion.bash:115": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`shell/completion.bash:115` _fzf_opts_completion — `_fzf_opts_completion() {`"
   },
   "Unused code (N function)|shell/completion.bash:469": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`shell/completion.bash:469` _fzf_file_completion — `_fzf_file_completion() {`"
   },
   "Unused code (N function)|shell/completion.bash:473": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`shell/completion.bash:473` _fzf_dir_completion — `_fzf_dir_completion() {`"
   },
   "Unused code (N function)|shell/completion.bash:477": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`shell/completion.bash:477` _fzf_complete_kill — `_fzf_complete_kill() {`"
   },
   "Unused code (N function)|shell/completion.bash:515": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`shell/completion.bash:515` _fzf_proc_completion_post — `_fzf_proc_completion_post() {`"
   },
   "Unused code (N function)|shell/completion.bash:584": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`shell/completion.bash:584` _fzf_host_completion — `_fzf_host_completion() {`"
   },
   "Unused code (N function)|shell/completion.bash:593": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`shell/completion.bash:593` _fzf_complete_ssh — `_fzf_complete_ssh() {`"
   },
   "Unused code (N function)|shell/completion.bash:606": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`shell/completion.bash:606` _fzf_var_completion — `_fzf_var_completion() {`"
   },
   "Unused code (N function)|shell/completion.bash:612": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`shell/completion.bash:612` _fzf_alias_completion — `_fzf_alias_completion() {`"
   },
   "Unused code (N function)|shell/key-bindings.bash:64": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`shell/key-bindings.bash:64` fzf-file-widget — `fzf-file-widget() {`"
   },
   "Writes inside loops in N place|src/terminal.go:6753": {

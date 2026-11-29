@@ -209,127 +209,127 @@
   "Unused code (N function)|celery/app/defaults.py:388": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`celery/app/defaults.py:388` _flatten_keys — `def _flatten_keys(ns, key, opt):`"
   },
   "Unused code (N function)|celery/app/task.py:1379": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`celery/app/task.py:1379` Task._get_request — `def _get_request(self):`"
   },
   "Unused code (N function)|celery/apps/worker.py:78": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`celery/apps/worker.py:78` active_thread_count — `def active_thread_count():`"
   },
   "Unused code (N function)|celery/backends/base.py:1674": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`celery/backends/base.py:1674` DisabledBackend._is_disabled — `def _is_disabled(self, *args, **kwargs):`"
   },
   "Unused code (N function)|celery/beat.py:140": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`celery/beat.py:140` ScheduleEntry._next_instance — `def _next_instance(self, last_run_at=None):`"
   },
   "Unused code (N function)|celery/concurrency/asynpool.py:1324": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`celery/concurrency/asynpool.py:1324` AsynPool._process_cleanup_queues — `def _process_cleanup_queues(self, proc):`"
   },
   "Unused code (N function)|celery/concurrency/asynpool.py:1353": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`celery/concurrency/asynpool.py:1353` AsynPool._process_register_queues — `def _process_register_queues(self, proc, queues):`"
   },
   "Unused code (N function)|celery/concurrency/asynpool.py:1368": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`celery/concurrency/asynpool.py:1368` AsynPool._setup_queues — `def _setup_queues(self):`"
   },
   "Unused code (N function)|celery/concurrency/asynpool.py:1480": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`celery/concurrency/asynpool.py:1480` AsynPool._help_stuff_finish_args — `def _help_stuff_finish_args(self):`"
   },
   "Unused code (N function)|celery/contrib/pytest.py:22": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`celery/contrib/pytest.py:22` pytest_configure — `def pytest_configure(config):`"
   },
   "Unused code (N function)|celery/events/dispatcher.py:257": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`celery/events/dispatcher.py:257` EventDispatcher._get_publisher — `def _get_publisher(self):`"
   },
   "Unused code (N function)|celery/events/dispatcher.py:260": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`celery/events/dispatcher.py:260` EventDispatcher._set_publisher — `def _set_publisher(self, producer):`"
   },
   "Unused code (N function)|celery/local.py:450": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`celery/local.py:450` reclassmethod — `def reclassmethod(method):`"
   },
   "Unused code (N function)|celery/utils/collections.py:182": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`celery/utils/collections.py:182` DictAttribute._iterate_items — `def _iterate_items(self):`"
   },
   "Unused code (N function)|celery/utils/collections.py:188": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`celery/utils/collections.py:188` DictAttribute._iterate_values — `def _iterate_values(self):`"
   },
   "Unused code (N function)|celery/utils/collections.py:340": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`celery/utils/collections.py:340` ChainMap._iterate_items — `def _iterate_items(self):`"
   },
   "Unused code (N function)|celery/utils/collections.py:345": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`celery/utils/collections.py:345` ChainMap._iterate_values — `def _iterate_values(self):`"
   },
   "Unused code (N function)|celery/utils/graph.py:207": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`celery/utils/graph.py:207` DependencyGraph._iterate_items — `def _iterate_items(self):`"
   },
   "Unused code (N function)|celery/utils/threads.py:243": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`celery/utils/threads.py:243` _LocalStack._get__ident_func__ — `def _get__ident_func__(self):`"
   },
   "Unused code (N function)|celery/utils/threads.py:246": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`celery/utils/threads.py:246` _LocalStack._set__ident_func__ — `def _set__ident_func__(self, value):`"
   },
   "Unused code (N function)|extra/bash-completion/celery.bash:1": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`extra/bash-completion/celery.bash:1` _celery_completion — `_celery_completion() {`"
   }
  }

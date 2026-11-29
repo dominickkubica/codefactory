@@ -32,23 +32,11 @@
    "tier": "findings",
    "location": "`bookmarks/api/routes.py:56` BookmarkViewSet.get_queryset: does I/O (User.objects.filter) — `def get_queryset(self):`"
   },
-  "Important code no test reaches (N function)|bookmarks/api/serializers.py:162": {
-   "check": "Important code no test reaches (N function)",
-   "severity": "Medium",
-   "tier": "findings",
-   "location": "`bookmarks/api/serializers.py:162` BookmarkSerializer.validate: does I/O (Bookmark.objects.filter) — `def validate(self, attrs):`"
-  },
   "Important code no test reaches (N function)|bookmarks/context_processors.py:5": {
    "check": "Important code no test reaches (N function)",
    "severity": "Medium",
    "tier": "findings",
    "location": "`bookmarks/context_processors.py:5` toasts: does I/O (Toast.objects.filter) — `def toasts(request):`"
-  },
-  "Important code no test reaches (N function)|bookmarks/forms.py:135": {
-   "check": "Important code no test reaches (N function)",
-   "severity": "Medium",
-   "tier": "findings",
-   "location": "`bookmarks/forms.py:135` TagForm.clean_name: does I/O (Tag.objects.filter) — `def clean_name(self):`"
   },
   "Important code no test reaches (N function)|bookmarks/forms.py:169": {
    "check": "Important code no test reaches (N function)",
@@ -353,19 +341,19 @@
   "Unused code (N function)|bookmarks/queries.py:355": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`bookmarks/queries.py:355` get_user_tags — `def get_user_tags(user: User):`"
   },
   "Unused code (N function)|bookmarks/services/http_client.py:233": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`bookmarks/services/http_client.py:233` _GuardedConnectionMixin._new_conn — `def _new_conn(self) -> socket.socket:`"
   },
   "Unused code (N function)|bookmarks/services/search_query_parser.py:348": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`bookmarks/services/search_query_parser.py:348` _is_simple_expression — `def _is_simple_expression(expr: SearchExpression) -> bool:`"
   },
   "Writes inside loops in N place|bookmarks/services/importer.py:83": {

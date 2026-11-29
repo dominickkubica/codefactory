@@ -392,71 +392,17 @@
    "tier": "findings",
    "location": "`crates/atuin-client/src/distro.rs:57` detect_from_suse_release: does I/O (std::fs::read_to_string) — `fn detect_from_suse_release() -> Option<String> {`"
   },
-  "Important code no test reaches (N function)|crates/atuin-client/src/hub.rs:310": {
-   "check": "Important code no test reaches (N function)",
-   "severity": "Medium",
-   "tier": "findings",
-   "location": "`crates/atuin-client/src/hub.rs:310` submit_mcp_feedback: does I/O (reqwest::Client::new) — `pub async fn submit_mcp_feedback(settings: &Settings, feedback: &serde_json::Value) -> Result<()> {`"
-  },
-  "Important code no test reaches (N function)|crates/atuin-client/src/record/sqlite_store.rs:393": {
-   "check": "Important code no test reaches (N function)",
-   "severity": "Medium",
-   "tier": "findings",
-   "location": "`crates/atuin-client/src/record/sqlite_store.rs:393` SqliteStore.len_all: does I/O (db::query_as) — `pub async fn len_all(&self) -> Result<u64> {`"
-  },
-  "Important code no test reaches (N function)|crates/atuin-common/src/db/mod.rs:422": {
-   "check": "Important code no test reaches (N function)",
-   "severity": "Medium",
-   "tier": "findings",
-   "location": "`crates/atuin-common/src/db/mod.rs:422` add_columns: does I/O (sqlx::query) — `async fn add_columns(conn: &mut PoolConnection<Sqlite>, columns: &[&str]) {`"
-  },
-  "Important code no test reaches (N function)|crates/atuin-common/src/harnesstools/amp/mod.rs:53": {
-   "check": "Important code no test reaches (N function)",
-   "severity": "Medium",
-   "tier": "findings",
-   "location": "`crates/atuin-common/src/harnesstools/amp/mod.rs:53` Amp.install_hooks: does I/O (tokio::fs::read_to_string) — `async fn install_hooks(&self) -> Result<PathBuf, InstallHookError> {`"
-  },
-  "Important code no test reaches (N function)|crates/atuin-common/src/harnesstools/codex/hook_trust.rs:35": {
-   "check": "Important code no test reaches (N function)",
-   "severity": "Medium",
-   "tier": "findings",
-   "location": "`crates/atuin-common/src/harnesstools/codex/hook_trust.rs:35` config: does I/O (tokio::fs::read_to_string) — `pub(super) async fn config(home: &Path) -> Result<Config, InstallHookError> {`"
-  },
-  "Important code no test reaches (N function)|crates/atuin-common/src/harnesstools/codex/hook_trust.rs:59": {
-   "check": "Important code no test reaches (N function)",
-   "severity": "Medium",
-   "tier": "findings",
-   "location": "`crates/atuin-common/src/harnesstools/codex/hook_trust.rs:59` trust: does I/O (tokio::fs::read_to_string) — `pub(super) async fn trust(`"
-  },
-  "Important code no test reaches (N function)|crates/atuin-common/src/harnesstools/codex/hook_trust.rs:91": {
-   "check": "Important code no test reaches (N function)",
-   "severity": "Medium",
-   "tier": "findings",
-   "location": "`crates/atuin-common/src/harnesstools/codex/hook_trust.rs:91` untrust: does I/O (tokio::fs::read_to_string) — `pub(super) async fn untrust(`"
-  },
   "Important code no test reaches (N function)|crates/atuin-common/src/harnesstools/codex/mod.rs:81": {
    "check": "Important code no test reaches (N function)",
    "severity": "Medium",
    "tier": "findings",
    "location": "`crates/atuin-common/src/harnesstools/codex/mod.rs:81` Codex.resume_plan: does I/O (session::resume_id) — `fn resume_plan(&self, target: &ResumeTarget) -> Result<ResumePlan, ResumeError> {`"
   },
-  "Important code no test reaches (N function)|crates/atuin-common/src/harnesstools/hermes/hooks.rs:54": {
-   "check": "Important code no test reaches (N function)",
-   "severity": "Medium",
-   "tier": "findings",
-   "location": "`crates/atuin-common/src/harnesstools/hermes/hooks.rs:54` install_with: does I/O (tokio::fs::read_to_string) — `async fn install_with(`"
-  },
   "Important code no test reaches (N function)|crates/atuin-common/src/harnesstools/hermes/session.rs:159": {
    "check": "Important code no test reaches (N function)",
    "severity": "Medium",
    "tier": "findings",
    "location": "`crates/atuin-common/src/harnesstools/hermes/session.rs:159` store_modified: does I/O (db.with_file_name) — `fn store_modified(db: &Path) -> Option<SystemTime> {`"
-  },
-  "Important code no test reaches (N function)|crates/atuin-common/src/harnesstools/kiro/hooks.rs:26": {
-   "check": "Important code no test reaches (N function)",
-   "severity": "Medium",
-   "tier": "findings",
-   "location": "`crates/atuin-common/src/harnesstools/kiro/hooks.rs:26` install: does I/O (tokio::fs::read_to_string) — `pub async fn install(home: &Path, executable: &Path) -> Result<PathBuf, InstallHookError> {`"
   },
   "Important code no test reaches (N function)|crates/atuin-common/src/harnesstools/opencode/mod.rs:73": {
    "check": "Important code no test reaches (N function)",
@@ -470,41 +416,11 @@
    "tier": "findings",
    "location": "`crates/atuin-common/src/harnesstools/pi/mod.rs:100` Pi.install_hooks: does I/O (tokio::fs::read_to_string) — `async fn install_hooks(&self) -> Result<PathBuf, InstallHookError> {`"
   },
-  "Important code no test reaches (N function)|crates/atuin-common/src/harnesstools/plugin.rs:404": {
-   "check": "Important code no test reaches (N function)",
-   "severity": "Medium",
-   "tier": "findings",
-   "location": "`crates/atuin-common/src/harnesstools/plugin.rs:404` Own.wrote_atuin: does I/O (std::fs::read_to_string) — `fn wrote_atuin(&self) -> Option<String> {`"
-  },
-  "Important code no test reaches (N function)|crates/atuin-common/src/os/linux/cgroup/cgroupv1.rs:14": {
-   "check": "Important code no test reaches (N function)",
-   "severity": "Medium",
-   "tier": "findings",
-   "location": "`crates/atuin-common/src/os/linux/cgroup/cgroupv1.rs:14` CgroupV1.active_process: does I/O (std::fs::read_to_string) — `pub fn active_process(controller: &str) -> io::Result<Option<Self>> {`"
-  },
-  "Important code no test reaches (N function)|crates/atuin-common/src/os/linux/cgroup/cgroupv2.rs:11": {
-   "check": "Important code no test reaches (N function)",
-   "severity": "Medium",
-   "tier": "findings",
-   "location": "`crates/atuin-common/src/os/linux/cgroup/cgroupv2.rs:11` CgroupV2.active_process: does I/O (std::fs::read_to_string) — `pub fn active_process() -> io::Result<Option<Self>> {`"
-  },
-  "Important code no test reaches (N function)|crates/atuin-daemon/src/octavo/mod.rs:212": {
-   "check": "Important code no test reaches (N function)",
-   "severity": "Medium",
-   "tier": "findings",
-   "location": "`crates/atuin-daemon/src/octavo/mod.rs:212` Octavo.recording: does I/O (client.into) — `pub fn recording(client: RecordingOctavoClient) -> Self {`"
-  },
   "Important code no test reaches (N function)|crates/atuin-daemon/src/output_capture/persistence/blob/fjall/mod.rs:168": {
    "check": "Important code no test reaches (N function)",
    "severity": "Medium",
    "tier": "findings",
    "location": "`crates/atuin-daemon/src/output_capture/persistence/blob/fjall/mod.rs:168` FjallStorageInner.all_ids: does I/O (tx.blocking_send) — `fn all_ids(&self) -> ChunkedStream<Result<HistoryId, GetOutputError>> {`"
-  },
-  "Important code no test reaches (N function)|crates/atuin-daemon/src/output_capture/persistence/blob/fjall/mod.rs:365": {
-   "check": "Important code no test reaches (N function)",
-   "severity": "Medium",
-   "tier": "findings",
-   "location": "`crates/atuin-daemon/src/output_capture/persistence/blob/fjall/mod.rs:365` FjallBlobStore.corrupt: does I/O (self.inner.db.write_tx, tx.commit) — `pub(in crate::output_capture::persistence) fn corrupt(&self, id: HistoryId) {`"
   },
   "Important code no test reaches (N function)|crates/atuin-daemon/src/output_capture/persistence/blob/fjall/mod.rs:57": {
    "check": "Important code no test reaches (N function)",
@@ -517,12 +433,6 @@
    "severity": "Medium",
    "tier": "findings",
    "location": "`crates/atuin-daemon/src/output_capture/persistence/index/schema/v2.rs:134` Schema.highlight: does I/O (db.pool, db::query) — `async fn highlight(`"
-  },
-  "Important code no test reaches (N function)|crates/atuin-daemon/src/output_capture/persistence/index/schema/v2.rs:188": {
-   "check": "Important code no test reaches (N function)",
-   "severity": "Medium",
-   "tier": "findings",
-   "location": "`crates/atuin-daemon/src/output_capture/persistence/index/schema/v2.rs:188` Schema.indexed_ids: does I/O (db::query) — `async fn indexed_ids(db: &Sqlite) -> ChunkedStream<Result<HistoryId, IndexError>> {`"
   },
   "Important code no test reaches (N function)|crates/atuin-dotfiles/src/shell/bash.rs:22": {
    "check": "Important code no test reaches (N function)",
@@ -584,12 +494,6 @@
    "tier": "findings",
    "location": "`crates/atuin-dotfiles/src/shell/zsh.rs:8` cached_aliases: does I/O (tokio::fs::read_to_string) — `async fn cached_aliases(path: PathBuf, store: &AliasStore) -> String {`"
   },
-  "Important code no test reaches (N function)|crates/atuin-octavo/src/queue/mod.rs:349": {
-   "check": "Important code no test reaches (N function)",
-   "severity": "Medium",
-   "tier": "findings",
-   "location": "`crates/atuin-octavo/src/queue/mod.rs:349` UploadQueue.backlog: does I/O (db::query_as) — `pub async fn backlog(&self, user: &UserId) -> Result<Backlog, QueueError> {`"
-  },
   "Important code no test reaches (N function)|crates/atuin-octavo/src/queue/shares.rs:308": {
    "check": "Important code no test reaches (N function)",
    "severity": "Medium",
@@ -625,18 +529,6 @@
    "severity": "Medium",
    "tier": "findings",
    "location": "`crates/atuin-server/src/router.rs:32` UserAuth.from_request_parts: does I/O (state.database.get_session_user) — `async fn from_request_parts(`"
-  },
-  "Important code no test reaches (N function)|crates/atuin/src/command/client/account.rs:48": {
-   "check": "Important code no test reaches (N function)",
-   "severity": "Medium",
-   "tier": "findings",
-   "location": "`crates/atuin/src/command/client/account.rs:48` PasswordArg.resolve: does I/O (stdin.read_to_string) — `pub fn resolve(arg: Option<&Self>, mut stdin: impl Read) -> Result<Option<SecretString>> {`"
-  },
-  "Important code no test reaches (N function)|crates/atuin/src/command/client/search/engines/daemon.rs:233": {
-   "check": "Important code no test reaches (N function)",
-   "severity": "Medium",
-   "tier": "findings",
-   "location": "`crates/atuin/src/command/client/search/engines/daemon.rs:233` Search.get_highlight_indices: does I/O (super::db::get_highlight_indices_fulltext) — `fn get_highlight_indices(&self, command: &str, search_input: &str) -> Vec<usize> {`"
   },
   "Important code no test reaches (N function)|crates/atuin/src/command/client/sync/status.rs:12": {
    "check": "Important code no test reaches (N function)",
@@ -689,25 +581,25 @@
   "Unused code (N function)|crates/atuin-common/src/units/percent.rs:66": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`crates/atuin-common/src/units/percent.rs:66` mul — `fn mul(self, rhs: Percent) -> Self {`"
   },
   "Unused code (N function)|crates/atuin-common/src/units/percent.rs:87": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`crates/atuin-common/src/units/percent.rs:87` mul — `fn mul(self, rhs: Percent) -> Self {`"
   },
   "Unused code (N function)|crates/atuin/src/shell/atuin.bash:472": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`crates/atuin/src/shell/atuin.bash:472` ble/complete/auto-complete/source:atuin-history — `function ble/complete/auto-complete/source:atuin-history {`"
   },
   "Unused code (N function)|scripts/release.sh:12": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`scripts/release.sh:12` cleanup_on_error *(script)* — `cleanup_on_error() {`"
   },
   "Writes inside loops in N place|.nvim.lua:55": {

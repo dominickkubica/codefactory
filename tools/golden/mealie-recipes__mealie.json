@@ -791,163 +791,163 @@
   "Unused code (N function)|dev/code-generation/utils/anonymize_backups.py:68": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`dev/code-generation/utils/anonymize_backups.py:68` anonymize_database_json — `def anonymize_database_json(input_filepath: str, output_filepath: str):`"
   },
   "Unused code (N function)|dev/code-generation/utils/open_api_parser.py:103": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`dev/code-generation/utils/open_api_parser.py:103` OpenAPIParser._fill_schema_references — `def _fill_schema_references(self, raw_modules: dict) -> dict:`"
   },
   "Unused code (N function)|frontend/app/composables/use-group-recipe-actions.ts:30": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`frontend/app/composables/use-group-recipe-actions.ts:30` useGroupRecipeActionData — `export function useGroupRecipeActionData() {`"
   },
   "Unused code (N function)|frontend/app/composables/use-utils.ts:15": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`frontend/app/composables/use-utils.ts:15` titleCase — `export const titleCase = function (str: string) {`"
   },
   "Unused code (N function)|frontend/app/lib/api/base/route.ts:6": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`frontend/app/lib/api/base/route.ts:6` overrideParts — `export function overrideParts(host: string, prefix: string) {`"
   },
   "Unused code (N function)|mealie/core/dependencies/dependencies.py:230": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`mealie/core/dependencies/dependencies.py:230` temporary_file — `def temporary_file(ext: str = \"\") -> Callable[[], Generator[tempfile._TemporaryFileWrapper]]:`"
   },
   "Unused code (N function)|mealie/core/dependencies/dependencies.py:35": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`mealie/core/dependencies/dependencies.py:35` is_logged_in — `def is_logged_in(token: str = Depends(oauth2_scheme_soft_fail), session=Depends(generate_session)) -> bool:`"
   },
   "Unused code (N function)|mealie/core/dependencies/dependencies.py:92": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`mealie/core/dependencies/dependencies.py:92` try_get_current_user — `def try_get_current_user(`"
   },
   "Unused code (N function)|mealie/core/settings/settings.py:599": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`mealie/core/settings/settings.py:599` app_settings_constructor — `def app_settings_constructor(data_dir: Path, production: bool, env_file: Path, env_encoding=\"utf-8\") -> AppSettings:`"
   },
   "Unused code (N function)|mealie/db/models/recipe/shared.py:17": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`mealie/db/models/recipe/shared.py:17` defaut_expires_at_time — `def defaut_expires_at_time() -> datetime:`"
   },
   "Unused code (N function)|mealie/routes/admin/admin_maintenance.py:55": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`mealie/routes/admin/admin_maintenance.py:55` tail_log — `def tail_log(log_file: Path, n: int) -> list[str]:`"
   },
   "Unused code (N function)|mealie/schema/_mealie/datetime_parse.py:109": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`mealie/schema/_mealie/datetime_parse.py:109` parse_date — `def parse_date(value: date | str | bytes | int | float) -> date:`"
   },
   "Unused code (N function)|mealie/schema/_mealie/datetime_parse.py:141": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`mealie/schema/_mealie/datetime_parse.py:141` parse_time — `def parse_time(value: time | str | bytes | int | float) -> time:`"
   },
   "Unused code (N function)|mealie/schema/_mealie/mealie_model.py:216": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`mealie/schema/_mealie/mealie_model.py:216` extract_uuids — `def extract_uuids(models: Sequence[HasUUID]) -> list[UUID4]:`"
   },
   "Unused code (N function)|mealie/schema/make_dependable.py:11": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`mealie/schema/make_dependable.py:11` make_dependable — `def make_dependable(cls):`"
   },
   "Unused code (N function)|mealie/services/migrations/copymethat.py:16": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`mealie/services/migrations/copymethat.py:16` parse_recipe_tags — `def parse_recipe_tags(tags: list) -> list[str]:`"
   },
   "Unused code (N function)|mealie/services/migrations/recipekeeper.py:46": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`mealie/services/migrations/recipekeeper.py:46` get_value_as_string_or_none — `def get_value_as_string_or_none(dictionary: dict, key: str):`"
   },
   "Unused code (N function)|mealie/services/parser_services/ingredient_parser.py:323": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`mealie/services/parser_services/ingredient_parser.py:323` get_parser — `def get_parser(`"
   },
   "Unused code (N function)|mealie/services/parser_services/parser_utils/string_utils.py:23": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`mealie/services/parser_services/parser_utils/string_utils.py:23` remove_footnote_markers — `def remove_footnote_markers(ing_str: str) -> str:`"
   },
   "Unused code (N function)|mealie/services/parser_services/parser_utils/string_utils.py:32": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`mealie/services/parser_services/parser_utils/string_utils.py:32` check_char — `def check_char(char, *eql) -> bool:`"
   },
   "Unused code (N function)|mealie/services/parser_services/parser_utils/string_utils.py:9": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`mealie/services/parser_services/parser_utils/string_utils.py:9` move_parens_to_end — `def move_parens_to_end(ing_str) -> str:`"
   },
   "Unused code (N function)|mealie/services/parser_services/parser_utils/unit_utils.py:131": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`mealie/services/parser_services/parser_utils/unit_utils.py:131` merge_quantity_and_unit — `def merge_quantity_and_unit[T: IngredientUnitCreate](`"
   },
   "Unused code (N function)|mealie/services/scheduler/tasks/purge_group_exports.py:37": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`mealie/services/scheduler/tasks/purge_group_exports.py:37` purge_excess_files — `def purge_excess_files() -> None:`"
   },
   "Unused code (N function)|mealie/services/urls/url_constructors.py:19": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`mealie/services/urls/url_constructors.py:19` shopping_list_url — `def shopping_list_url(shopping_list_id: UUID4 | str, base_url: str | None) -> str:`"
   },
   "Unused code (N function)|mealie/services/urls/url_constructors.py:24": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`mealie/services/urls/url_constructors.py:24` tag_url — `def tag_url(tag_slug: str, base_url: str | None) -> str:`"
   },
   "Unused code (N function)|mealie/services/urls/url_constructors.py:29": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`mealie/services/urls/url_constructors.py:29` category_url — `def category_url(category_slug: str, base_url: str | None) -> str:`"
   },
   "Unused code (N function)|mealie/services/urls/url_constructors.py:34": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`mealie/services/urls/url_constructors.py:34` tool_url — `def tool_url(tool_slug: str, base_url: str | None) -> str:`"
   },
   "Writes inside loops in N place|mealie/alembic/versions/2023-08-06-21.00.34_04ac51cbe9a4_added_group_slug.py:39": {

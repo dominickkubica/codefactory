@@ -1007,13 +1007,13 @@
   "Unused code (N function)|`Mastodon/In Progress New Layout and Datamodel/Common Components/Views/TextViewWithCustomEmoji.swift:N` mapEmojiShortcodeToEmojis": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`Mastodon/In Progress New Layout and Datamodel/Common Components/Views/TextViewWithCustomEmoji.swift:141` mapEmojiShortcodeToEmojis"
   },
   "Unused code (N function)|`Mastodon/In Progress New Layout and Datamodel/Common Components/Views/TimelineRowViews/NotificationRowView.swift:N` textComponent": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`Mastodon/In Progress New Layout and Datamodel/Common Components/Views/TimelineRowViews/NotificationRowView.swift:810` textComponent"
   },
   "Writes inside loops in N place|Mastodon/Scene/Compose/ComposeViewController.swift:607": {

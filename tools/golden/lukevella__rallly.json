@@ -222,7 +222,7 @@
    "check": "Endpoints that change data without an auth check (N)",
    "severity": "High",
    "tier": "hints",
-   "location": "`ANY /api/integrations/[...connection]` (`apps/web/src/app/api/integrations/[...connection]/route.ts:71`) → changes data in `saveOAuthCredentials` (`credential.create, credential.findUnique`)"
+   "location": "`ANY /api/integrations/[...connection]` (`apps/web/src/app/api/integrations/[...connection]/route.ts:71`) → changes data in `createCalendarConnection` (`calendarConnection.upsert`)"
   },
   "File or program operations inside loops in N place|apps/landing/src/app/sitemap.ts:75": {
    "check": "File or program operations inside loops in N place",
@@ -827,157 +827,157 @@
   "Unused code (N function)|apps/web/src/app/[locale]/e/[id]/components/event-header.tsx:50": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`apps/web/src/app/[locale]/e/[id]/components/event-header.tsx:50` EventStatus — `export function EventStatus({`"
   },
   "Unused code (N function)|apps/web/src/components/page-icons.tsx:102": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`apps/web/src/components/page-icons.tsx:102` PreferencesPageIcon — `export function PreferencesPageIcon(props: PageIconVariantProps) {`"
   },
   "Unused code (N function)|apps/web/src/components/page-icons.tsx:56": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`apps/web/src/components/page-icons.tsx:56` AccountPageIcon — `export function AccountPageIcon() {`"
   },
   "Unused code (N function)|apps/web/src/components/page-icons.tsx:63": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`apps/web/src/components/page-icons.tsx:63` SpacesPageIcon — `export function SpacesPageIcon() {`"
   },
   "Unused code (N function)|apps/web/src/components/page-icons.tsx:71": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`apps/web/src/components/page-icons.tsx:71` TeamsPageIcon — `export function TeamsPageIcon() {`"
   },
   "Unused code (N function)|apps/web/src/components/page-icons.tsx:78": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`apps/web/src/components/page-icons.tsx:78` HomePageIcon — `export function HomePageIcon(props: PageIconVariantProps) {`"
   },
   "Unused code (N function)|apps/web/src/components/page-icons.tsx:94": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`apps/web/src/components/page-icons.tsx:94` ProfilePageIcon — `export function ProfilePageIcon(props: PageIconVariantProps) {`"
   },
   "Unused code (N function)|apps/web/src/components/page-layout.tsx:64": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`apps/web/src/components/page-layout.tsx:64` PageHeaderActions — `export function PageHeaderActions({`"
   },
   "Unused code (N function)|apps/web/src/features/licensing/data.ts:53": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`apps/web/src/features/licensing/data.ts:53` getUserLimit — `export const getUserLimit = async () => {`"
   },
   "Unused code (N function)|apps/web/src/features/moderation/mutations.ts:258": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`apps/web/src/features/moderation/mutations.ts:258` isModerationEnabled — `export function isModerationEnabled(): boolean {`"
   },
   "Unused code (N function)|apps/web/src/features/poll/components/event-meta.tsx:49": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`apps/web/src/features/poll/components/event-meta.tsx:49` EventMetaHost — `export function EventMetaHost({`"
   },
   "Unused code (N function)|apps/web/src/features/poll/components/event-meta.tsx:63": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`apps/web/src/features/poll/components/event-meta.tsx:63` EventMetaHostName — `export function EventMetaHostName({`"
   },
   "Unused code (N function)|apps/web/src/features/poll/components/visibility.tsx:49": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`apps/web/src/features/poll/components/visibility.tsx:49` VisibilityProvider — `export const VisibilityProvider = ({ children }: React.PropsWithChildren) => {`"
   },
   "Unused code (N function)|apps/web/src/features/poll/components/vote-breakdown-dialog.tsx:57": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`apps/web/src/features/poll/components/vote-breakdown-dialog.tsx:57` VoteBreakdownDialog — `export function VoteBreakdownDialog({`"
   },
   "Unused code (N function)|apps/web/src/features/poll/components/voting-footer.tsx:37": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`apps/web/src/features/poll/components/voting-footer.tsx:37` useSelectionCount — `export function useSelectionCount() {`"
   },
   "Unused code (N function)|apps/web/src/features/poll/invite/components/ballot-pill.tsx:15": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`apps/web/src/features/poll/invite/components/ballot-pill.tsx:15` BallotPill — `export function BallotPill({`"
   },
   "Unused code (N function)|apps/web/src/features/space/components/space-tier.tsx:16": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`apps/web/src/features/space/components/space-tier.tsx:16` SpaceTierIcon — `export const SpaceTierIcon = ({ tier }: { tier: SpaceTier }) => {`"
   },
   "Unused code (N function)|apps/web/src/features/user/mutations.ts:10": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`apps/web/src/features/user/mutations.ts:10` createUser — `export async function createUser({`"
   },
   "Unused code (N function)|apps/web/src/features/webhook/data.ts:69": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`apps/web/src/features/webhook/data.ts:69` countSpaceWebhooks — `export function countSpaceWebhooks({ spaceId }: { spaceId: string }) {`"
   },
   "Unused code (N function)|apps/web/src/lib/auth.ts:894": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`apps/web/src/lib/auth.ts:894` getUserIdIfLoggedIn — `export const getUserIdIfLoggedIn = async () => {`"
   },
   "Unused code (N function)|apps/web/src/lib/session.ts:30": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`apps/web/src/lib/session.ts:30` createToken — `export const createToken = async <T extends Record<string, unknown>>(`"
   },
   "Unused code (N function)|apps/web/src/lib/translation-dom-guard.ts:42": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`apps/web/src/lib/translation-dom-guard.ts:42` installTranslationDomGuard.removeChild — `proto.removeChild = function removeChild<T extends Node>(`"
   },
   "Unused code (N function)|apps/web/src/lib/translation-dom-guard.ts:58": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`apps/web/src/lib/translation-dom-guard.ts:58` installTranslationDomGuard.insertBefore — `proto.insertBefore = function insertBefore<T extends Node>(`"
   },
   "Unused code (N function)|packages/billing/src/lib/stripe.ts:224": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/billing/src/lib/stripe.ts:224` getApiPollAddonPricing — `export async function getApiPollAddonPricing({ stripe }: { stripe: Stripe }) {`"
   },
   "Unused code (N function)|packages/emails/src/components/styled-components.tsx:122": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/emails/src/components/styled-components.tsx:122` SubHeadingText — `export const SubHeadingText = (props: TextProps) => {`"
   },
   "Unused code (N function)|packages/emails/src/components/styled-components.tsx:44": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/emails/src/components/styled-components.tsx:44` Domain — `export const Domain = ({ chrome }: { chrome: EmailChrome }) => {`"
   },
   "Writes inside loops in N place|apps/web/src/app/api/house-keeping/[...method]/route.ts:143": {

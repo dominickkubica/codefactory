@@ -569,79 +569,79 @@
   "Unused code (N function)|extra/release/lib.mjs:477": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`extra/release/lib.mjs:477` pressAnyKey — `export function pressAnyKey() {`"
   },
   "Unused code (N function)|extra/release/lib.mjs:555": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`extra/release/lib.mjs:555` execSync — `export function execSync(cmd) {`"
   },
   "Unused code (N function)|extra/release/lib.mjs:698": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`extra/release/lib.mjs:698` createRelease — `export async function createRelease(version, changelog, isBeta = false, distTarGz = undefined) {`"
   },
   "Unused code (N function)|server/auth.ts:159": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`server/auth.ts:159` basicAuth — `export async function basicAuth(req: express.Request, res: express.Response, next: express.NextFunction) {`"
   },
   "Unused code (N function)|server/util.ts:712": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`server/util.ts:712` timeObjectToUTC — `export function timeObjectToUTC(obj: object, timezone: string = undefined): object {`"
   },
   "Unused code (N function)|server/util.ts:722": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`server/util.ts:722` timeObjectToLocal — `export function timeObjectToLocal(obj: object, timezone: string = undefined): object {`"
   },
   "Unused code (N function)|src/auth-client.ts:18": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`src/auth-client.ts:18` isLoggedIn — `export async function isLoggedIn() {`"
   },
   "Unused code (N function)|src/util.ts:183": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`src/util.ts:183` ucfirst — `export function ucfirst(str: string) {`"
   },
   "Unused code (N function)|src/util.ts:426": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`src/util.ts:426` getRandomArbitrary — `export function getRandomArbitrary(min: number, max: number) {`"
   },
   "Unused code (N function)|src/util.ts:598": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`src/util.ts:598` isoToUTCDateTime — `export function isoToUTCDateTime(input: string) {`"
   },
   "Unused code (N function)|src/util.ts:606": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`src/util.ts:606` utcToISODateTime — `export function utcToISODateTime(input: string) {`"
   },
   "Unused code (N function)|src/util.ts:616": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`src/util.ts:616` utcToLocal — `export function utcToLocal(input: string, format = SQL_DATETIME_FORMAT): string {`"
   },
   "Unused code (N function)|src/util.ts:626": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`src/util.ts:626` localToUTC — `export function localToUTC(input: string, format = SQL_DATETIME_FORMAT) {`"
   }
  }

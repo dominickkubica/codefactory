@@ -2090,18 +2090,6 @@
    "tier": "findings",
    "location": "`apps/admin/components/common/page-wrapper.tsx:24` PageWrapper, called from 11 files — `export const PageWrapper = (props: TPageWrapperProps) => {`"
   },
-  "Important code no test reaches (N function)|apps/api/plane/api/serializers/cycle.py:61": {
-   "check": "Important code no test reaches (N function)",
-   "severity": "Medium",
-   "tier": "findings",
-   "location": "`apps/api/plane/api/serializers/cycle.py:61` CycleCreateSerializer.validate: does I/O (Project.objects.filter) — `def validate(self, data):`"
-  },
-  "Important code no test reaches (N function)|apps/api/plane/api/serializers/intake.py:120": {
-   "check": "Important code no test reaches (N function)",
-   "severity": "Medium",
-   "tier": "findings",
-   "location": "`apps/api/plane/api/serializers/intake.py:120` IntakeIssueUpdateSerializer.validate: does I/O (State.objects.filter) — `def validate(self, attrs):`"
-  },
   "Important code no test reaches (N function)|apps/api/plane/api/serializers/invite.py:53": {
    "check": "Important code no test reaches (N function)",
    "severity": "Medium",
@@ -2113,42 +2101,6 @@
    "severity": "Medium",
    "tier": "findings",
    "location": "`apps/api/plane/api/serializers/issue.py:323` IssueSerializer.to_representation: does I/O (IssueAssignee.objects.filter, IssueLabel.objects.filter) — `def to_representation(self, instance):`"
-  },
-  "Important code no test reaches (N function)|apps/api/plane/api/serializers/issue.py:94": {
-   "check": "Important code no test reaches (N function)",
-   "severity": "Medium",
-   "tier": "findings",
-   "location": "`apps/api/plane/api/serializers/issue.py:94` IssueSerializer.validate: does I/O (EstimatePoint.objects.filter, Issue.objects.filter) — `def validate(self, data):`"
-  },
-  "Important code no test reaches (N function)|apps/api/plane/api/serializers/member.py:25": {
-   "check": "Important code no test reaches (N function)",
-   "severity": "Medium",
-   "tier": "findings",
-   "location": "`apps/api/plane/api/serializers/member.py:25` ProjectMemberSerializer.validate_member: does I/O (WorkspaceMember.objects.filter) — `def validate_member(self, value):`"
-  },
-  "Important code no test reaches (N function)|apps/api/plane/api/serializers/member.py:40": {
-   "check": "Important code no test reaches (N function)",
-   "severity": "Medium",
-   "tier": "findings",
-   "location": "`apps/api/plane/api/serializers/member.py:40` ProjectMemberSerializer.validate: does I/O (WorkspaceMember.objects.filter) — `def validate(self, attrs):`"
-  },
-  "Important code no test reaches (N function)|apps/api/plane/api/serializers/module.py:60": {
-   "check": "Important code no test reaches (N function)",
-   "severity": "Medium",
-   "tier": "findings",
-   "location": "`apps/api/plane/api/serializers/module.py:60` ModuleCreateSerializer.validate: does I/O (Project.objects.get) — `def validate(self, data):`"
-  },
-  "Important code no test reaches (N function)|apps/api/plane/api/serializers/project.py:107": {
-   "check": "Important code no test reaches (N function)",
-   "severity": "Medium",
-   "tier": "findings",
-   "location": "`apps/api/plane/api/serializers/project.py:107` ProjectCreateSerializer.validate: does I/O (WorkspaceMember.objects.filter) — `def validate(self, data):`"
-  },
-  "Important code no test reaches (N function)|apps/api/plane/api/serializers/project.py:242": {
-   "check": "Important code no test reaches (N function)",
-   "severity": "Medium",
-   "tier": "findings",
-   "location": "`apps/api/plane/api/serializers/project.py:242` ProjectSerializer.validate: does I/O (WorkspaceMember.objects.filter) — `def validate(self, data):`"
   },
   "Important code no test reaches (N function)|apps/api/plane/api/views/asset.py:252": {
    "check": "Important code no test reaches (N function)",
@@ -2258,53 +2210,11 @@
    "tier": "findings",
    "location": "`apps/api/plane/app/serializers/base.py:142` DynamicBaseSerializer.to_representation: does I/O (FileAsset.objects.filter) — `def to_representation(self, instance):`"
   },
-  "Important code no test reaches (N function)|apps/api/plane/app/serializers/draft.py:157": {
-   "check": "Important code no test reaches (N function)",
-   "severity": "Medium",
-   "tier": "findings",
-   "location": "`apps/api/plane/app/serializers/draft.py:157` DraftIssueCreateSerializer.check_cycle_and_modules: does I/O (Cycle.objects.filter, Module.objects.filter) — `def check_cycle_and_modules(cycle_id, module_ids, project_id, workspace_id):`"
-  },
-  "Important code no test reaches (N function)|apps/api/plane/app/serializers/draft.py:75": {
-   "check": "Important code no test reaches (N function)",
-   "severity": "Medium",
-   "tier": "findings",
-   "location": "`apps/api/plane/app/serializers/draft.py:75` DraftIssueCreateSerializer.validate: does I/O (EstimatePoint.objects.filter, Issue.objects.filter) — `def validate(self, attrs):`"
-  },
-  "Important code no test reaches (N function)|apps/api/plane/app/serializers/intake.py:50": {
-   "check": "Important code no test reaches (N function)",
-   "severity": "Medium",
-   "tier": "findings",
-   "location": "`apps/api/plane/app/serializers/intake.py:50` IntakeIssueSerializer.validate: does I/O (State.objects.filter) — `def validate(self, attrs):`"
-  },
-  "Important code no test reaches (N function)|apps/api/plane/app/serializers/issue.py:135": {
-   "check": "Important code no test reaches (N function)",
-   "severity": "Medium",
-   "tier": "findings",
-   "location": "`apps/api/plane/app/serializers/issue.py:135` IssueCreateSerializer.validate: does I/O (EstimatePoint.objects.filter, Issue.objects.filter) — `def validate(self, attrs):`"
-  },
-  "Important code no test reaches (N function)|apps/api/plane/app/serializers/issue.py:829": {
-   "check": "Important code no test reaches (N function)",
-   "severity": "Medium",
-   "tier": "findings",
-   "location": "`apps/api/plane/app/serializers/issue.py:829` IssueSerializer.validate: does I/O (State.objects.filter) — `def validate(self, data):`"
-  },
   "Important code no test reaches (N function)|apps/api/plane/app/serializers/project.py:145": {
    "check": "Important code no test reaches (N function)",
    "severity": "Medium",
    "tier": "findings",
    "location": "`apps/api/plane/app/serializers/project.py:145` ProjectListSerializer.get_next_work_item_sequence: does I/O (IssueSequence.objects.filter) — `def get_next_work_item_sequence(self, obj):`"
-  },
-  "Important code no test reaches (N function)|apps/api/plane/app/serializers/project.py:60": {
-   "check": "Important code no test reaches (N function)",
-   "severity": "Medium",
-   "tier": "findings",
-   "location": "`apps/api/plane/app/serializers/project.py:60` ProjectSerializer.validate_identifier: does I/O (Project.objects.filter) — `def validate_identifier(self, identifier):`"
-  },
-  "Important code no test reaches (N function)|apps/api/plane/app/serializers/project.py:79": {
-   "check": "Important code no test reaches (N function)",
-   "severity": "Medium",
-   "tier": "findings",
-   "location": "`apps/api/plane/app/serializers/project.py:79` ProjectSerializer.validate: does I/O (WorkspaceMember.objects.filter) — `def validate(self, data):`"
   },
   "Important code no test reaches (N function)|apps/api/plane/app/serializers/user.py:112": {
    "check": "Important code no test reaches (N function)",
@@ -2822,12 +2732,6 @@
    "tier": "findings",
    "location": "`apps/api/plane/license/api/permissions/instance.py:13` InstanceAdminPermission.has_permission: does I/O (Instance.objects.first, InstanceAdmin.objects.filter) — `def has_permission(self, request, view):`"
   },
-  "Important code no test reaches (N function)|apps/api/plane/license/api/serializers/workspace.py:37": {
-   "check": "Important code no test reaches (N function)",
-   "severity": "Medium",
-   "tier": "findings",
-   "location": "`apps/api/plane/license/api/serializers/workspace.py:37` WorkspaceSerializer.validate_slug: does I/O (Workspace.objects.filter) — `def validate_slug(self, value):`"
-  },
   "Important code no test reaches (N function)|apps/api/plane/license/bgtasks/telemetry_metrics.py:66": {
    "check": "Important code no test reaches (N function)",
    "severity": "Medium",
@@ -2965,12 +2869,6 @@
    "severity": "Medium",
    "tier": "findings",
    "location": "`apps/api/plane/utils/porters/exporter.py:97` DataExporter.to_file: does I/O (open) — `def to_file(self, queryset, filepath: str, formatter: BaseFormatter) -> str:`"
-  },
-  "Important code no test reaches (N function)|apps/api/plane/utils/timezone_converter.py:103": {
-   "check": "Important code no test reaches (N function)",
-   "severity": "Medium",
-   "tier": "findings",
-   "location": "`apps/api/plane/utils/timezone_converter.py:103` snooze_day_start: does I/O (Project.objects.values_list), called from 2 files — `def snooze_day_start(value, project_id):`"
   },
   "Important code no test reaches (N function)|apps/api/plane/utils/timezone_converter.py:115": {
    "check": "Important code no test reaches (N function)",
@@ -3851,697 +3749,697 @@
   "Unused code (N function)|apps/api/plane/authentication/utils/host.py:66": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`apps/api/plane/authentication/utils/host.py:66` user_ip — `def user_ip(request: Request | HttpRequest) -> str:`"
   },
   "Unused code (N function)|apps/api/plane/authentication/utils/login.py:14": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`apps/api/plane/authentication/utils/login.py:14` user_login — `def user_login(request, user, is_app=False, is_admin=False, is_space=False):`"
   },
   "Unused code (N function)|apps/api/plane/authentication/utils/oauth_state.py:9": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`apps/api/plane/authentication/utils/oauth_state.py:9` validate_oauth_state — `def validate_oauth_state(request, state):`"
   },
   "Unused code (N function)|apps/api/plane/authentication/utils/password.py:13": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`apps/api/plane/authentication/utils/password.py:13` is_password_strong — `def is_password_strong(password):`"
   },
   "Unused code (N function)|apps/api/plane/authentication/utils/redirection_path.py:8": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`apps/api/plane/authentication/utils/redirection_path.py:8` get_redirection_path — `def get_redirection_path(user):`"
   },
   "Unused code (N function)|apps/api/plane/authentication/utils/user_auth_workflow.py:8": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`apps/api/plane/authentication/utils/user_auth_workflow.py:8` post_user_auth_workflow — `def post_user_auth_workflow(user, is_signup, request):`"
   },
   "Unused code (N function)|apps/api/plane/bgtasks/deletion_task.py:109": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`apps/api/plane/bgtasks/deletion_task.py:109` restore_related_objects — `def restore_related_objects(app_label, model_name, instance_pk, using=None):`"
   },
   "Unused code (N function)|apps/api/plane/db/models/notification.py:72": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`apps/api/plane/db/models/notification.py:72` get_default_preference — `def get_default_preference():`"
   },
   "Unused code (N function)|apps/api/plane/db/models/session.py:35": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`apps/api/plane/db/models/session.py:35` SessionStore._get_new_session_key — `def _get_new_session_key(self):`"
   },
   "Unused code (N function)|apps/api/plane/db/models/view.py:14": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`apps/api/plane/db/models/view.py:14` get_default_filters — `def get_default_filters():`"
   },
   "Unused code (N function)|apps/api/plane/space/utils/grouper.py:184": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`apps/api/plane/space/utils/grouper.py:184` issue_group_values — `def issue_group_values(`"
   },
   "Unused code (N function)|apps/api/plane/space/utils/grouper.py:27": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`apps/api/plane/space/utils/grouper.py:27` issue_queryset_grouper — `def issue_queryset_grouper(`"
   },
   "Unused code (N function)|apps/api/plane/space/utils/grouper.py:72": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`apps/api/plane/space/utils/grouper.py:72` issue_on_results — `def issue_on_results(`"
   },
   "Unused code (N function)|apps/api/plane/utils/build_chart.py:101": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`apps/api/plane/utils/build_chart.py:101` build_number_chart_response — `def build_number_chart_response(`"
   },
   "Unused code (N function)|apps/api/plane/utils/build_chart.py:37": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`apps/api/plane/utils/build_chart.py:37` get_y_axis_filter — `def get_y_axis_filter(y_axis: str) -> Dict[str, Any]:`"
   },
   "Unused code (N function)|apps/api/plane/utils/host.py:70": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`apps/api/plane/utils/host.py:70` user_ip — `def user_ip(request: Request | HttpRequest) -> str:`"
   },
   "Unused code (N function)|apps/api/plane/utils/imports.py:9": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`apps/api/plane/utils/imports.py:9` import_submodules — `def import_submodules(context, root_module, path):`"
   },
   "Unused code (N function)|apps/api/plane/utils/timezone_converter.py:115": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`apps/api/plane/utils/timezone_converter.py:115` convert_utc_to_project_timezone — `def convert_utc_to_project_timezone(utc_datetime, project_id):`"
   },
   "Unused code (N function)|apps/api/plane/utils/url.py:80": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`apps/api/plane/utils/url.py:80` get_url_components — `def get_url_components(url: str) -> Optional[dict]:`"
   },
   "Unused code (N function)|apps/live/src/lib/pdf/icons.tsx:185": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`apps/live/src/lib/pdf/icons.tsx:185` DiagramIcon — `export const DiagramIcon = ({ size = 12, color = \"#6b7280\" }: IconProps) => (`"
   },
   "Unused code (N function)|apps/live/src/lib/pdf/icons.tsx:206": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`apps/live/src/lib/pdf/icons.tsx:206` TaskIcon — `export const TaskIcon = ({ size = 14, color = \"#374151\" }: IconProps) => (`"
   },
   "Unused code (N function)|apps/live/src/types/admin-commands.ts:122": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`apps/live/src/types/admin-commands.ts:122` isHealthCheckCommand — `export function isHealthCheckCommand(data: AdminCommandData): data is HealthCheckCommandData {`"
   },
   "Unused code (N function)|apps/live/src/types/admin-commands.ts:129": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`apps/live/src/types/admin-commands.ts:129` isValidForceCloseReason — `export function isValidForceCloseReason(reason: string): reason is ForceCloseReason {`"
   },
   "Unused code (N function)|apps/space/components/issues/issue-layouts/utils.tsx:226": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`apps/space/components/issues/issue-layouts/utils.tsx:226` getGroupId — `export const getGroupId = (groupId: string) => {`"
   },
   "Unused code (N function)|apps/space/helpers/date-time.helper.ts:10": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`apps/space/helpers/date-time.helper.ts:10` timeAgo — `export const timeAgo = (time: any) => {`"
   },
   "Unused code (N function)|apps/space/helpers/string.helper.ts:7": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`apps/space/helpers/string.helper.ts:7` addSpaceIfCamelCase — `export const addSpaceIfCamelCase = (str: string) => str.replace(/([a-z])([A-Z])/g, \"$1 $2\");`"
   },
   "Unused code (N function)|apps/web/components/common/quick-actions-helper.tsx:149": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`apps/web/components/common/quick-actions-helper.tsx:149` useIntakeHeaderMenuItems — `export const useIntakeHeaderMenuItems = (props: {`"
   },
   "Unused code (N function)|apps/web/components/gantt-chart/data/index.ts:65": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`apps/web/components/gantt-chart/data/index.ts:65` datePreview — `export const datePreview = (date: Date, includeTime: boolean = false) => {`"
   },
   "Unused code (N function)|apps/web/components/gantt-chart/views/helpers.ts:18": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`apps/web/components/gantt-chart/views/helpers.ts:18` generateDate — `export const generateDate = (day: number, month: number, year: number) => new Date(year, month, day);`"
   },
   "Unused code (N function)|apps/web/components/icons/attachment/img-file-icon.tsx:13": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`apps/web/components/icons/attachment/img-file-icon.tsx:13` ImgIcon — `export function ImgIcon({ width, height }: ImageIconPros) {`"
   },
   "Unused code (N function)|apps/web/components/icons/attachment/tune-icon.tsx:11": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`apps/web/components/icons/attachment/tune-icon.tsx:11` TuneIcon — `export function TuneIcon({ width = \"24\", height = \"24\", className }: Props) {`"
   },
   "Unused code (N function)|apps/web/components/issues/issue-detail/links/root.tsx:33": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`apps/web/components/issues/issue-detail/links/root.tsx:33` IssueLinkRoot — `export function IssueLinkRoot(props: TIssueLinkRoot) {`"
   },
   "Unused code (N function)|apps/web/components/issues/issue-layouts/quick-action-dropdowns/helper.tsx:70": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`apps/web/components/issues/issue-layouts/quick-action-dropdowns/helper.tsx:70` handleOptionalAction — `export function handleOptionalAction<T>(`"
   },
   "Unused code (N function)|apps/web/components/modules/sidebar-select/select-status.tsx:30": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`apps/web/components/modules/sidebar-select/select-status.tsx:30` SidebarStatusSelect — `export function SidebarStatusSelect({ control, submitChanges, watch }: Props) {`"
   },
   "Unused code (N function)|apps/web/components/navigation/tab-navigation-utils.ts:48": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`apps/web/components/navigation/tab-navigation-utils.ts:48` saveTabPreferences — `export const saveTabPreferences = (projectId: string, preferences: TTabPreferences): void => {`"
   },
   "Unused code (N function)|apps/web/components/navigation/tab-navigation-utils.ts:88": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`apps/web/components/navigation/tab-navigation-utils.ts:88` getDefaultTabUrl — `export const getDefaultTabUrl = (workspaceSlug: string, projectId: string, availableTabKeys?: string[]): string => {`"
   },
   "Unused code (N function)|apps/web/components/web-hooks/empty-state.tsx:17": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`apps/web/components/web-hooks/empty-state.tsx:17` WebhooksEmptyState — `export function WebhooksEmptyState(props: Props) {`"
   },
   "Unused code (N function)|apps/web/hooks/store/workspace-draft/use-workspace-draft-issue-filters.ts:13": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`apps/web/hooks/store/workspace-draft/use-workspace-draft-issue-filters.ts:13` useWorkspaceDraftIssueFilters — `export const useWorkspaceDraftIssueFilters = (): IWorkspaceDraftIssues => {`"
   },
   "Unused code (N function)|apps/web/hooks/use-local-storage.tsx:20": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`apps/web/hooks/use-local-storage.tsx:20` setValueIntoLocalStorage — `export const setValueIntoLocalStorage = (key: stri…, value: any) => {`"
   },
   "Unused code (N function)|apps/web/store/issue/helpers/base-issues-utils.ts:226": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`apps/web/store/issue/helpers/base-issues-utils.ts:226` getPreviousIssuesState — `export const getPreviousIssuesState = (issues: TIssue[]) => {`"
   },
   "Unused code (N function)|deployments/aio/community/build.sh:56": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`deployments/aio/community/build.sh:56` string_replace — `string_replace(){`"
   },
   "Unused code (N function)|deployments/aio/community/build.sh:67": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`deployments/aio/community/build.sh:67` remove_line — `remove_line(){`"
   },
   "Unused code (N function)|packages/constants/src/fetch-keys.ts:108": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/constants/src/fetch-keys.ts:108` USER_ACTIVITY — ``export const USER_ACTIVITY = (params: { cursor?: string }) => `USER_ACTIVITY_${params?.cursor}`;``"
   },
   "Unused code (N function)|packages/constants/src/fetch-keys.ts:118": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/constants/src/fetch-keys.ts:118` JIRA_IMPORTER_DETAIL — `export const JIRA_IMPORTER_DETAIL = (workspaceSlug: string, params: IJiraMetadata) => {`"
   },
   "Unused code (N function)|packages/constants/src/fetch-keys.ts:125": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/constants/src/fetch-keys.ts:125` IMPORTER_SERVICES_LIST — `export const IMPORTER_SERVICES_LIST = (workspaceSlug: string) =>`"
   },
   "Unused code (N function)|packages/constants/src/fetch-keys.ts:133": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/constants/src/fetch-keys.ts:133` GITHUB_REPOSITORY_INFO — `export const GITHUB_REPOSITORY_INFO = (workspaceSlug: string, repoName: string) =>`"
   },
   "Unused code (N function)|packages/constants/src/fetch-keys.ts:157": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/constants/src/fetch-keys.ts:157` APPLICATIONS_LIST — ``export const APPLICATIONS_LIST = (workspaceSlug: string) => `APPLICATIONS_LIST_${workspaceSlug.toUpperCase()}`;``"
   },
   "Unused code (N function)|packages/constants/src/fetch-keys.ts:158": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/constants/src/fetch-keys.ts:158` APPLICATION_DETAILS — ``export const APPLICATION_DETAILS = (applicationId: string) => `APPLICATION_DETAILS_${applicationId.toUpperCase()}`;``"
   },
   "Unused code (N function)|packages/constants/src/fetch-keys.ts:159": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/constants/src/fetch-keys.ts:159` APPLICATION_BY_CLIENT_ID — ``export const APPLICATION_BY_CLIENT_ID = (clientId: string) => `APPLICATION_BY_CLIENT_ID_${clientId.toUpperCase()}`;``"
   },
   "Unused code (N function)|packages/constants/src/fetch-keys.ts:196": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/constants/src/fetch-keys.ts:196` PROJECT_WORKFLOWS — `export const PROJECT_WORKFLOWS = (projectId: string, projectRole: EUserPermissions | undefined) =>`"
   },
   "Unused code (N function)|packages/constants/src/fetch-keys.ts:199": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/constants/src/fetch-keys.ts:199` EPICS_PROPERTIES_AND_OPTIONS — `export const EPICS_PROPERTIES_AND_OPTIONS = (projectId: string, projectRole: EUserPermissions | undefined) =>`"
   },
   "Unused code (N function)|packages/constants/src/fetch-keys.ts:202": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/constants/src/fetch-keys.ts:202` WORK_ITEM_TYPES_PROPERTIES_AND_OPTIONS — `export const WORK_ITEM_TYPES_PROPERTIES_AND_OPTIONS = (projectId: string, projectRole: EUserPermissions | undefined) =>`"
   },
   "Unused code (N function)|packages/constants/src/fetch-keys.ts:205": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/constants/src/fetch-keys.ts:205` PROJECT_MILESTONES — `export const PROJECT_MILESTONES = (projectId: string, projectRole: EUserPermissions | undefined) =>`"
   },
   "Unused code (N function)|packages/constants/src/fetch-keys.ts:71": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/constants/src/fetch-keys.ts:71` WORKSPACE_WORKFLOW_STATES — `export const WORKSPACE_WORKFLOW_STATES = (workspaceSlug: string) =>`"
   },
   "Unused code (N function)|packages/constants/src/fetch-keys.ts:79": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/constants/src/fetch-keys.ts:79` WORKSPACE_MEMBER_ACTIVITY — `export const WORKSPACE_MEMBER_ACTIVITY = (workspaceSlug: string) =>`"
   },
   "Unused code (N function)|packages/constants/src/fetch-keys.ts:98": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/constants/src/fetch-keys.ts:98` WORKSPACE_ACTIVE_CYCLES_LIST — `export const WORKSPACE_ACTIVE_CYCLES_LIST = (workspaceSlug: string, cursor: string, per_page: string) =>`"
   },
   "Unused code (N function)|packages/editor/src/components/menus/ai-menu.tsx:18": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/editor/src/components/menus/ai-menu.tsx:18` AIFeaturesMenu — `export function AIFeaturesMenu(props: Props) {`"
   },
   "Unused code (N function)|packages/editor/src/extensions/custom-image/utils.ts:66": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/editor/src/extensions/custom-image/utils.ts:66` isImageDuplicationComplete — `export const isImageDuplicationComplete = (status: ECustomImageStatus) =>`"
   },
   "Unused code (N function)|packages/editor/src/extensions/custom-list-keymap/list-helpers.ts:342": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/editor/src/extensions/custom-list-keymap/list-helpers.ts:342` isCursorInSubList — `export function isCursorInSubList(editor: Editor) {`"
   },
   "Unused code (N function)|packages/editor/src/extensions/table/table/utilities/helpers.ts:141": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/editor/src/extensions/table/table/utilities/helpers.ts:141` isColumnSelected — `export const isColumnSelected = (columnIndex: number, selection: Selection): boolean => {`"
   },
   "Unused code (N function)|packages/editor/src/extensions/table/table/utilities/helpers.ts:155": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/editor/src/extensions/table/table/utilities/helpers.ts:155` isRowSelected — `export const isRowSelected = (rowIndex: number, selection: Selection): boolean => {`"
   },
   "Unused code (N function)|packages/editor/src/extensions/unique-id/extension.ts:25": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/editor/src/extensions/unique-id/extension.ts:25` generateUniqueID — `export const generateUniqueID = () => uuidv4();`"
   },
   "Unused code (N function)|packages/editor/src/extensions/work-item-embed/extension.tsx:26": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/editor/src/extensions/work-item-embed/extension.tsx:26` WorkItemEmbedExtension — `export function WorkItemEmbedExtension(props: Props) {`"
   },
   "Unused code (N function)|packages/editor/src/helpers/common.ts:61": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/editor/src/helpers/common.ts:61` getTrimmedHTML — `export const getTrimmedHTML = (html: string) =>`"
   },
   "Unused code (N function)|packages/editor/src/plugins/highlight.ts:59": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/editor/src/plugins/highlight.ts:59` NodeHighlightPlugin — `export const NodeHighlightPlugin = () =>`"
   },
   "Unused code (N function)|packages/hooks/src/use-local-storage.tsx:20": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/hooks/src/use-local-storage.tsx:20` setValueIntoLocalStorage — `export const setValueIntoLocalStorage = (key: stri…, value: any) => {`"
   },
   "Unused code (N function)|packages/utils/src/array.ts:116": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/utils/src/array.ts:116` groupByField — `export const groupByField = <T>(array: T[], field: keyof T): GroupedItems<T> =>`"
   },
   "Unused code (N function)|packages/utils/src/array.ts:132": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/utils/src/array.ts:132` sortByField — `export const sortByField = (array: any[], field: string): any[] =>`"
   },
   "Unused code (N function)|packages/utils/src/array.ts:141": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/utils/src/array.ts:141` orderGroupedDataByField — `export const orderGroupedDataByField = <T>(groupedData: GroupedItems<T>, orderBy: keyof T): GroupedItems<T> => {`"
   },
   "Unused code (N function)|packages/utils/src/array.ts:194": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/utils/src/array.ts:194` convertStringArrayToBooleanObject — `export const convertStringArrayToBooleanObject = (arrayStrings: string[]) => {`"
   },
   "Unused code (N function)|packages/utils/src/array.ts:213": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/utils/src/array.ts:213` sortBySelectedFirst — `export const sortBySelectedFirst = <T extends { value: string | null }>(`"
   },
   "Unused code (N function)|packages/utils/src/array.ts:248": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/utils/src/array.ts:248` sortByCurrentUserThenSelected — `export const sortByCurrentUserThenSelected = <T extends { value: string | null }>(`"
   },
   "Unused code (N function)|packages/utils/src/array.ts:71": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/utils/src/array.ts:71` checkDuplicates — `export const checkDuplicates = (array: any[]) => new Set(array).size !== array.length;`"
   },
   "Unused code (N function)|packages/utils/src/array.ts:80": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/utils/src/array.ts:80` findStringWithMostCharacters — `export const findStringWithMostCharacters = (strings: string[]): string => {`"
   },
   "Unused code (N function)|packages/utils/src/array.ts:97": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/utils/src/array.ts:97` checkIfArraysHaveSameElements — `export const checkIfArraysHaveSameElements = (arr1: any[] | null, arr2: any[] | null): boolean => {`"
   },
   "Unused code (N function)|packages/utils/src/attachment.ts:7": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/utils/src/attachment.ts:7` generateFileName — `export const generateFileName = (fileName: string) => {`"
   },
   "Unused code (N function)|packages/utils/src/color.ts:221": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/utils/src/color.ts:221` generateIconColors — `export function generateIconColors(color: string) {`"
   },
   "Unused code (N function)|packages/utils/src/common.ts:104": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/utils/src/common.ts:104` partitionValidIds — `export const partitionValidIds = (ids: string[], validIds: string[]): { valid: string[]; invalid: string[] } => {`"
   },
   "Unused code (N function)|packages/utils/src/common.ts:126": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/utils/src/common.ts:126` isComplete — `export const isComplete = <T>(obj: CompleteOrEmpty<T>): obj is T => {`"
   },
   "Unused code (N function)|packages/utils/src/common.ts:13": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/utils/src/common.ts:13` getSupportEmail — `export const getSupportEmail = (defaultEmail: string = \"\"): string => defaultEmail;`"
   },
   "Unused code (N function)|packages/utils/src/common.ts:83": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/utils/src/common.ts:83` cn — `export const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));`"
   },
   "Unused code (N function)|packages/utils/src/common.ts:88": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/utils/src/common.ts:88` extractIds — `export const extractIds = <T extends { id: string }>(items: T[]): string[] => items.map((item) => item.id);`"
   },
   "Unused code (N function)|packages/utils/src/common.ts:93": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/utils/src/common.ts:93` isValidId — `export const isValidId = (id: string | null | undefined, validIds: string[]): boolean => !!id && validIds.includes(id);`"
   },
   "Unused code (N function)|packages/utils/src/common.ts:98": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/utils/src/common.ts:98` filterValidIds — `export const filterValidIds = (ids: string[], validIds: string[]): string[] =>`"
   },
   "Unused code (N function)|packages/utils/src/cycle.ts:180": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/utils/src/cycle.ts:180` formatActiveCycle — `export const formatActiveCycle = (args: {`"
   },
   "Unused code (N function)|packages/utils/src/cycle.ts:202": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/utils/src/cycle.ts:202` calculateCycleProgress — `export const calculateCycleProgress = (`"
   },
   "Unused code (N function)|packages/utils/src/datetime.ts:226": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/utils/src/datetime.ts:226` isDateGreaterThanToday — `export const isDateGreaterThanToday = (dateStr: string): boolean => {`"
   },
   "Unused code (N function)|packages/utils/src/datetime.ts:264": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/utils/src/datetime.ts:264` checkIfDatesAreEqual — `export const checkIfDatesAreEqual = (`"
   },
   "Unused code (N function)|packages/utils/src/datetime.ts:346": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/utils/src/datetime.ts:346` convertHoursMinutesToMinutes — `export const convertHoursMinutesToMinutes = (hours: number, minutes: number): number => hours * 60 + minutes;`"
   },
   "Unused code (N function)|packages/utils/src/datetime.ts:551": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/utils/src/datetime.ts:551` formatDuration — `export const formatDuration = (seconds: number | undefined | null): string => {`"
   },
   "Unused code (N function)|packages/utils/src/emoji.ts:19": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/utils/src/emoji.ts:19` convertHexEmojiToDecimal — `export const convertHexEmojiToDecimal = (emojiUnified: string): string => {`"
   },
   "Unused code (N function)|packages/utils/src/emoji.ts:38": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/utils/src/emoji.ts:38` emojiCodeToUnicode — `export const emojiCodeToUnicode = (emoji: string): string => {`"
   },
   "Unused code (N function)|packages/utils/src/emoji.ts:89": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/utils/src/emoji.ts:89` getRandomEmoji — `export const getRandomEmoji = (): string => RANDOM_EMOJI_CODES[Math.floor(Math.random() * RANDOM_EMOJI_CODES.length)];`"
   },
   "Unused code (N function)|packages/utils/src/math.ts:7": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/utils/src/math.ts:7` getProgress — `export const getProgress = (completed: number | undefined, total: number | undefined) =>`"
   },
   "Unused code (N function)|packages/utils/src/permission/role.ts:29": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/utils/src/permission/role.ts:29` getHighestRole — `export const getHighestRole = <T extends TSupportedRole>(roles: T[]): T | undefined => {`"
   },
   "Unused code (N function)|packages/utils/src/rich-filters/factories/configs/core.ts:41": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/utils/src/rich-filters/factories/configs/core.ts:41` getSingleSelectConfig — `export const getSingleSelectConfig = <`"
   },
   "Unused code (N function)|packages/utils/src/rich-filters/factories/configs/properties/date.ts:26": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/utils/src/rich-filters/factories/configs/properties/date.ts:26` getDatePropertyFilterConfig — `<P extends TFilterProperty>(key: P): TCreateFilterConfig<P, TCreateDatePropertyFilterParams> =>`"
   },
   "Unused code (N function)|packages/utils/src/rich-filters/factories/configs/properties/member-picker.ts:27": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/utils/src/rich-filters/factories/configs/properties/member-picker.ts:27` getMemberPickerPropertyFilterConfig — `<P extends TFilterProperty>(key: P): TCreateFilterConfig<P, TCreateMemberPickerPropertyFilterParams> =>`"
   },
   "Unused code (N function)|packages/utils/src/rich-filters/operations/manipulation/core.ts:62": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/utils/src/rich-filters/operations/manipulation/core.ts:62` replaceNodeInExpression — `export const replaceNodeInExpression = <P extends TFilterProperty>(`"
   },
   "Unused code (N function)|packages/utils/src/rich-filters/operations/traversal/core.ts:152": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/utils/src/rich-filters/operations/traversal/core.ts:152` findImmediateParent — `export const findImmediateParent = <P extends TFilterProperty>(`"
   },
   "Unused code (N function)|packages/utils/src/rich-filters/types/core.ts:49": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/utils/src/rich-filters/types/core.ts:49` hasChildrenProperty — `export const hasChildrenProperty = <P extends TFilterProperty>(`"
   },
   "Unused code (N function)|packages/utils/src/string.ts:18": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/utils/src/string.ts:18` addSpaceIfCamelCase — `export const addSpaceIfCamelCase = (str: string) => {`"
   },
   "Unused code (N function)|packages/utils/src/string.ts:272": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/utils/src/string.ts:272` isStringCommentEmpty — `export const isStringCommentEmpty = (comment: string | undefined): boolean => {`"
   },
   "Unused code (N function)|packages/utils/src/string.ts:311": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/utils/src/string.ts:311` joinWithConjunction — `export const joinWithConjunction = (array: string[], separator: string = \", \", conjunction: string = \"and\"): string => {`"
   },
   "Unused code (N function)|packages/utils/src/string.ts:329": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/utils/src/string.ts:329` ensureUrlHasProtocol — ``export const ensureUrlHasProtocol = (url: string): string => (url.startsWith(\"http\") ? url : `http://${url}`);``"
   },
   "Unused code (N function)|packages/utils/src/string.ts:56": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/utils/src/string.ts:56` createSimilarString — `export const createSimilarString = (str: string) => {`"
   },
   "Unused code (N function)|packages/utils/src/string.ts:88": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/utils/src/string.ts:88` getFirstCharacters — `export const getFirstCharacters = (str: string) => {`"
   },
   "Unused code (N function)|packages/utils/src/theme/color-validation.ts:79": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/utils/src/theme/color-validation.ts:79` adjustLightnessForDarkMode — `export function adjustLightnessForDarkMode(lightness: number, offset: number): number {`"
   },
   "Unused code (N function)|packages/utils/src/url.ts:114": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/utils/src/url.ts:114` formatURLForDisplay — `export function formatURLForDisplay(url: string): string {`"
   },
   "Unused code (N function)|packages/utils/src/url.ts:233": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/utils/src/url.ts:233` extractURLComponents — `export function extractURLComponents(url: URL | string): IURLComponents | undefined {`"
   },
   "Unused code (N function)|packages/utils/src/url.ts:50": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/utils/src/url.ts:50` validateIPAddress — `export function validateIPAddress(ip: string): {`"
   },
   "Unused code (N function)|packages/utils/src/work-item/base.ts:203": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/utils/src/work-item/base.ts:203` getIssueBlocksStructure — `export const getIssueBlocksStructure = (block: TIssue): IGanttBlock => ({`"
   },
   "Unused code (N function)|packages/utils/src/work-item/base.ts:239": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/utils/src/work-item/base.ts:239` issueCountBasedOnFilters — `export const issueCountBasedOnFilters = (`"
   },
   "Unused code (N function)|packages/utils/src/work-item/base.ts:353": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/utils/src/work-item/base.ts:353` getIssuePriorityFilters — `export const getIssuePriorityFilters = (priorityKey: TIss… TIssueFilterPriorityObject | undefined => {`"
   },
   "Unused code (N function)|packages/utils/src/work-item/base.ts:50": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/utils/src/work-item/base.ts:50` handleIssuesMutation — `export const handleIssuesMutation: THandleIssuesMutation = (`"
   },
   "Unused code (N function)|packages/utils/src/work-item/state.ts:12": {
    "check": "Unused code (N function)",
    "severity": "Low",
-   "tier": "findings",
+   "tier": "hints",
    "location": "`packages/utils/src/work-item/state.ts:12` orderStateGroups — `export const orderStateGroups = (unorderedStateGroups: IStateResponse | undefined): IStateResponse | undefined => {`"
   },
   "Writes inside loops in N place|apps/api/plane/app/views/page/base.py:602": {
