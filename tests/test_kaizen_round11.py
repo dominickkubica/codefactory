@@ -1,0 +1,50 @@
+"""Round 11's fixes, from round 10's labels (unused code: 5 right of 12 on 1,019 locations, the largest count).
+
+- A function named by its import path in a string is used: frappe's hooks.py registers scheduler jobs and permission
+  hooks as "frappe.automation_engine.drainer.purge_queue"; Django settings, Celery and entry points ("pkg.cli:main")
+  do the same.
+- A Python method named `on_<event>` / `_on_<event>` is an event handler the framework calls by name (Textual's
+  message pump dispatched `OptionList._on_resize` and `TabbedContent._on_tabs_tab_activated`).
+"""
+
+import unittest
+
+from codefactory.cli import build
+from tests.test_large_repo import repo
+
+
+def unused(files: dict) -> set[str]:
+    return {f.target.split("::")[-1] for f in build(repo(files), cache=False).flags if f.kind == "unused"}
+
+
+class DottedPathTest(unittest.TestCase):
+    def test_a_function_named_by_its_import_path_is_used(self):
+        files = {
+            "app/automation/drainer.py": "def purge_queue():\n    return 1\n\n\ndef orphan():\n    return 2\n",
+            "app/hooks.py": 'scheduler_events = {"daily": ["app.automation.drainer.purge_queue"]}\n',
+            "app/cli.py": "def main():\n    return 0\n\n\ndef leftover():\n    return 3\n",
+            "setup.cfg": "[options.entry_points]\nconsole_scripts =\n    app = app.cli:main\n",
+            "pyproject.toml": '[project.scripts]\napp = "app.cli:main"\n',
+        }
+        found = unused(files)
+        self.assertNotIn("purge_queue", found)
+        self.assertIn("orphan", found)  # (nothing names it)
+        self.assertIn("leftover", found)
+
+
+class EventHandlerTest(unittest.TestCase):
+    def test_on_event_methods_are_called_by_the_framework(self):
+        files = {
+            "app/widgets.py": "class Options(Widget):\n    def _on_resize(self, event):\n        self.refresh()\n\n"
+                              "    def on_mount(self):\n        self.load()\n\n"
+                              "    def _stale_helper(self):\n        return 1\n",
+            "app/main.py": "from app.widgets import Options\n\nOptions()\n",
+        }  # fmt: skip
+        found = unused(files)
+        self.assertNotIn("Options._on_resize", found)
+        self.assertNotIn("Options.on_mount", found)
+        self.assertIn("Options._stale_helper", found)
+
+
+if __name__ == "__main__":
+    unittest.main()

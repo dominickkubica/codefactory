@@ -75,6 +75,9 @@ VIEW_FILES = (".vue", ".svelte", ".astro", ".html", ".htm", ".erb", ".haml", ".s
 IMPORT_LIST = re.compile(r"\b(?:import|export)\s*(?:type\s*)?\{([^}]*)\}")
 PROPERTY = re.compile(r"(?:this|self)\.([A-Za-z_$][\w$]{2,})\b(?!\s*\()")
 QUOTED_NAME = re.compile(r"""['"`]([A-Za-z_$][\w$]{2,})['"`]""")
+# a function named by its import path in a string: frappe's hooks.py ("frappe.automation_engine.drainer.purge_queue"),
+# Django settings, Celery task names, entry points ("pkg.cli:main"); the runtime imports and calls it (round 10)
+DOTTED_NAME = re.compile(r"""['"](?:[A-Za-z_]\w*\.)+(?:[A-Za-z_]\w*[.:])([A-Za-z_]\w{2,})['"]""")
 WORD = re.compile(r"[A-Za-z_$][\w$]{2,}")
 
 
@@ -83,7 +86,7 @@ _READY: dict[str, dict[str, tuple[str, set[str]]]] = {}
 
 
 def _names_in_source(text: str) -> set[str]:
-    out = set(QUOTED_NAME.findall(text))
+    out = set(QUOTED_NAME.findall(text)) | set(DOTTED_NAME.findall(text))
     # imported or re-exported by name (`import { useDeleteEscalation } from "@/lib/…"`: an alias or a route file
     # the analyzer couldn't resolve still names what it uses), or read as a property (a getter: `this.hash`)
     for m in IMPORT_LIST.finditer(text):
@@ -206,6 +209,8 @@ def _is_entry(fn) -> bool:
         or (fn.kind == "method" and STIMULUS_FILE.search(fn.file) is not None and STIMULUS_HOOK.fullmatch(n) is not None)
         or n in ("setUp", "tearDown", "setUpClass", "tearDownClass")
         or re.match(r"visit_?[A-Z]\w*$", n) is not None  # a visitor's hook: the walker calls it by node type
+        # a Python event handler: Textual's message pump, Kivy, discord.py and others call `on_<event>` by name
+        or (fn.kind == "method" and fn.file.endswith(".py") and re.match(r"_?on_[a-z]\w*$", n) is not None)
         or is_test(fn.file)
         or is_doc_sample(fn.file)  # a tutorial's handler is there to be read and copied, not called
     )
