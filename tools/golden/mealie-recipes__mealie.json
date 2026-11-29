@@ -140,30 +140,6 @@
    "tier": "hints",
    "location": "`dev/code-generation/gen_ts_types.py:69` generate_global_components_types — `components = [component.stem for component in path.glob(\"*.vue\")]`"
   },
-  "File or program operations inside loops in N place|dev/code-generation/unit_systems.py:211": {
-   "check": "File or program operations inside loops in N place",
-   "severity": "Low",
-   "tier": "hints",
-   "location": "`dev/code-generation/unit_systems.py:211` is_customary_system — `return any(rung.unit in customary for dimension in UnitDimension for rung in rungs_for(system, dimension))`"
-  },
-  "File or program operations inside loops in N place|dev/code-generation/unit_systems.py:230": {
-   "check": "File or program operations inside loops in N place",
-   "severity": "Low",
-   "tier": "hints",
-   "location": "`dev/code-generation/unit_systems.py:230` rungs_for — `seed_key=seed…,`"
-  },
-  "File or program operations inside loops in N place|dev/code-generation/unit_systems.py:261": {
-   "check": "File or program operations inside loops in N place",
-   "severity": "Low",
-   "tier": "hints",
-   "location": "`dev/code-generation/unit_systems.py:261` build_table — `dimension.value: [asdict(rung) for rung in rungs_for(system, dimension)] for dimension in UnitDimension`"
-  },
-  "File or program operations inside loops in N place|dev/code-generation/unit_systems.py:267": {
-   "check": "File or program operations inside loops in N place",
-   "severity": "Low",
-   "tier": "hints",
-   "location": "`dev/code-generation/unit_systems.py:267` build_table — `\"customary_systems\": [system.value for system in UnitSystem if is_customary_system(system)],`"
-  },
   "File or program operations inside loops in N place|mealie/routes/admin/admin_maintenance.py:25": {
    "check": "File or program operations inside loops in N place",
    "severity": "Low",

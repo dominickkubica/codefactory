@@ -3848,24 +3848,6 @@
    "tier": "hints",
    "location": "`apps/api/plane/authentication/views/space/magic.py:96` MagicSignInSpaceEndpoint.post: request.POST.get('next_path') → MagicSignInSpaceEndpoint.post → HttpResponseRedirect() — `return HttpResponseRedirect(url)`"
   },
-  "Unused code (N function)|apps/api/plane/app/views/error_404.py:9": {
-   "check": "Unused code (N function)",
-   "severity": "Low",
-   "tier": "findings",
-   "location": "`apps/api/plane/app/views/error_404.py:9` custom_404_view — `def custom_404_view(request, exception=None):`"
-  },
-  "Unused code (N function)|apps/api/plane/authentication/adapter/exception.py:17": {
-   "check": "Unused code (N function)",
-   "severity": "Low",
-   "tier": "findings",
-   "location": "`apps/api/plane/authentication/adapter/exception.py:17` auth_exception_handler — `def auth_exception_handler(exc, context):`"
-  },
-  "Unused code (N function)|apps/api/plane/authentication/utils/host.py:16": {
-   "check": "Unused code (N function)",
-   "severity": "Low",
-   "tier": "findings",
-   "location": "`apps/api/plane/authentication/utils/host.py:16` base_host — `def base_host(`"
-  },
   "Unused code (N function)|apps/api/plane/authentication/utils/host.py:66": {
    "check": "Unused code (N function)",
    "severity": "Low",

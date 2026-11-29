@@ -59,6 +59,10 @@ class CachedLookupTest(unittest.TestCase):
         looped = {f.target.split("::")[-1] for f in g.flags if f.kind == "io_in_loop"}
         self.assertNotIn("hidden", looped)
         self.assertIn("rows", looped)  # (an uncached query helper, once per name)
+        # (it still does I/O, once: other checks, untested important code among them, keep seeing that; mealie's
+        # _seed_unit_keys under @cache, caught by the golden diff)
+        fn = next(f for f in g.functions if f.name == "settings")
+        self.assertTrue(fn.cached and fn.io)
 
 
 class EventHandlerTest(unittest.TestCase):

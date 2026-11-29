@@ -318,8 +318,8 @@ def analyze_python(root: Path, ignore: list[str], cache: bool = True) -> Graph:
             fn_io: set[str] = set()
             _link(d["deco"], m, d["cls"], top.id, res, calls, refs, consts)
             _link(d["body"], _scoped(m, d.get("imports", []), known), d["cls"], fn.id, res, calls, refs, consts, g.sites, fn_io)
-            # (a cached function's I/O happens once, not on every call: what calls it in a loop doesn't repeat it)
-            fn.io = [] if d.get("cached") else sorted(fn_io)
+            fn.io = sorted(fn_io)
+            fn.cached = bool(d.get("cached"))
         top.io = sorted(top_io)
         top.mocks = sorted({fid for t in m.data.get("mocks", ()) if (fid := _mocked(res, m, t))})
         for t in m.load_imports:

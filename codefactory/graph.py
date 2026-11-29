@@ -18,6 +18,7 @@ class Function:
     loc: int
     kind: str = "function"  # function | method | module (top-level code)
     decorated: bool = False
+    cached: bool = False  # under a caching decorator: its I/O runs once, not per call (efficiency.io_reach)
     exported: bool = False  # listed in __all__ or an entry point
     shape: str = ""  # structural hash, for duplicate detection
     dynamic: bool = False  # a method whose name is used as obj.name somewhere we couldn't resolve

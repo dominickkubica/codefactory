@@ -24,14 +24,17 @@ def io_reach(g: Graph) -> dict[str, tuple[str, str]]:
             callers[e.dst].append(e.src)
     reach: dict[str, tuple[str, str]] = {}
     q = deque()
+    # a cached function does its I/O once, not on every call (frappe's request_cache, functools.cache): calls to it,
+    # in a loop or through what calls it, don't repeat that I/O
+    cached = {f.id for f in g.functions if f.cached}
     for f in g.functions:
-        if f.io and f.kind != "module":
+        if f.io and f.kind != "module" and f.id not in cached:
             reach[f.id] = (f.id, f.io[0])
             q.append(f.id)
     while q:
         cur = q.popleft()
         for c in callers[cur]:
-            if c not in reach:
+            if c not in reach and c not in cached:
                 reach[c] = (cur, reach[cur][1])
                 q.append(c)
     return reach
