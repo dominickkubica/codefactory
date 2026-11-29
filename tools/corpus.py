@@ -34,6 +34,11 @@ SLOW = 120  # seconds: a repository slower than this is listed at the end of eve
 EXPORT = """
 import json, sys
 from pathlib import Path
+# no cache read or written in the repository (.codefactory/): another version's is useless, and a corpus run's
+# caches, hundreds of MB for a large repository, helped fill the disk mid-gate
+import codefactory.paths
+if hasattr(codefactory.paths, "_cache_dir"):
+    codefactory.paths._cache_dir = lambda root: None
 from codefactory.cli import load_graph
 from codefactory.export import audit
 path, out, prof = map(Path, sys.argv[1:4])
