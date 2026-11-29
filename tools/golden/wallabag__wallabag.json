@@ -368,18 +368,6 @@
    "tier": "findings",
    "location": "`src/Controller/ConfigController.php:534` ConfigController.revokeMailImportTokenAction: does I/O ($this->entityManager.flush, $this->entityManager.persist) — `#[Route(path: '/revoke-mail-import-token', name: 'revoke_mail_import_token', methods: ['POST'])]`"
   },
-  "Important code no test reaches (N function)|src/Controller/ConfigController.php:561": {
-   "check": "Important code no test reaches (N function)",
-   "severity": "Medium",
-   "tier": "findings",
-   "location": "`src/Controller/ConfigController.php:561` ConfigController.deleteTaggingRuleAction: does I/O ($this->entityManager.flush, $this->entityManager.remove) — `#[Route(path: '/tagging-rule/delete/{taggingRule}', name: 'delete_tagging_rule', methods: ['POST'], requirements: ['taggingRule' => '\\d+'])]`"
-  },
-  "Important code no test reaches (N function)|src/Controller/ConfigController.php:597": {
-   "check": "Important code no test reaches (N function)",
-   "severity": "Medium",
-   "tier": "findings",
-   "location": "`src/Controller/ConfigController.php:597` ConfigController.deleteIgnoreOriginRuleAction: does I/O ($this->entityManager.flush, $this->entityManager.remove) — `#[Route(path: '/ignore-origin-user-rule/delete/{ignoreOriginUserRule}', name: 'delete_ignore_origin_rule', methods: ['POST'], requirements: ['ignoreOriginUse…`"
-  },
   "Important code no test reaches (N function)|src/Controller/ConfigController.php:633": {
    "check": "Important code no test reaches (N function)",
    "severity": "Medium",
@@ -433,18 +421,6 @@
    "severity": "Medium",
    "tier": "findings",
    "location": "`src/Controller/EntryController.php:587` EntryController.deleteShareAction: does I/O ($this->entityManager.flush, $this->entityManager.persist) — `#[Route(path: '/share/delete/{id}', name: 'delete_share', methods: ['POST'], requirements: ['id' => '\\d+'])]`"
-  },
-  "Important code no test reaches (N function)|src/Controller/FeedItemController.php:73": {
-   "check": "Important code no test reaches (N function)",
-   "severity": "Medium",
-   "tier": "findings",
-   "location": "`src/Controller/FeedItemController.php:73` FeedItemController.saveItem: does I/O ($this->entityManager.flush) — `#[Route(path: '/atom/item/save/{id}', name: 'save_item', requirements: ['id' => '\\d+'], methods: ['POST'])]`"
-  },
-  "Important code no test reaches (N function)|src/Controller/FeedSubscriptionController.php:66": {
-   "check": "Important code no test reaches (N function)",
-   "severity": "Medium",
-   "tier": "findings",
-   "location": "`src/Controller/FeedSubscriptionController.php:66` FeedSubscriptionController.edit: does I/O ($this->entityManager.flush) — `#[Route(path: '/atom/edit/{id}', name: 'edit_feed', requirements: ['id' => '\\d+'], methods: ['GET', 'POST'])]`"
   },
   "Important code no test reaches (N function)|src/Controller/IgnoreOriginInstanceRuleController.php:80": {
    "check": "Important code no test reaches (N function)",
