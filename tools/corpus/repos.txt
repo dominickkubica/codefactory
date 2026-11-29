@@ -261,3 +261,35 @@ mattermost/mattermost-mobile
 Kong/insomnia
 wagtail/bakerydemo
 knadh/listmonk
+# Round 12: held out. Frozen before the round-12 work on test reach (baseline main eb9da2d), and not
+# read while making it; the work comes from rounds 1-11
+getlago/lago-api
+usefathom/fathom
+pocket-id/pocket-id
+open-sauced/app
+tryghost/Ghost-CLI
+cypress-io/cypress-realworld-app
+gothinkster/realworld
+nextauthjs/next-auth
+tiangolo/full-stack
+fastapi/typer
+encode/django-rest-framework
+django/djangoproject.com
+frappe/helpdesk
+tortoise/tortoise-orm
+sqlalchemy/alembic
+pallets/quart
+openfga/openfga
+laravel/breeze
+filamentphp/demo
+rails/solid_queue
+thoughtbot/administrate
+shuup/shuup
+spinel-coop/rv
+go-gitea/tea
+gofiber/recipes
+labstack/echo-contrib
+tokio-rs/mini-redis
+Kotlin/kotlinx.coroutines
+square/moshi
+opencollective/opencollective-api
