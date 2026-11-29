@@ -864,8 +864,8 @@
   "check": "Any website may call this API (CORS *)",
   "severity": "Medium",
   "location": "`server/core/controllers/services.ts:22` cors(),",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "server/core/controllers/services.ts:22 cors() with defaults (origin *) on /oembed in the shipping server router",
   "round": 10
  },
  "Chocobozzz/PeerTube|Any website may call this API (CORS *)|server/core/controllers/static.ts:25": {
@@ -873,8 +873,8 @@
   "check": "Any website may call this API (CORS *)",
   "severity": "Medium",
   "location": "`server/core/controllers/static.ts:25` staticRouter.use(cors())",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "server/core/controllers/static.ts:25 staticRouter.use(cors()) unconditionally in production static router",
   "round": 10
  },
  "Chocobozzz/PeerTube|Any website may call this API (CORS *)|server/server.ts:262": {
@@ -882,8 +882,8 @@
   "check": "Any website may call this API (CORS *)",
   "severity": "Medium",
   "location": "`server/server.ts:262` origin: '*',",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "server/server.ts:260 origin '*' only inside if (isTestOrDevInstance()): dev/test only",
   "round": 10
  },
  "Chocobozzz/PeerTube|Array searches inside loops over loaded data (N)|packages/types-generator/generate-package.ts:86": {
@@ -891,8 +891,8 @@
   "check": "Array searches inside loops over loaded data (N)",
   "severity": "Low",
   "location": "`packages/types-generator/generate-package.ts:86` run — `.filter(dependencyName => !unusedDependencies.includes(dependencyName) && !toIgnore.includes(dependencyName))`",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "generate-package.ts:81-86 unusedDependencies (from depcheck result) .includes inside filter over all dependency keys",
   "round": 10
  },
  "Chocobozzz/PeerTube|Container runs as root|support/docker/gitpod/Dockerfile:1": {
@@ -900,8 +900,8 @@
   "check": "Container runs as root",
   "severity": "Medium",
   "location": "`support/docker/gitpod/Dockerfile:1` no USER after gitpod/workspace-postgres — `FROM gitpod/workspace-postgres`",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "Gitpod dev workspace image; base gitpod/workspace-postgres runs as user gitpod (RUN uses sudo, line 8)",
   "round": 10
  },
  "Chocobozzz/PeerTube|Container runs as root|support/docker/production/Dockerfile.nginx:1": {
@@ -909,8 +909,8 @@
   "check": "Container runs as root",
   "severity": "Medium",
   "location": "`support/docker/production/Dockerfile.nginx:1` no USER after nginx:alpine — `FROM nginx:alpine`",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "support/docker/production/Dockerfile.nginx: nginx:alpine production image, no USER, nginx master runs as root",
   "round": 10
  },
  "Chocobozzz/PeerTube|Copied logic in N group (~N lines)|packages/server-commands/src/videos/change-ownership-command.ts:157": {
@@ -918,8 +918,8 @@
   "check": "Copied logic in N group (~N lines)",
   "severity": "Medium",
   "location": "Share one body between listOfChannel, listOfVideo (87% similar, ~18 lines): `packages/server-commands/src/videos/change-ownership-command.ts:157`, `packages/server-commands/src/videos/change-ownership-command.ts:45`",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "change-ownership-command.ts:45,157 per-endpoint request wrappers differing only in path: API-client boilerplate",
   "round": 10
  },
  "Chocobozzz/PeerTube|Endpoints that change data without an auth check (N)|server/core/controllers/api/server/contact.ts:12": {
@@ -927,8 +927,8 @@
   "check": "Endpoints that change data without an auth check (N)",
   "severity": "High",
   "location": "`POST /contact` (`server/core/controllers/api/server/contact.ts:12`) → changes data in `setValue` (`client.set`)",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "server/core/controllers/api/server/contact.ts:12 public contact form by design, guarded by contactAdministratorValidator; writes only the rate-limit IP",
   "round": 10
  },
  "Chocobozzz/PeerTube|Import loops (N)|apps/peertube-runner/src/shared/config-manager.ts": {
@@ -936,8 +936,8 @@
   "check": "Import loops (N)",
   "severity": "High",
   "location": "apps/peertube-runner/src/shared/config-manager.ts → apps/peertube-runner/src/shared/index.ts → apps/peertube-runner/src/shared/config-manager.ts",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "config-manager.ts:8 imports logger value from ../shared/index.js, which re-exports config-manager.js (shared/index.ts:1); both load-time",
   "round": 10
  },
  "Chocobozzz/PeerTube|Import loops (N)|client/src/app/shared/shared-main/video/video-password.service.ts": {
@@ -945,8 +945,8 @@
   "check": "Import loops (N)",
   "severity": "High",
   "location": "client/src/app/shared/shared-main/video/video-password.service.ts → client/src/app/shared/shared-main/video/video.service.ts → client/src/app/shared/shared-main/video/video-password.service.ts",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "video-password.service.ts:6 imports VideoService (used at runtime, VideoService.BASE_VIDEO_URL line 20); video.service.ts:57 imports VideoPasswordService (used at 86)",
   "round": 10
  },
  "Chocobozzz/PeerTube|Import loops (N)|packages/server-commands/src/index.ts": {
@@ -954,8 +954,8 @@
   "check": "Import loops (N)",
   "severity": "High",
   "location": "packages/server-commands/src/index.ts → packages/server-commands/src/moderation/index.ts → packages/server-commands/src/moderation/watched-words-command.ts → packages/server-commands/src/index.ts (6 files in the loop)",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "watched-words-command.ts:3 imports unwrapBody value from ../index.js; index.ts:6 and moderation/index.ts:3 re-export it; all load-time ESM",
   "round": 10
  },
  "Chocobozzz/PeerTube|Important code no test reaches (N function)|client/src/app/modal/admin-config-wizard/steps/admin-config-wizard-edit-info.component.ts:65": {
@@ -963,8 +963,8 @@
   "check": "Important code no test reaches (N function)",
   "severity": "Medium",
   "location": "`client/src/app/modal/admin-config-wizard/steps/admin-config-wizard-edit-info.component.ts:65` AdminConfigWizardEditInfoComponent.ngOnInit: does I/O (fetch) — `ngOnInit () {`",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "No client unit tests and e2e disables the welcome/config modals (client/e2e/src/po/login.po.ts:107-109); nothing reaches the wizard step",
   "round": 10
  },
  "Chocobozzz/PeerTube|Module-level mutable state (N place)|client/src/app/helpers/utils/idn.ts:185": {
@@ -972,8 +972,8 @@
   "check": "Module-level mutable state (N place)",
   "severity": "Medium",
   "location": "`client/src/app/helpers/utils/idn.ts:185` let localSkeleton: { hostname: string, skeleton: string }",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "localSkeleton reassigned in getLocalSkeleton (idn.ts:189)",
   "round": 10
  },
  "Chocobozzz/PeerTube|Module-level mutable state (N place)|client/src/standalone/player/src/shared/p2p-media-loader/hls-plugin.ts:23": {
@@ -981,8 +981,8 @@
   "check": "Module-level mutable state (N place)",
   "severity": "Medium",
   "location": "`client/src/standalone/player/src/shared/p2p-media-loader/hls-plugin.ts:23` let alreadyRegistered = false",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "alreadyRegistered set to true in registerSourceHandler (hls-plugin.ts:40)",
   "round": 10
  },
  "Chocobozzz/PeerTube|Module-level mutable state (N place)|server/core/lib/redis/redis-client.ts:42": {
@@ -990,8 +990,8 @@
   "check": "Module-level mutable state (N place)",
   "severity": "Medium",
   "location": "`server/core/lib/redis/redis-client.ts:42` let quitting = false",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "quitting reassigned in initRedisClient and quit (redis-client.ts:53,107)",
   "round": 10
  },
  "Chocobozzz/PeerTube|Network calls without a timeout|client/src/app/shared/shared-user-subscription/remote-subscribe.component.ts:102": {
@@ -999,8 +999,8 @@
   "check": "Network calls without a timeout",
   "severity": "Medium",
   "location": "`client/src/app/shared/shared-user-subscription/remote-subscribe.component.ts:102` const response = await fetch(url)",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "remote-subscribe.component.ts:102 fetch(url) to a remote instance with no signal/timeout",
   "round": 10
  },
  "Chocobozzz/PeerTube|Personal data written to logs|server/core/controllers/api/server/debug.ts:205": {
@@ -1008,8 +1008,8 @@
   "check": "Personal data written to logs",
   "severity": "Medium",
   "location": "`server/core/controllers/api/server/debug.ts:205` logger.info(`Sent test email to ${email}`)",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "debug.ts:205 logs the recipient email address",
   "round": 10
  },
  "Chocobozzz/PeerTube|Personal data written to logs|server/core/lib/auth/oauth-user.ts:434": {
@@ -1017,8 +1017,8 @@
   "check": "Personal data written to logs",
   "severity": "Medium",
   "location": "`server/core/lib/auth/oauth-user.ts:434` logger.error('Cannot sync email %s of user %s after external auth: already used by user %s.', email, user.email, others[0].id)",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "oauth-user.ts:434 logs email and user.email",
   "round": 10
  },
  "Chocobozzz/PeerTube|Personal data written to logs|server/core/middlewares/validators/users/user-email-verification.ts:32": {
@@ -1026,8 +1026,8 @@
   "check": "Personal data written to logs",
   "severity": "Medium",
   "location": "`server/core/middlewares/validators/users/user-email-verification.ts:32` logger.error(`Found 2 users with email ${email} to send verification link.`)",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "user-email-verification.ts:32 logs req.body.email",
   "round": 10
  },
  "Chocobozzz/PeerTube|Request data reaches dangerous calls (N proven flow)|server/core/controllers/static.ts:162": {
@@ -1035,8 +1035,8 @@
   "check": "Request data reaches dangerous calls (N proven flow)",
   "severity": "High",
   "location": "`server/core/controllers/static.ts:162` servePrivateHLSFile: req.params.filename → servePrivateHLSFile → res.sendFile() — `return res.sendFile(path)`",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "static.ts:84 hlsFileValidator checks filename with isSafeFilename and videoUUID with isUUIDValid (middlewares/validators/static.ts:96-101)",
   "round": 10
  },
  "Chocobozzz/PeerTube|Request data reaches dangerous calls (N proven flow)|server/core/controllers/static.ts:177": {
@@ -1044,8 +1044,8 @@
   "check": "Request data reaches dangerous calls (N proven flow)",
   "severity": "High",
   "location": "`server/core/controllers/static.ts:177` servePrivateM3U8: req.params.playlistNameWithoutExtension → servePrivateM3U8 → readFile() — `const playlistContent = await readFile(path, 'utf-8')`",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "static.ts:63-64 route regex [a-z0-9-]+ plus privateM3U8PlaylistValidator isSafePeerTubeFilenameWithoutExtension (validators/static.ts:77-82)",
   "round": 10
  },
  "Chocobozzz/PeerTube|Request data reaches dangerous calls (N proven flow)|server/core/helpers/custom-validators/video-captions.ts:30": {
@@ -1053,8 +1053,8 @@
   "check": "Request data reaches dangerous calls (N proven flow)",
   "severity": "High",
   "location": "`server/core/helpers/custom-validators/video-captions.ts:30` isVTTFileValid: req.params.captionLanguage → createVideoCaption → createLocalCaption() → isVTTFileValid() → readFile() — `const content = await readFile(filePath, 'utf8')`",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "captionLanguage validated by isVideoCaptionLanguageValid (validators/videos/video-captions.ts:25-26); path is videoCaption.getFSFilePath() (lib/video-captions.ts:38)",
   "round": 10
  },
  "Chocobozzz/PeerTube|Shell commands built at runtime|packages/ffmpeg/src/ffmpeg-version.ts:13": {
@@ -1062,8 +1062,8 @@
   "check": "Shell commands built at runtime",
   "severity": "Medium",
   "location": "`packages/ffmpeg/src/ffmpeg-version.ts:13` return exec(`${ffmpegPath} -version`, (err, stdout) => {  (no endpoint reaches it)",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "ffmpeg-version.ts:9-13 ffmpegPath from fluent-ffmpeg lookup (env/PATH) goes into exec() shell string",
   "round": 10
  },
  "Chocobozzz/PeerTube|Shell commands built at runtime|packages/server-commands/src/server/servers-command.ts:15": {
@@ -1071,8 +1071,8 @@
   "check": "Shell commands built at runtime",
   "severity": "Medium",
   "location": "`packages/server-commands/src/server/servers-command.ts:15` return exec('npm run clean:server:test' + suffix, (err, _stdout, stderr) => {  (no endpoint reaches it)",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "servers-command.ts:11-15 only interpolates internalServerNumber: number, which can't carry shell syntax",
   "round": 10
  },
  "Chocobozzz/PeerTube|Shell commands built at runtime|packages/types-generator/generate-package.ts:44": {
@@ -1080,8 +1080,8 @@
   "check": "Shell commands built at runtime",
   "severity": "Medium",
   "location": "`packages/types-generator/generate-package.ts:44` execSync(`npm run tsc-alias -- --project ${distTmpTsConfigPath}`, { stdio: 'inherit' })  (no endpoint reaches it)",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "generate-package.ts:33,44 interpolates a computed filesystem path (join(typesPath,...)) into execSync shell string",
   "round": 10
  },
  "Chocobozzz/PeerTube|Unused code (N function)|packages/core-utils/src/common/promises.ts:87": {
@@ -1089,8 +1089,8 @@
   "check": "Unused code (N function)",
   "severity": "Low",
   "location": "`packages/core-utils/src/common/promises.ts:87` promisify0.promisified — `return function promisified (): Promise<A> {`",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "promises.ts:87 the returned function is called: checker-before-init.ts:367 and ffmpeg-command-wrapper.ts:300 call promisify0(...) and invoke the result",
   "round": 10
  },
  "Dimillian/IceCubesApp|Possible retain cycles: closures kept by self that capture self strongly|Packages/StatusKit/Sources/StatusKit/Editor/EditorStore.swift:286": {
@@ -1287,8 +1287,8 @@
   "check": "Personal data written to logs",
   "severity": "Medium",
   "location": "`src/Jackett.Common/Services/UpdateService.cs:220` logger.Info(\"Deleting JackettUpdate temp files from \" + dir.FullName);",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "UpdateService.cs:220 logs a temp directory path (JackettUpdate-*), not personal data",
   "round": 10
  },
  "Jackett/Jackett|Personal data written to logs|src/Jackett.Common/Services/UpdateService.cs:225": {
@@ -1296,8 +1296,8 @@
   "check": "Personal data written to logs",
   "severity": "Medium",
   "location": "`src/Jackett.Common/Services/UpdateService.cs:225` logger.Error($\"Error while deleting temp files from: {dir.FullName}\\n{e}\");",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "UpdateService.cs:225 logs a temp directory path and exception, not personal data",
   "round": 10
  },
  "Jackett/Jackett|Plain-HTTP URLs in code|src/Jackett.Common/Indexers/Definitions/AudioBookBay.cs:45": {
@@ -1305,8 +1305,8 @@
   "check": "Plain-HTTP URLs in code",
   "severity": "Low",
   "location": "`src/Jackett.Common/Indexers/Definitions/AudioBookBay.cs:45` \"http://audiobookbay.nl/\", // redirects to .lu",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "LegacySiteLinks is only compared against the configured link (BaseIndexer.cs:131) to migrate it, never requested",
   "round": 10
  },
  "Jackett/Jackett|Plain-HTTP URLs in code|src/Jackett.Common/Indexers/Definitions/AudioBookBay.cs:47": {
@@ -1314,8 +1314,8 @@
   "check": "Plain-HTTP URLs in code",
   "severity": "Low",
   "location": "`src/Jackett.Common/Indexers/Definitions/AudioBookBay.cs:47` \"http://audiobookbayabb.com/\",",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "LegacySiteLinks entry; only used for Contains() at BaseIndexer.cs:131, never requested",
   "round": 10
  },
  "Jackett/Jackett|Plain-HTTP URLs in code|src/Jackett.Common/Indexers/Definitions/IPTorrents.cs:51": {
@@ -1323,8 +1323,8 @@
   "check": "Plain-HTTP URLs in code",
   "severity": "Low",
   "location": "`src/Jackett.Common/Indexers/Definitions/IPTorrents.cs:51` \"http://baywatch.workisboring.com/\",",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "LegacySiteLinks entry; only used for Contains() at BaseIndexer.cs:131, never requested",
   "round": 10
  },
  "JetBrains/Exposed|Copied logic in N group (~N lines)|exposed-dao-r2dbc/src/main/kotlin/org/jetbrains/exposed/v1/dao/r2dbc/EntityClass.kt:432": {
@@ -1332,8 +1332,8 @@
   "check": "Copied logic in N group (~N lines)",
   "severity": "Medium",
   "location": "Merge 2 copies of EntityClass.wrapRow (identical, ~15 lines): `exposed-dao-r2dbc/src/main/kotlin/org/jetbrains/exposed/v1/dao/r2dbc/EntityClass.kt:432`, `exposed-dao/src/main/kotlin/org/jetbrains/exposed/v1/dao/EntityClass.kt:277`",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "r2dbc EntityClass.kt:432-446 and dao EntityClass.kt:277-291 identical alias-remapping logic, shareable via core",
   "round": 10
  },
  "JetBrains/Exposed|Copied logic in N group (~N lines)|exposed-jdbc/src/main/kotlin/org/jetbrains/exposed/v1/jdbc/statements/jdbc/JdbcDatabaseMetadataImpl.kt:649": {
@@ -1341,8 +1341,8 @@
   "check": "Copied logic in N group (~N lines)",
   "severity": "Medium",
   "location": "Merge JdbcDatabaseMetadataImpl.extractForeignKeys, R2dbcDatabaseMetadataImpl.extractForeignKeys (90% similar, ~35 lines): `exposed-jdbc/src/main/kotlin/org/jetbrains/exposed/v1/jdbc/statements/jdbc/JdbcDatabaseMetadataImpl.kt:649`, `exposed-r2dbc/src/main/kotlin/org/jetbrains/exposed/v1/r2dbc/statements/api/R2dbcDatabaseMetadataImpl.kt:365`",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "JdbcDatabaseMetadataImpl.kt:649-683 and R2dbcDatabaseMetadataImpl.kt:365-399 same FK extraction logic, differ only in row accessor",
   "round": 10
  },
  "JetBrains/Exposed|Databases published on every interface (docker-compose)|buildScripts/docker/docker-compose-postgres.yml:6": {
@@ -1350,8 +1350,8 @@
   "check": "Databases published on every interface (docker-compose)",
   "severity": "Medium",
   "location": "`buildScripts/docker/docker-compose-postgres.yml:6` - \"3004:5432\"  (PostgreSQL on every interface)",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "buildScripts/docker/docker-compose-postgres.yml:6 is a test database compose used by the build/tests, not a deploy",
   "round": 10
  },
  "JetBrains/Exposed|Dependency loops (N)|exposed-dao-r2dbc/src/main/kotlin/org/jetbrains/exposed/v1/dao/r2dbc/EntityClass.kt": {
@@ -1359,8 +1359,8 @@
   "check": "Dependency loops (N)",
   "severity": "Medium",
   "location": "exposed-dao-r2dbc/src/main/kotlin/org/jetbrains/exposed/v1/dao/r2dbc/EntityClass.kt → exposed-dao-r2dbc/src/main/kotlin/org/jetbrains/exposed/v1/dao/r2dbc/exceptions/EntityNotFoundException.kt → exposed-dao-r2dbc/src/main/kotlin/org/jetbrains/exposed/v1/dao/r2dbc/EntityClass.kt",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "EntityClass.kt:13,303 imports/throws EntityNotFoundException; exceptions/EntityNotFoundException.kt:4,9 takes EntityClass: mutual class references",
   "round": 10
  },
  "JetBrains/Exposed|Dependency loops (N)|exposed-jdbc/src/main/kotlin/org/jetbrains/exposed/v1/jdbc/Database.kt": {
@@ -1368,8 +1368,8 @@
   "check": "Dependency loops (N)",
   "severity": "Medium",
   "location": "exposed-jdbc/src/main/kotlin/org/jetbrains/exposed/v1/jdbc/Database.kt → exposed-jdbc/src/main/kotlin/org/jetbrains/exposed/v1/jdbc/transactions/JdbcTransactionManager.kt → exposed-jdbc/src/main/kotlin/org/jetbrains/exposed/v1/jdbc/Database.kt (8 files in the loop)",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "Database.kt:11,171 uses JdbcTransactionManager; transactions/JdbcTransactionManager.kt:11,21 has val db: Database",
   "round": 10
  },
  "JetBrains/Exposed|Dependency loops (N)|exposed-r2dbc/src/main/kotlin/org/jetbrains/exposed/v1/r2dbc/R2dbcDatabase.kt": {
@@ -1377,8 +1377,8 @@
   "check": "Dependency loops (N)",
   "severity": "Medium",
   "location": "exposed-r2dbc/src/main/kotlin/org/jetbrains/exposed/v1/r2dbc/R2dbcDatabase.kt → exposed-r2dbc/src/main/kotlin/org/jetbrains/exposed/v1/r2dbc/transactions/R2dbcTransactionManager.kt → exposed-r2dbc/src/main/kotlin/org/jetbrains/exposed/v1/r2dbc/R2dbcDatabase.kt (16 files in the loop)",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "R2dbcDatabase.kt:17,163 uses R2dbcTransactionManager; transactions/R2dbcTransactionManager.kt:12,23 has val db: R2dbcDatabase",
   "round": 10
  },
  "JetBrains/Exposed|Personal data written to logs|documentation-website/Writerside/snippets/exposed-dao-r2dbc-relationships/src/main/kotlin/org/example/examples/ManyToManyExamples.kt:27": {
@@ -1386,8 +1386,8 @@
   "check": "Personal data written to logs",
   "severity": "High",
   "location": "`documentation-website/Writerside/snippets/exposed-dao-r2dbc-relationships/src/main/kotlin/org/example/examples/ManyToManyExamples.kt:27` println(it.firstname)",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "ManyToManyExamples.kt:27 prints a person's first name (actor.firstname)",
   "round": 10
  },
  "JetBrains/Exposed|Personal data written to logs|documentation-website/Writerside/snippets/exposed-dao-relationships/src/main/kotlin/org/example/examples/ManyToManyExamples.kt:26": {
@@ -1395,8 +1395,8 @@
   "check": "Personal data written to logs",
   "severity": "High",
   "location": "`documentation-website/Writerside/snippets/exposed-dao-relationships/src/main/kotlin/org/example/examples/ManyToManyExamples.kt:26` println(it.firstname)",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "ManyToManyExamples.kt:26 prints a person's first name (actor.firstname)",
   "round": 10
  },
  "Kareadita/Kavita|Credentials committed in source|Kavita.Services/DebugExport/ExportDatabaseScrubService.cs:44": {
@@ -1963,8 +1963,8 @@
   "check": "Dependency loops (N)",
   "severity": "Medium",
   "location": "src/textual/__init__.py → src/textual/_on.py → src/textual/css/model.py → src/textual/css/tokenize.py → src/textual/_profile.py → src/textual/__init__.py (70 files in the loop)",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "edge css/tokenize.py -> _profile.py is the import at css/tokenize.py:338 inside if __name__ == '__main__' (line 330): not at module load",
   "round": 10
  },
  "Textualize/textual|File or program operations inside loops in N place|src/textual/_doc.py:108": {
@@ -1972,8 +1972,8 @@
   "check": "File or program operations inside loops in N place",
   "severity": "Low",
   "location": "`src/textual/_doc.py:108` take_svg_screenshot — `with open(path, \"rb\") as source_file:`",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "src/textual/_doc.py:105-108 opens and reads each of [app_path] + app.css_path in a loop, count set by data",
   "round": 10
  },
  "Textualize/textual|Important code no test reaches (N function)|examples/merlin.py:149": {
@@ -1981,8 +1981,8 @@
   "check": "Important code no test reaches (N function)",
   "severity": "Medium",
   "location": "`examples/merlin.py:149` MerlinApp.check_win: does I/O (self.query) — `def check_win(self) -> bool:`",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "tests/snapshot_tests/test_snapshots.py:1622-1632 runs merlin.py and sets switch values, firing on_switch_changed -> check_win (merlin.py:165)",
   "round": 10
  },
  "Textualize/textual|Third-party scripts without integrity hashes|docs/custom_theme/main.html:6": {
@@ -1990,8 +1990,8 @@
   "check": "Third-party scripts without integrity hashes",
   "severity": "Medium",
   "location": "`docs/custom_theme/main.html:6` <script src=…cdn.usefathom.com…> without integrity= — `<script src=\"https://cdn.usefathom.com/script.js\" data-site=\"TAUKXRLQ\" defer></script>`",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "docs/custom_theme/main.html:6 loads the third-party Fathom script on the shipped docs site with no integrity=",
   "round": 10
  },
  "Textualize/textual|Unused code (N function)|src/textual/widgets/_option_list.py:712": {
@@ -1999,8 +1999,8 @@
   "check": "Unused code (N function)",
   "severity": "Low",
   "location": "`src/textual/widgets/_option_list.py:712` OptionList._on_resize — `def _on_resize(self):`",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "_option_list.py:712 _on_resize is a Textual event handler the message pump dispatches by name",
   "round": 10
  },
  "Textualize/textual|Unused code (N function)|src/textual/widgets/_tabbed_content.py:504": {
@@ -2008,8 +2008,8 @@
   "check": "Unused code (N function)",
   "severity": "Low",
   "location": "`src/textual/widgets/_tabbed_content.py:504` TabbedContent._on_tabs_tab_activated — `def _on_tabs_tab_activated(self, event: Tabs.TabActivated) -> None:`",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "_tabbed_content.py:504 _on_tabs_tab_activated is a Textual message handler dispatched by name",
   "round": 10
  },
  "ToolJet/ToolJet|Any website may call this API (CORS *)|server/src/modules/mcp-oauth/controller.ts:222": {
@@ -2858,8 +2858,8 @@
   "check": "Copied logic in N group (~N lines)",
   "severity": "Medium",
   "location": "Merge CreateBankingDocumentTransaction.checkAmount, MatchBankingDocumentTransaction.checkAmount, UpdateBankingDocumentTransaction.checkAmount (93% similar, ~88 lines): `app/Jobs/Banking/CreateBankingDocumentTransaction.php:74`, `app/Jobs/Banking/MatchBankingDocumentTransaction.php:43`, `app/Jobs/Banking/UpdateBankingDocumentTransaction.php:75`",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "checkAmount in Create/Update/Match jobs is the same ~90-line logic with tiny differences (diff shows 3-4 lines)",
   "round": 10
  },
  "akaunting/akaunting|Dynamic code execution (eval / exec / pickle / unsafe YAML)|resources/assets/js/mixins/global.js:807": {
@@ -2867,8 +2867,8 @@
   "check": "Dynamic code execution (eval / exec / pickle / unsafe YAML)",
   "severity": "Medium",
   "location": "`resources/assets/js/mixins/global.js:807` data[key] = eval(value);  (no endpoint reaches it)",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "resources/assets/js/mixins/global.js:806-807 eval(value) over caller-supplied params, not constants",
   "round": 10
  },
  "akaunting/akaunting|Important code no test reaches (N function)|app/Http/Controllers/Banking/Accounts.php:56": {
@@ -2876,8 +2876,8 @@
   "check": "Important code no test reaches (N function)",
   "severity": "Medium",
   "location": "`app/Http/Controllers/Banking/Accounts.php:56` Accounts.show: does I/O ($query.where) — `public function show(Account $account)`",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "tests/Feature/Banking/AccountsTest.php:346 GETs route('accounts.show') (also line 91 follows line actions)",
   "round": 10
  },
  "akaunting/akaunting|Important code no test reaches (N function)|app/Models/Banking/Account.php:84": {
@@ -2885,8 +2885,8 @@
   "check": "Important code no test reaches (N function)",
   "severity": "Medium",
   "location": "`app/Models/Banking/Account.php:84` Account.scopeNumber: does I/O ($query.where) — `public function scopeNumber($query, $number)`",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "No caller of Account::number scope anywhere in app/tests (only Document/Transaction number scopes used); no test reaches Account.php:84",
   "round": 10
  },
  "akaunting/akaunting|Important code no test reaches (N function)|app/Traits/Permissions.php:310": {
@@ -2894,8 +2894,8 @@
   "check": "Important code no test reaches (N function)",
   "severity": "Medium",
   "location": "`app/Traits/Permissions.php:310` Permissions.detachPermission: does I/O (Permission::where) — `public function detachPermission($role, $permission, $delete = true)`",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "Only caller chain is detachPermissionsFromAdminRoles from Listeners/Update/V30/Version300.php:373, which no test runs",
   "round": 10
  },
  "akaunting/akaunting|N error silently swallowed|app/Models/Banking/Transaction.php:667": {
@@ -2903,8 +2903,8 @@
   "check": "N error silently swallowed",
   "severity": "High",
   "location": "`app/Models/Banking/Transaction.php:667` } catch (\\Exception $e) {}",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "Broad catch (\\Exception $e) {} with empty body discards any error (Transaction.php:667)",
   "round": 10
  },
  "akaunting/akaunting|N error silently swallowed|app/Models/Banking/Transaction.php:738": {
@@ -2912,8 +2912,8 @@
   "check": "N error silently swallowed",
   "severity": "High",
   "location": "`app/Models/Banking/Transaction.php:738` } catch (\\Exception $e) {}",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "Broad catch (\\Exception $e) {} with empty body discards any error (Transaction.php:738)",
   "round": 10
  },
  "akaunting/akaunting|N error silently swallowed|app/Models/Document/Document.php:710": {
@@ -2921,8 +2921,8 @@
   "check": "N error silently swallowed",
   "severity": "High",
   "location": "`app/Models/Document/Document.php:710` } catch (\\Exception $e) {}",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "Broad catch (\\Exception $e) {} with empty body discards any error (Document.php:710)",
   "round": 10
  },
  "akaunting/akaunting|Network calls without a timeout|resources/assets/js/views/auth/users.js:61": {
@@ -2930,8 +2930,8 @@
   "check": "Network calls without a timeout",
   "severity": "Medium",
   "location": "`resources/assets/js/views/auth/users.js:61` let role_promise = Promise.resolve(window.axios.get(url + '/auth/users/landingpages', {",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "users.js:61 axios.get with no timeout; bootstrap.js:18-20 sets only headers on axios defaults",
   "round": 10
  },
  "akaunting/akaunting|Network calls without a timeout|resources/assets/js/views/settings/settings.js:152": {
@@ -2939,8 +2939,8 @@
   "check": "Network calls without a timeout",
   "severity": "Medium",
   "location": "`resources/assets/js/views/settings/settings.js:152` let currency_promise = Promise.resolve(window.axios.get((url + '/settings/currencies')));",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "settings.js:152 axios.get with no timeout; bootstrap.js:18-20 sets no default timeout",
   "round": 10
  },
  "alist-org/alist|Credentials committed in source|drivers/thunder/driver.go:67": {
@@ -2948,8 +2948,8 @@
   "check": "Credentials committed in source",
   "severity": "Critical",
   "location": "`drivers/thunder/driver.go:67` ClientSecret:      \"Xp6v…\",",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "drivers/thunder/driver.go:66-69 client id/secret of the public Xunlei Android app (PackageName com.xunlei.downloadprovider): public client key",
   "round": 10
  },
  "alist-org/alist|Credentials committed in source|drivers/thunder_browser/util.go:39": {
@@ -2957,8 +2957,8 @@
   "check": "Credentials committed in source",
   "severity": "Critical",
   "location": "`drivers/thunder_browser/util.go:39` ClientSecret      = \"yESV…\"",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "drivers/thunder_browser/util.go:38-41 client secret of the public Xunlei browser app, embedded in that app: public client key",
   "round": 10
  },
  "alist-org/alist|Credentials committed in source|drivers/thunderx/util.go:45": {
@@ -2966,8 +2966,8 @@
   "check": "Credentials committed in source",
   "severity": "Critical",
   "location": "`drivers/thunderx/util.go:45` ClientSecret      = \"Og9V…\"",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "drivers/thunderx/util.go:44-47 client secret of the public Thunder app: public client key",
   "round": 10
  },
  "alist-org/alist|HTTP servers without timeouts (Go)|cmd/server.go:63": {
@@ -2975,8 +2975,8 @@
   "check": "HTTP servers without timeouts (Go)",
   "severity": "Low",
   "location": "`cmd/server.go:63` httpSrv = &http.Server{Addr: httpBase, Handler: httpHandler}",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "http.Server{Addr, Handler} with no Read/ReadHeader/Write/Idle timeout, served publicly via ListenAndServe (cmd/server.go:63-65)",
   "round": 10
  },
  "alist-org/alist|HTTP servers without timeouts (Go)|drivers/proton_drive/util.go:162": {
@@ -2984,8 +2984,8 @@
   "check": "HTTP servers without timeouts (Go)",
   "severity": "Low",
   "location": "`drivers/proton_drive/util.go:162` d.tempServer = &http.Server{",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "tempServer http.Server{Handler: mux} with no timeouts, listening on :0 all interfaces (proton_drive/util.go:153-167)",
   "round": 10
  },
  "alist-org/alist|MD5 / SHA-1 used for security|drivers/123_link/util.go:24": {
@@ -2993,8 +2993,8 @@
   "check": "MD5 / SHA-1 used for security",
   "severity": "Medium",
   "location": "`drivers/123_link/util.go:24` authKey := fmt.Sprintf(\"%d-%d-%d-%x\", ts, rInt, uid, md5.Sum([]byte(fmt.Sprintf(\"%s-%d-%d-%d-%s\",",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "MD5 over path+ts+rand+uid+privateKey forms the auth_key URL signature (123_link/util.go:24-27)",
   "round": 10
  },
  "alist-org/alist|MD5 / SHA-1 used for security|drivers/123_open/sign.go:23": {
@@ -3002,8 +3002,8 @@
   "check": "MD5 / SHA-1 used for security",
   "severity": "Medium",
   "location": "`drivers/123_open/sign.go:23` signature := fmt.Sprintf(\"%d-%d-%d-%x\", ts, randInt, uid, md5.Sum([]byte(fmt.Sprintf(\"%s-%d-%d-%d-%s\",",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "MD5 over path+ts+rand+uid+privateKey forms the anti-leech auth_key signature (123_open/sign.go:23-26)",
   "round": 10
  },
  "alist-org/alist|MD5 / SHA-1 used for security|drivers/yunpan360/util.go:156": {
@@ -3011,8 +3011,8 @@
   "check": "MD5 / SHA-1 used for security",
   "severity": "Medium",
   "location": "`drivers/yunpan360/util.go:156` sum := md5.Sum([]byte(strings.Join(pairs, \"&\") + openSignSecret))",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "MD5 of sorted params + openSignSecret is the API request signature (yunpan360/util.go:156)",
   "round": 10
  },
  "alist-org/alist|Plain-HTTP URLs in code|drivers/netease_music/util.go:215": {
@@ -3020,8 +3020,8 @@
   "check": "Plain-HTTP URLs in code",
   "severity": "Low",
   "location": "`drivers/netease_music/util.go:215` _, err := d.request(\"http://music.163.com/weapi/cloud/del\", http.MethodPost, ReqOption{",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "util.go:215 POSTs to http://music.163.com/weapi/cloud/del over plain HTTP",
   "round": 10
  },
  "alist-org/alist|Plain-HTTP URLs in code|server/handles/helper.go:67": {
@@ -3029,8 +3029,8 @@
   "check": "Plain-HTTP URLs in code",
   "severity": "Low",
   "location": "`server/handles/helper.go:67` plist := fmt.Sprintf(`<?xml version=\"1.0\" encoding=\"UTF-8\"?><!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \"http://www.apple.com/DT…",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "helper.go:67 the http URL is the plist DOCTYPE DTD identifier, not a request",
   "round": 10
  },
  "alist-org/alist|Queries or requests inside loops (N) in N place|drivers/123_share/util.go:105": {
@@ -3038,8 +3038,8 @@
   "check": "Queries or requests inside loops (N) in N place",
   "severity": "Medium",
   "location": "`drivers/123_share/util.go:105` Pan123Share.getFiles: Pan123Share.getFiles calls Pan123Share.request() inside a loop (line 105), and that reaches utils.Json.Get() — `_, err := d.request(FileList, http.MethodGet, func(req *resty.Request) {`",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "drivers/123_share/util.go:111-114 is a paging loop (page++, break when Next == \"-1\" or empty)",
   "round": 10
  },
  "alist-org/alist|Queries or requests inside loops (N) in N place|drivers/lark/other.go:403": {
@@ -3047,8 +3047,8 @@
   "check": "Queries or requests inside loops (N) in N place",
   "severity": "Medium",
   "location": "`drivers/lark/other.go:403` Lark.listBitableSubResources: Lark.listBitableSubResources calls Lark.List() inside a loop (line 403), and that reaches db.Find() — `return c.client.Bitable.AppTable.List(ctx, builder.Build(), opts...)`",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "drivers/lark/other.go:396-403 is a pageToken paging loop over the Lark API, not db.Find",
   "round": 10
  },
  "alist-org/alist|SQL assembled from strings|internal/search/db/init.go:25": {
@@ -3056,8 +3056,8 @@
   "check": "SQL assembled from strings",
   "severity": "Low",
   "location": "`internal/search/db/init.go:25` tx := db.Exec(fmt.Sprintf(\"CREATE FULLTEXT INDEX idx_%s_name_fulltext ON %s(name);\", tableName, tableName))  (no endpoint reaches it)",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "init.go:24-25 interpolates conf.Conf.Database.TablePrefix (config, not a constant) into DDL",
   "round": 10
  },
  "alist-org/alist|Writes inside loops in N place|pkg/aria2/rpc/call.go:211": {
@@ -3065,8 +3065,8 @@
   "check": "Writes inside loops in N place",
   "severity": "Low",
   "location": "`pkg/aria2/rpc/call.go:211` newWebsocketCaller — `if err := w.conn.WriteMessage(websocket.CloseMessage,`",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "call.go:211 the close message is sent once, on ctx.Done, and the loop then returns",
   "round": 10
  },
  "android/nowinandroid|Dependency loops (N)|app/src/main/kotlin/com/google/samples/apps/nowinandroid/MainActivity.kt": {
@@ -5624,8 +5624,8 @@
   "check": "Container runs as root",
   "severity": "Medium",
   "location": "`etc/Dockerfile:1` no USER after scratch — `FROM scratch`",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "etc/Dockerfile FROM scratch with only /just and no CMD/ENTRYPOINT; README.md:452 uses it only as COPY --from source, nothing runs in it",
   "round": 10
  },
  "celery/celery|Container runs as root|docker/docs/Dockerfile:1": {
@@ -7201,8 +7201,8 @@
   "check": "Copied logic in N group (~N lines)",
   "severity": "Medium",
   "location": "Merge FileSystemImpl.createFileInternal, FileSystemImpl.mkdirInternal (88% similar, ~19 lines): `vertx-core/src/main/java/io/vertx/core/file/impl/FileSystemImpl.java:908`, `vertx-core/src/main/java/io/vertx/core/file/impl/FileSystemImpl.java:716`",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "FileSystemImpl.java:716 mkdir (createDirectory/ies) vs :908 createFile: different operations, only the BlockingAction shape matches",
   "round": 10
  },
  "eclipse-vertx/vert.x|Dependency loops (N)|vertx-core/src/main/java/io/vertx/core/http/Cookie.java": {
@@ -7210,8 +7210,8 @@
   "check": "Dependency loops (N)",
   "severity": "Medium",
   "location": "vertx-core/src/main/java/io/vertx/core/http/Cookie.java → vertx-core/src/main/java/io/vertx/core/http/impl/CookieImpl.java → vertx-core/src/main/java/io/vertx/core/http/Cookie.java",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "Cookie.java:17,34 returns new CookieImpl; impl/CookieImpl.java:16 imports/implements Cookie",
   "round": 10
  },
  "eclipse-vertx/vert.x|Dependency loops (N)|vertx-core/src/main/java/io/vertx/core/net/SocketAddress.java": {
@@ -7219,8 +7219,8 @@
   "check": "Dependency loops (N)",
   "severity": "Medium",
   "location": "vertx-core/src/main/java/io/vertx/core/net/SocketAddress.java → vertx-core/src/main/java/io/vertx/core/net/impl/SocketAddressImpl.java → vertx-core/src/main/java/io/vertx/core/net/SocketAddress.java",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "SocketAddress.java:19,66 constructs SocketAddressImpl; impl/SocketAddressImpl.java:17 implements SocketAddress",
   "round": 10
  },
  "eclipse-vertx/vert.x|Dependency loops (N)|vertx-core/src/main/java/io/vertx/core/net/endpoint/LoadBalancer.java": {
@@ -7228,8 +7228,8 @@
   "check": "Dependency loops (N)",
   "severity": "Medium",
   "location": "vertx-core/src/main/java/io/vertx/core/net/endpoint/LoadBalancer.java → vertx-core/src/main/java/io/vertx/core/net/endpoint/impl/NoMetricsLoadBalancer.java → vertx-core/src/main/java/io/vertx/core/net/endpoint/LoadBalancer.java",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "LoadBalancer.java:15,45 uses NoMetricsLoadBalancer; impl/NoMetricsLoadBalancer.java:17 extends LoadBalancer",
   "round": 10
  },
  "eclipse-vertx/vert.x|Personal data written to logs|vertx-core/src/main/java/examples/ParseToolsExamples.java:196": {
@@ -7237,8 +7237,8 @@
   "check": "Personal data written to logs",
   "severity": "Medium",
   "location": "`vertx-core/src/main/java/examples/ParseToolsExamples.java:196` System.out.println(\"User with id \" + id + \" : \" + user.firstName + \" \" + user.lastName);",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "ParseToolsExamples.java:196 prints user.firstName and lastName parsed from input",
   "round": 10
  },
  "excalidraw/excalidraw|Container runs as root|Dockerfile:16": {
@@ -7399,8 +7399,8 @@
   "check": "Unused code (N function)",
   "severity": "Low",
   "location": "`sqlmodel/sql/expression.py:127` extract — `def extract(field: str, expr: _ColumnExpressionArgument[Any] | Any) -> Extract:`",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "sqlmodel/__init__.py:136 re-exports extract as public library API",
   "round": 10
  },
  "filamentphp/filament|Copied logic in N group (~N lines)|packages/infolists/src/Components/IconEntry.php:124": {
@@ -7408,8 +7408,8 @@
   "check": "Copied logic in N group (~N lines)",
   "severity": "Medium",
   "location": "Merge Icon.size, IconColumn.size, IconEntry.size (identical, ~12 lines): `packages/infolists/src/Components/IconEntry.php:124`, `packages/schemas/src/Components/Icon.php:52`, `packages/tables/src/Columns/IconColumn.php:144`",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "IconEntry.php:124-129 size() is a 2-line fluent setter; boilerplate",
   "round": 10
  },
  "filamentphp/filament|Copied logic in N group (~N lines)|packages/panels/src/Auth/Pages/Login.php:307": {
@@ -7417,8 +7417,8 @@
   "check": "Copied logic in N group (~N lines)",
   "severity": "Medium",
   "location": "Merge Login.defaultForm, Register.defaultForm, RequestPasswordReset.defaultForm (identical, ~12 lines): `packages/panels/src/Auth/Pages/Login.php:307`, `packages/panels/src/Auth/Pages/PasswordReset/RequestPasswordReset.php:137`, `packages/panels/src/Auth/Pages/Register.php:189`",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "Login.php:307-312 defaultForm is a one-line statePath('data') override: boilerplate",
   "round": 10
  },
  "filamentphp/filament|Copied logic in N group (~N lines)|packages/query-builder/src/Constraints/DateConstraint/Operators/IsAfterOperator.php:78": {
@@ -7426,8 +7426,8 @@
   "check": "Copied logic in N group (~N lines)",
   "severity": "Medium",
   "location": "Merge IsAfterOperator.getFormSchema, IsBeforeOperator.getFormSchema (identical, ~60 lines): `packages/query-builder/src/Constraints/DateConstraint/Operators/IsAfterOperator.php:78`, `packages/query-builder/src/Constraints/DateConstraint/Operators/IsBeforeOperator.php:78`",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "IsAfterOperator.php and IsBeforeOperator.php getFormSchema identical (diff shows only labels/operators elsewhere)",
   "round": 10
  },
  "filamentphp/filament|Dynamic code execution (eval / exec / pickle / unsafe YAML)|docs-assets/screenshots/schema.js:267": {
@@ -7435,8 +7435,8 @@
   "check": "Dynamic code execution (eval / exec / pickle / unsafe YAML)",
   "severity": "Medium",
   "location": "`docs-assets/screenshots/schema.js:267` await page.$eval('.fi-modal-window-ctn input', (el) => el.blur())  (no endpoint reaches it)",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "docs-assets/screenshots/schema.js:267 is Puppeteer page.$eval (DOM query helper), only the name looks like eval",
   "round": 10
  },
  "filamentphp/filament|Dynamic code execution (eval / exec / pickle / unsafe YAML)|docs-assets/screenshots/schema.js:6201": {
@@ -7444,8 +7444,8 @@
   "check": "Dynamic code execution (eval / exec / pickle / unsafe YAML)",
   "severity": "Medium",
   "location": "`docs-assets/screenshots/schema.js:6201` await page.$eval('input[type=\"text\"]', (el) => el.blur())  (no endpoint reaches it)",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "docs-assets/screenshots/schema.js:6201 is Puppeteer page.$eval, only the name looks like eval",
   "round": 10
  },
  "filamentphp/filament|Dynamic code execution (eval / exec / pickle / unsafe YAML)|packages/schemas/src/Components/Component.php:254": {
@@ -7453,8 +7453,8 @@
   "check": "Dynamic code execution (eval / exec / pickle / unsafe YAML)",
   "severity": "Medium",
   "location": "`packages/schemas/src/Components/Component.php:254` fn (string $js): string => '$wire.watch(' . Js::from($statePath) . ', ($state, $old) => isStateChanged($state, $old) && eval(' . Js::from…  (no endpoint reaches it)",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "packages/schemas/src/Components/Component.php:254 emits eval() of $js from getAfterStateUpdatedJs (HasState.php:780-785), a non-constant developer-set value",
   "round": 10
  },
  "filamentphp/filament|Import loops (N)|packages/support/src/Concerns/HasCellState.php": {
@@ -7462,8 +7462,8 @@
   "check": "Import loops (N)",
   "severity": "High",
   "location": "packages/support/src/Concerns/HasCellState.php → packages/tables/src/Columns/Column.php → packages/support/src/Concerns/HasCellState.php (7 files in the loop)",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "Column.php:57 uses trait HasCellState and HasCellState.php:8,643 references Column -- classes reference each other across support/tables packages",
   "round": 10
  },
  "filamentphp/filament|Raw HTML injected into pages|packages/forms/resources/js/components/markdown-editor/EasyMDE.js:1230": {
@@ -7471,8 +7471,8 @@
   "check": "Raw HTML injected into pages",
   "severity": "Low",
   "location": "`packages/forms/resources/js/components/markdown-editor/EasyMDE.js:1230` preview.innerHTML = preview_result  (no endpoint reaches it)",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "EasyMDE.js:1-11 header: copied from Ionaru/easy-markdown-editor (vendored library)",
   "round": 10
  },
  "filamentphp/filament|Raw HTML injected into pages|packages/forms/resources/js/components/markdown-editor/EasyMDE.js:3378": {
@@ -7480,8 +7480,8 @@
   "check": "Raw HTML injected into pages",
   "severity": "Low",
   "location": "`packages/forms/resources/js/components/markdown-editor/EasyMDE.js:3378` preview.innerHTML = preview_result  (no endpoint reaches it)",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "EasyMDE.js:1-11 header: copied from Ionaru/easy-markdown-editor (vendored library)",
   "round": 10
  },
  "filamentphp/filament|Raw HTML injected into pages|packages/support/resources/js/utilities/select.js:563": {
@@ -7489,8 +7489,8 @@
   "check": "Raw HTML injected into pages",
   "severity": "Low",
   "location": "`packages/support/resources/js/utilities/select.js:563` labelSpan.innerHTML = optionLabel  (no endpoint reaches it)",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "select.js:562-563 puts non-constant optionLabel into innerHTML when isHtmlAllowed",
   "round": 10
  },
  "filebrowser/filebrowser|Dependency loops (N)|frontend/src/api/utils.ts": {
@@ -7552,8 +7552,8 @@
   "check": "Any website may call this API (CORS *)",
   "severity": "Medium",
   "location": "`extensions/mcp/src/Http/McpController.php:73` return $this->servers->cors()->process($request, new CallbackHandler(",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "ServerFactory.php:186-188 cors() is CorsMiddleware(allowedOrigins: registry->allowedOrigins()), default empty list, not '*'",
   "round": 10
  },
  "flarum/framework|Any website may call this API (CORS *)|extensions/mcp/src/Http/ResourceMetadataController.php:45": {
@@ -7561,8 +7561,8 @@
   "check": "Any website may call this API (CORS *)",
   "severity": "Medium",
   "location": "`extensions/mcp/src/Http/ResourceMetadataController.php:45` return $this->servers->cors()->process($request, new CallbackHandler(fn () => new JsonResponse([",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "ServerFactory.php:186-188 cors() restricts to registry allowedOrigins (default empty), not any origin",
   "round": 10
  },
  "flarum/framework|Any website may call this API (CORS *)|extensions/mcp/src/Server/ServerFactory.php:163": {
@@ -7570,8 +7570,8 @@
   "check": "Any website may call this API (CORS *)",
   "severity": "Medium",
   "location": "`extensions/mcp/src/Server/ServerFactory.php:163` $this->cors(),",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "ServerFactory.php:186-188 CorsMiddleware built with an allowedOrigins list from CapabilityRegistry, not '*'",
   "round": 10
  },
  "flarum/framework|Important code no test reaches (N function)|extensions/approval/src/Access/ScopePrivatePostVisibility.php:46": {
@@ -7579,8 +7579,8 @@
   "check": "Important code no test reaches (N function)",
   "severity": "Medium",
   "location": "`extensions/approval/src/Access/ScopePrivatePostVisibility.php:46` ScopePrivatePostVisibility.discussionWhereCanApprovePosts: does I/O (Discussion::query) — `private function discussionWhereCanApprovePosts(User $actor): Closure`",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "extensions/approval/tests/integration/api/ListPostsTest.php:35 lists posts as users without approvePosts, applying viewPrivate scope (extend.php:62) -> ScopePrivatePostVisibility.php:33",
   "round": 10
  },
  "flarum/framework|Module-level mutable state (N place)|framework/core/js/src/common/components/IconInput.tsx:22": {
@@ -7588,8 +7588,8 @@
   "check": "Module-level mutable state (N place)",
   "severity": "Medium",
   "location": "`framework/core/js/src/common/components/IconInput.tsx:22` let Picker: typeof IconPicker | null = null;",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "Picker reassigned when the dynamic import resolves (IconInput.tsx:29)",
   "round": 10
  },
  "flarum/framework|Module-level mutable state (N place)|framework/core/js/src/common/utils/withIconImage.ts:5": {
@@ -7597,8 +7597,8 @@
   "check": "Module-level mutable state (N place)",
   "severity": "Medium",
   "location": "`framework/core/js/src/common/utils/withIconImage.ts:5` let imageSetSupported: boolean | undefined;",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "imageSetSupported assigned lazily on first call (withIconImage.ts:95)",
   "round": 10
  },
  "flarum/framework|N error silently swallowed|extensions/deck/js/src/forum/columns/TypingActivitySource.tsx:176": {
@@ -7606,8 +7606,8 @@
   "check": "N error silently swallowed",
   "severity": "High",
   "location": "`extensions/deck/js/src/forum/columns/TypingActivitySource.tsx:176` .catch(() => {});",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": ".catch(() => {}) discards any store.find failure without logging (TypingActivitySource.tsx:176)",
   "round": 10
  },
  "forem/forem|Credentials in configuration files|config/i18n-tasks.yml:95": {
@@ -7615,8 +7615,8 @@
   "check": "Credentials in configuration files",
   "severity": "Critical",
   "location": "`config/i18n-tasks.yml:95` #   deepl_api_key = ******** — `#   deepl_api_key: \"48E9…\"`",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "config/i18n-tasks.yml:95 is a commented-out example value (48E92789-...-1A1A1A1A1A1A placeholder)",
   "round": 10
  },
  "forem/forem|Databases published on every interface (docker-compose)|container-compose.yml:129": {
@@ -7624,8 +7624,8 @@
   "check": "Databases published on every interface (docker-compose)",
   "severity": "Medium",
   "location": "`container-compose.yml:129` - \"5432:5432\"  (PostgreSQL on every interface)",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "container-compose.yml:127-129 dev compose (POSTGRES_DB PracticalDeveloper_development, password forem)",
   "round": 10
  },
  "forem/forem|Databases published on every interface (docker-compose)|container-compose.yml:143": {
@@ -7633,8 +7633,8 @@
   "check": "Databases published on every interface (docker-compose)",
   "severity": "Medium",
   "location": "`container-compose.yml:143` - \"6379:6379\"  (Redis on every interface)",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "container-compose.yml:143 Redis in the same development compose",
   "round": 10
  },
  "forem/forem|Databases published on every interface (docker-compose)|uffizzi/docker-compose.uffizzi.yml:63": {
@@ -7642,8 +7642,8 @@
   "check": "Databases published on every interface (docker-compose)",
   "severity": "Medium",
   "location": "`uffizzi/docker-compose.uffizzi.yml:63` - \"5432:5432\"  (PostgreSQL on every interface)",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "uffizzi/docker-compose.uffizzi.yml:61-63 ephemeral PR preview env with development DB, not a production deploy",
   "round": 10
  },
  "forem/forem|Dynamic code execution (eval / exec / pickle / unsafe YAML)|app/javascript/utilities/billboardShadowDom.js:606": {
@@ -7651,8 +7651,8 @@
   "check": "Dynamic code execution (eval / exec / pickle / unsafe YAML)",
   "severity": "Medium",
   "location": "`app/javascript/utilities/billboardShadowDom.js:606` const runner = new Function(  (no endpoint reaches it)",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "app/javascript/utilities/billboardShadowDom.js:606-621 new Function(..., `\"use strict\";\\n${code}`) runs billboard script text",
   "round": 10
  },
  "forem/forem|Endpoints that change data without an auth check (N)|app/controllers/concerns/api/admin/users_controller.rb:63": {
@@ -7660,8 +7660,8 @@
   "check": "Endpoints that change data without an auth check (N)",
   "severity": "High",
   "location": "`ANY users#update_email` (`app/controllers/concerns/api/admin/users_controller.rb:63`) → changes data in `CachingHeaders.set_surrogate_key_header` (`key.to_s.delete, surrogate_keys.flatten.filter_map{|key|key.to_s.delete`)",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "included in Api::V1::Admin::UsersController < BaseController, which has before_action :authenticate! and :authorize_super_admin (api/v1/admin/base_controller.rb:7-8)",
   "round": 10
  },
  "forem/forem|Endpoints that change data without an auth check (N)|app/controllers/concerns/api/users_controller.rb:32": {
@@ -7669,8 +7669,8 @@
   "check": "Endpoints that change data without an auth check (N)",
   "severity": "High",
   "location": "`ANY users#me` (`app/controllers/concerns/api/users_controller.rb:32`) → changes data in `CachingHeaders.set_surrogate_key_header` (`key.to_s.delete, surrogate_keys.flatten.filter_map{|key|key.to_s.delete`)",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "users#me only renders JSON (concerns/api/users_controller.rb:32-40) and api/v1/users_controller.rb:6 requires authenticate_with_api_key! for me",
   "round": 10
  },
  "forem/forem|Endpoints that change data without an auth check (N)|app/controllers/users_controller.rb:194": {
@@ -7678,8 +7678,8 @@
   "check": "Endpoints that change data without an auth check (N)",
   "severity": "High",
   "location": "`ANY users#add_org_admin` (`app/controllers/users_controller.rb:194`) → changes data in `CachingHeaders.set_surrogate_key_header` (`key.to_s.delete, surrogate_keys.flatten.filter_map{|key|key.to_s.delete`)",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "app/controllers/users_controller.rb:199 not_authorized unless current_user.org_admin?(org): auth check applies",
   "round": 10
  },
  "forem/forem|Environment files committed|`.env_sample`": {
@@ -7687,8 +7687,8 @@
   "check": "Environment files committed",
   "severity": "High",
   "location": "`.env_sample`",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": ".env_sample holds development sample values (FOREM_OWNER_SECRET=\"secret\", localhost URLs): a template, not a real env file",
   "round": 10
  },
  "forem/forem|Important code no test reaches (N function)|app/javascript/admin/controllers/confirmation_modal_controller.js:50": {
@@ -7696,8 +7696,8 @@
   "check": "Important code no test reaches (N function)",
   "severity": "Medium",
   "location": "`app/javascript/admin/controllers/confirmation_modal_controller.js:50` ConfirmationModalController.sendToEndpoint: does I/O (fetch) — `async sendToEndpoint({ itemId, endpoint }) {`",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "cypress/e2e/seededFlows/adminFlows/billboards/deleteBillboards.spec.js:43-51 types confirmation and deletes, calling sendToEndpoint (controller:92)",
   "round": 10
  },
  "forem/forem|Important code no test reaches (N function)|app/javascript/packs/homePage.jsx:90": {
@@ -7705,8 +7705,8 @@
   "check": "Important code no test reaches (N function)",
   "severity": "Medium",
   "location": "`app/javascript/packs/homePage.jsx:90` renderSidebar: does I/O (window.fetch) — `function renderSidebar() {`",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "Cypress homeFeedFlows specs load the logged-in home page, where homePage.jsx:183 calls renderSidebar()",
   "round": 10
  },
  "forem/forem|Module-level mutable state (N place)|app/javascript/packs/modCenter.jsx:9": {
@@ -7714,8 +7714,8 @@
   "check": "Module-level mutable state (N place)",
   "severity": "Medium",
   "location": "`app/javascript/packs/modCenter.jsx:9` let elementLoaded = false;",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "elementLoaded reassigned to true (modCenter.jsx:35,41)",
   "round": 10
  },
  "forem/forem|Network calls without a timeout|app/javascript/onboarding/utilities.js:12": {
@@ -7723,8 +7723,8 @@
   "check": "Network calls without a timeout",
   "severity": "Medium",
   "location": "`app/javascript/onboarding/utilities.js:12` fetch('/onboarding', {",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "utilities.js:12 fetch PATCH with no signal/timeout",
   "round": 10
  },
  "forem/forem|Network calls without a timeout|app/javascript/packs/initializers/initializeNotifications.js:28": {
@@ -7732,8 +7732,8 @@
   "check": "Network calls without a timeout",
   "severity": "Medium",
   "location": "`app/javascript/packs/initializers/initializeNotifications.js:28` fetch(`/notifications/reads?org_id=${parsedLastParam}`, options);",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "initializeNotifications.js:28 fetch with options lacking a signal",
   "round": 10
  },
  "forem/forem|Network calls without a timeout|app/javascript/responseTemplates/responseTemplates.js:107": {
@@ -7741,8 +7741,8 @@
   "check": "Network calls without a timeout",
   "severity": "Medium",
   "location": "`app/javascript/responseTemplates/responseTemplates.js:107` fetch(`/comments/moderator_create`, {",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "responseTemplates.js:107 fetch POST with no signal/timeout",
   "round": 10
  },
  "forem/forem|Personal data written to logs|app/workers/emails/enqueue_custom_batch_send_worker.rb:131": {
@@ -7750,8 +7750,8 @@
   "check": "Personal data written to logs",
   "severity": "High",
   "location": "`app/workers/emails/enqueue_custom_batch_send_worker.rb:131` Rails.logger.info(\"Processing #{source_label} batch for email #{email.id}: #{user_ids.size} users\")",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "enqueue_custom_batch_send_worker.rb:131 logs email.id (a campaign record id) and a count, not personal data",
   "round": 10
  },
  "forem/forem|Personal data written to logs|app/workers/emails/enqueue_custom_batch_send_worker.rb:148": {
@@ -7759,8 +7759,8 @@
   "check": "Personal data written to logs",
   "severity": "High",
   "location": "`app/workers/emails/enqueue_custom_batch_send_worker.rb:148` Rails.logger.warn(\"Invalid variables JSON in email #{email.id}\")",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "enqueue_custom_batch_send_worker.rb:148 logs email.id, a record id",
   "round": 10
  },
  "forem/forem|Plain-HTTP URLs in code|db/seeds.rb:489": {
@@ -7768,8 +7768,8 @@
   "check": "Plain-HTTP URLs in code",
   "severity": "Low",
   "location": "`db/seeds.rb:489` feed_url: \"http://developeronfire.com/rss.xml\", *(script)*",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "db/seeds.rb:489 seed data for development databases, not shipping config",
   "round": 10
  },
  "forem/forem|Plain-HTTP URLs in code|gems/forem_native/crates/forem_core/src/metal.rs:2980": {
@@ -7777,8 +7777,8 @@
   "check": "Plain-HTTP URLs in code",
   "severity": "Low",
   "location": "`gems/forem_native/crates/forem_core/src/metal.rs:2980` Some(b\"http://dev.to\"),",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "metal.rs:2980 test input to valid_request_origin inside assert_eq!, not requested",
   "round": 10
  },
  "forem/forem|Plain-HTTP URLs in code|gems/forem_native/crates/forem_core/src/text.rs:645": {
@@ -7786,8 +7786,8 @@
   "check": "Plain-HTTP URLs in code",
   "severity": "Low",
   "location": "`gems/forem_native/crates/forem_core/src/text.rs:645` assert_eq!(beautified_url(\"http://github.com/\"), \"github.com\");",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "text.rs:642-645 #[test] input string to beautified_url, not requested",
   "round": 10
  },
  "forem/forem|Privileged containers or the host's network (docker-compose)|docker-compose.yml:121": {
@@ -7795,8 +7795,8 @@
   "check": "Privileged containers or the host's network (docker-compose)",
   "severity": "Medium",
   "location": "`docker-compose.yml:121` network_mode: host",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "docker-compose.yml:2-9 development compose (target development, RAILS_ENV development)",
   "round": 10
  },
  "forem/forem|Privileged containers or the host's network (docker-compose)|docker-compose.yml:146": {
@@ -7804,8 +7804,8 @@
   "check": "Privileged containers or the host's network (docker-compose)",
   "severity": "Medium",
   "location": "`docker-compose.yml:146` network_mode: host",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "docker-compose.yml:143-146 test chrome service in the development compose",
   "round": 10
  },
  "forem/forem|Privileged containers or the host's network (docker-compose)|docker-compose.yml:23": {
@@ -7813,8 +7813,8 @@
   "check": "Privileged containers or the host's network (docker-compose)",
   "severity": "Medium",
   "location": "`docker-compose.yml:23` network_mode: host",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "docker-compose.yml:2-9,23 development compose for the dev backend",
   "round": 10
  },
  "forem/forem|Queries or requests inside loops (N) in N place|app/javascript/onboarding/components/FollowSubforems.jsx:104": {
@@ -7822,8 +7822,8 @@
   "check": "Queries or requests inside loops (N) in N place",
   "severity": "Medium",
   "location": "`app/javascript/onboarding/components/FollowSubforems.jsx:104` FollowSubforems.handleComplete: FollowSubforems.handleComplete calls fetch() inside a loop (line 104) — `fetch('/follows', {`",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "FollowSubforems.jsx:103-115 issues one POST /follows per selected subforem (selectedSubforems.map)",
   "round": 10
  },
  "forem/forem|Queries or requests inside loops (N) in N place|app/javascript/packs/admin/convertUserIdsToUsernameInputs.js:117": {
@@ -7831,8 +7831,8 @@
   "check": "Queries or requests inside loops (N) in N place",
   "severity": "Medium",
   "location": "`app/javascript/packs/admin/convertUserIdsToUsernameInputs.js:117` convertCoauthorIdsToUsernameInputs: convertCoauthorIdsToUsernameInputs calls convertCoAuthorIdsToUsernameInputs() inside a loop (line 117), and that reaches window.fetch() — `convertCoAuthorIdsToUsernameInputs(coAuthorField, users);`",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "convertUserIdsToUsernameInputs.js:77-105 only renders a component; fetch happens in fetchSuggestions callback on user typing, users are fetched once at line 126",
   "round": 10
  },
  "forem/forem|Queries or requests inside loops (N) in N place|app/workers/sync_webpage_references_worker.rb:25": {
@@ -7840,8 +7840,8 @@
   "check": "Queries or requests inside loops (N) in N place",
   "severity": "Medium",
   "location": "`app/workers/sync_webpage_references_worker.rb:25` SyncWebpageReferencesWorker.perform: SyncWebpageReferencesWorker.perform calls LinkedDomain.find_or_create_by_url() inside a loop (line 25), and that reaches find_by() — `domain = LinkedDomain.find_or_create_by_url(url)`",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "app/models/linked_domain.rb:20 create_or_find_by(host:) runs a DB write/query per url in the urls.each loop",
   "round": 10
  },
  "forem/forem|Raw HTML injected into pages|app/javascript/analytics/dashboard.js:87": {
@@ -7849,8 +7849,8 @@
   "check": "Raw HTML injected into pages",
   "severity": "Low",
   "location": "`app/javascript/analytics/dashboard.js:87` bookmarkCard.innerHTML = cardHTML(bookmarks, `${locale('core.dashboard_analytics_bookmarks')} ${timeRangeLabel}`);  (no endpoint reaches it)",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "dashboard.js:36-41 bookmarks is a numeric sum; header is locale() + timeRangeLabel from fixed list ('this Week','this Month','', lines 720-743)",
   "round": 10
  },
  "forem/forem|Raw HTML injected into pages|app/javascript/packs/foremCreatorSignup.js:34": {
@@ -7858,8 +7858,8 @@
   "check": "Raw HTML injected into pages",
   "severity": "Low",
   "location": "`app/javascript/packs/foremCreatorSignup.js:34` usernameHintDisplay.innerHTML = usernameHint;  (no endpoint reaches it)",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "foremCreatorSignup.js:16-21 createUsernameHint replaces all non-[a-zA-Z0-9] with '_' before innerHTML",
   "round": 10
  },
  "forem/forem|Raw HTML injected into pages|app/javascript/utilities/podcastPlayback.js:174": {
@@ -7867,8 +7867,8 @@
   "check": "Raw HTML injected into pages",
   "severity": "Low",
   "location": "`app/javascript/utilities/podcastPlayback.js:174` getById('audiocontent').innerHTML = getById(  (no endpoint reaches it)",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "podcastPlayback.js:174-176 re-parses non-constant innerHTML of element chosen by episodeSlug (rendered in podcast_episodes/_podcast_bar.html.erb) into innerHTML",
   "round": 10
  },
  "forem/forem|SQL assembled from strings|app/models/article.rb:502": {
@@ -7876,8 +7876,8 @@
   "check": "SQL assembled from strings",
   "severity": "High",
   "location": "`app/models/article.rb:502` where(\"articles.reading_list_document @@ #{tsquery_sql}\")  (interpolates: tsquery_sql)  (no endpoint reaches it)",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "article.rb:506-531 tsquery_sql built from [[:alnum:]] tokens and passed through sanitize_sql_array",
   "round": 10
  },
  "forem/forem|SQL assembled from strings|app/services/appeals/resolver.rb:92": {
@@ -7885,8 +7885,8 @@
   "check": "SQL assembled from strings",
   "severity": "High",
   "location": "`app/services/appeals/resolver.rb:92` since ? relation.where(\"#{relation.table_name}.created_at > ?\", since) : relation  (interpolates: relation.table_name)  ← reached from `ANY flag_appeals#update → Admin.FlagAppealsController.update → Appeals.Resolver.approve → Appeals.Resolver.auto_approvable? → Appeals.Resolver.within`",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "resolver.rb:32,36,88 relation is always Note/AuditLog; table_name is a fixed model table name",
   "round": 10
  },
  "forem/forem|Shell commands built at runtime|app/lib/reverse_markdown/converters/custom_pre.rb:7": {
@@ -7894,8 +7894,8 @@
   "check": "Shell commands built at runtime",
   "severity": "Critical",
   "location": "`app/lib/reverse_markdown/converters/custom_pre.rb:7` \"\\n```#{language(node)}\\n\" << content << \"\\n```\\n\"  (no endpoint reaches it)",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "custom_pre.rb:7 the backticks are Markdown fence text inside a double-quoted string; no shell",
   "round": 10
  },
  "forem/forem|Shell commands built at runtime|app/services/ai/editor_helper_service.rb:871": {
@@ -7903,8 +7903,8 @@
   "check": "Shell commands built at runtime",
   "severity": "Critical",
   "location": "`app/services/ai/editor_helper_service.rb:871` issues << \"[Liquid Syntax Error - Line #{line_num}] `{% feature %}` has unsupported `icon=\\\"#{icon}\\\"`. \" \\  ← reached from `ANY ai_image_generations#create → AiImageGenerationsController.create → Ai.EditorHelperService.prompt → Ai.EditorHelperService.build_article_context → Ai.EditorHelperService.analyze_article_state → Ai.EditorHelperService.analyze_liquid_tags → Ai.EditorHelperService.process_liquid_tag_token → Ai.EditorHelperService.validate_specific_liquid_tag → Ai.EditorHelperService.validate_feature_tag`",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "editor_helper_service.rb:871 backticks are inside a double-quoted message string; no shell",
   "round": 10
  },
  "forem/forem|Shell commands built at runtime|lib/sidekiq/memory_killer.rb:101": {
@@ -7912,8 +7912,8 @@
   "check": "Shell commands built at runtime",
   "severity": "Critical",
   "location": "`lib/sidekiq/memory_killer.rb:101` `ps -o rss= -p #{::Process.pid}`.strip.to_i  (no endpoint reaches it)",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "memory_killer.rb:101 only interpolates ::Process.pid, an integer that can't carry shell syntax",
   "round": 10
  },
  "forem/forem|Third-party scripts without integrity hashes|public/500.html:61": {
@@ -7921,8 +7921,8 @@
   "check": "Third-party scripts without integrity hashes",
   "severity": "Medium",
   "location": "`public/500.html:61` <script src=…www.google.com…> without integrity= — `<script src='https://www.google.com/recaptcha/api.js'></script>`",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "public/500.html:61 loads Google reCAPTCHA api.js from google.com with no integrity=",
   "round": 10
  },
  "forem/forem|Writes inside loops in N place|app/services/spam/reaction_ring_detector.rb:245": {
@@ -7930,8 +7930,8 @@
   "check": "Writes inside loops in N place",
   "severity": "Low",
   "location": "`app/services/spam/reaction_ring_detector.rb:245` Spam.ReactionRingDetector.adjust_reputation_for_ring — `member_user.update!(reputation_modifier: new_modifier)`",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "reaction_ring_detector.rb:238-245 runs update! (plus Note.create!) once per ring member; could be one UPDATE",
   "round": 10
  },
  "forem/forem|Writes inside loops in N place|app/workers/push_notifications/cleanup_worker.rb:16": {
@@ -7939,8 +7939,8 @@
   "check": "Writes inside loops in N place",
   "severity": "Low",
   "location": "`app/workers/push_notifications/cleanup_worker.rb:16` PushNotifications.CleanupWorker.perform — `redis.expire(key, 8.hours.to_i)`",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "cleanup_worker.rb:11-16 one redis.expire (and several reads) per key; could be pipelined",
   "round": 10
  },
  "frappe/frappe|Array searches inside loops over loaded data (N)|studio/frontend/src/utils/tsToJSON/index.ts:138": {
@@ -7948,8 +7948,8 @@
   "check": "Array searches inside loops over loaded data (N)",
   "severity": "Low",
   "location": "`studio/frontend/src/utils/tsToJSON/index.ts:138` findComponentTypeFiles.scanDirectory — `if (item.isDirectory() && !(skipFolders && skipFolders.includes(item.name))) {`",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "skipFolders is a fixed 2-4 item list from tsToJSONGenerator.ts:14-57, not loaded data",
   "round": 10
  },
  "frappe/frappe|Array searches inside loops over loaded data (N)|studio/frontend/src/utils/tsToJSON/index.ts:84": {
@@ -7957,8 +7957,8 @@
   "check": "Array searches inside loops over loaded data (N)",
   "severity": "Low",
   "location": "`studio/frontend/src/utils/tsToJSON/index.ts:84` findTypeFiles.scanDirectory — `if (skipFolders && skipFolders.includes(item.name)) {`",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "skipFolders is a fixed 2-4 item list from tsToJSONGenerator.ts:14-57, not loaded data",
   "round": 10
  },
  "frappe/frappe|Dynamic code execution (eval / exec / pickle / unsafe YAML)|frappe/commands/execute.py:78": {
@@ -7966,8 +7966,8 @@
   "check": "Dynamic code execution (eval / exec / pickle / unsafe YAML)",
   "severity": "High",
   "location": "`frappe/commands/execute.py:78` ret = eval(code, globals(), locals())  # nosemgrep",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "frappe/commands/execute.py:77-78 eval(compile(method)) of the command-line argument, non-constant",
   "round": 10
  },
  "frappe/frappe|Dynamic code execution (eval / exec / pickle / unsafe YAML)|frappe/modules/patch_handler.py:225": {
@@ -7975,8 +7975,8 @@
   "check": "Dynamic code execution (eval / exec / pickle / unsafe YAML)",
   "severity": "High",
   "location": "`frappe/modules/patch_handler.py:225` exec(patch, globals())",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "frappe/modules/patch_handler.py:197,225 exec(patch) where patch is text after 'execute:' in a patches.txt line",
   "round": 10
  },
  "frappe/frappe|Dynamic code execution (eval / exec / pickle / unsafe YAML)|frappe/public/js/frappe/utils/dashboard_utils.js:232": {
@@ -7984,8 +7984,8 @@
   "check": "Dynamic code execution (eval / exec / pickle / unsafe YAML)",
   "severity": "High",
   "location": "`frappe/public/js/frappe/utils/dashboard_utils.js:232` f[3] = eval(f[3]);",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "frappe/public/js/frappe/utils/dashboard_utils.js:232 eval(f[3]) of stored dynamic filter expression",
   "round": 10
  },
  "frappe/frappe|File or program operations inside loops in N place|frappe/desk/doctype/desktop_icon/desktop_icon.py:450": {
@@ -7993,8 +7993,8 @@
   "check": "File or program operations inside loops in N place",
   "severity": "Low",
   "location": "`frappe/desk/doctype/desktop_icon/desktop_icon.py:450` import_desktop_icon_fixtures — `if import_file_by_path(doc_path, force=force, ignore_version=True):`",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "frappe/desk/doctype/desktop_icon/desktop_icon.py:448-451 import_file_by_path + db commit per fixture file per app",
   "round": 10
  },
  "frappe/frappe|File or program operations inside loops in N place|frappe/desk/page/workspace_restore/workspace_restore.py:466": {
@@ -8002,8 +8002,8 @@
   "check": "File or program operations inside loops in N place",
   "severity": "Low",
   "location": "`frappe/desk/page/workspace_restore/workspace_restore.py:466` summarize — `\"widgets\": {widget_label(widget_type): len(items) for widget_type, items in replay.widgets.items()},`",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "workspace_restore.py:466 widget_label (line 476-477) only calls _() translation and str.replace: not I/O",
   "round": 10
  },
  "frappe/frappe|File or program operations inside loops in N place|frappe/email/doctype/notification/notification.py:1108": {
@@ -8011,8 +8011,8 @@
   "check": "File or program operations inside loops in N place",
   "severity": "Low",
   "location": "`frappe/email/doctype/notification/notification.py:1108` get_notification_templates — `if message := frappe.read_file(message_file):`",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "frappe/email/doctype/notification/notification.py:1101,1108 get_file_json + read_file per template folder in a loop",
   "round": 10
  },
  "frappe/frappe|Import loops (N)|frappe/public/js/form_builder/store.js": {
@@ -8020,8 +8020,8 @@
   "check": "Import loops (N)",
   "severity": "High",
   "location": "frappe/public/js/form_builder/store.js → frappe/public/js/form_builder/utils.js → frappe/public/js/form_builder/store.js",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "store.js:2-7 imports create_layout etc. from ./utils and utils.js:1 imports useStore from ./store; both static runtime imports",
   "round": 10
  },
  "frappe/frappe|Important code no test reaches (N function)|frappe/public/js/frappe/list/list_view.js:179": {
@@ -8029,8 +8029,8 @@
   "check": "Important code no test reaches (N function)",
   "severity": "Medium",
   "location": "`frappe/public/js/frappe/list/list_view.js:179` ListView.setup_defaults, called from 9 files — `setup_defaults() {`",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "Playwright list view tests (playwright/tests/list_view_settings.spec.js, list_view_column_width.spec.js) open list views that run ListView.setup_defaults",
   "round": 10
  },
  "frappe/frappe|Important code no test reaches (N function)|frappe/realtime/handlers.py:139": {
@@ -8038,8 +8038,8 @@
   "check": "Important code no test reaches (N function)",
   "severity": "Medium",
   "location": "`frappe/realtime/handlers.py:139` open_in_editor: does I/O (redis.asyncio.from_url) — `async def open_in_editor(socket: Socket, data: object) -> None:`",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "No test references open_in_editor (only realtime/handlers.py:138, realtime/index.js, esbuild.js)",
   "round": 10
  },
  "frappe/frappe|JWT checks turned off|frappe/integrations/frappe_providers/email_oauth.py:283": {
@@ -8047,8 +8047,8 @@
   "check": "JWT checks turned off",
   "severity": "High",
   "location": "`frappe/integrations/frappe_providers/email_oauth.py:283` claims = jwt.decode(token[\"id_token\"], options={\"verify_signature\": False})",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "id_token comes straight from the token response over TLS via Central relay (email_oauth.py:261), the OIDC 3.1.3.7 TLS-validated path; source verified another way",
   "round": 10
  },
  "frappe/frappe|JWT checks turned off|frappe/oauth.py:544": {
@@ -8056,8 +8056,8 @@
   "check": "JWT checks turned off",
   "severity": "High",
   "location": "`frappe/oauth.py:544` \"verify_signature\": False,",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "Unverified decode only to find the client; then re-decoded with key=client_secret, audience, HS256 (oauth.py:561-569)",
   "round": 10
  },
  "frappe/frappe|JWT checks turned off|frappe/oauth.py:567": {
@@ -8065,8 +8065,8 @@
   "check": "JWT checks turned off",
   "severity": "High",
   "location": "`frappe/oauth.py:567` \"verify_exp\": False,",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "verify_exp False always for id_token_hint in the verified decode (oauth.py:566-568); expiry never checked",
   "round": 10
  },
  "frappe/frappe|Module-level mutable state (N place)|flow/frontend/src/panel.js:4": {
@@ -8074,8 +8074,8 @@
   "check": "Module-level mutable state (N place)",
   "severity": "Low",
   "location": "`flow/frontend/src/panel.js:4` export let inPanel = false;",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "exported inPanel reassigned by setPanel (panel.js:11), called from island.js:28",
   "round": 10
  },
  "frappe/frappe|N error silently swallowed|frappe/installer.py:816": {
@@ -8083,8 +8083,8 @@
   "check": "N error silently swallowed",
   "severity": "High",
   "location": "`frappe/installer.py:816` except Exception: pass",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "installer.py:816-817 broad `except Exception: pass` discards any failure of update_site_config",
   "round": 10
  },
  "frappe/frappe|N error silently swallowed|frappe/modules/import_file.py:146": {
@@ -8092,8 +8092,8 @@
   "check": "N error silently swallowed",
   "severity": "High",
   "location": "`frappe/modules/import_file.py:146` except Exception: pass",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "import_file.py:146-147 broad `except Exception: pass` around a DB get_value, nothing logged",
   "round": 10
  },
  "frappe/frappe|N error silently swallowed|ui/src/components/DataImport/useDataImport.ts:454": {
@@ -8101,8 +8101,8 @@
   "check": "N error silently swallowed",
   "severity": "High",
   "location": "`ui/src/components/DataImport/useDataImport.ts:454` .catch(() => {});",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "reload() (useDataImport.ts:163-181) rethrows call() failures (try/finally, no catch); .catch(() => {}) at :454 discards them",
   "round": 10
  },
  "frappe/frappe|Network calls without a timeout|frappe/public/js/frappe/widgets/chart_widget.js:674": {
@@ -8110,8 +8110,8 @@
   "check": "Network calls without a timeout",
   "severity": "Medium",
   "location": "`frappe/public/js/frappe/widgets/chart_widget.js:674` fetch(filters, refresh = false, args) {",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "chart_widget.js:674 is the definition of a class method named fetch, not a fetch() call; the request is frappe.xcall at :695",
   "round": 10
  },
  "frappe/frappe|Queries or requests inside loops (N) in N place|frappe/core/doctype/file/file.py:1303": {
@@ -8119,8 +8119,8 @@
   "check": "Queries or requests inside loops (N) in N place",
   "severity": "Medium",
   "location": "`frappe/core/doctype/file/file.py:1303` _split_doctypes_by_user_permissions: _split_doctypes_by_user_permissions calls _get_user_permission_field_conditions() inside a loop (line 1303), and that reaches execute() — `field_conditions = _get_user_permission_field_conditions(`",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "file.py:1313-1343 only uses cached frappe.get_meta and frappe.db.escape (string escaping), no query per doctype",
   "round": 10
  },
  "frappe/frappe|Queries or requests inside loops (N) in N place|frappe/flow/permissions.py:117": {
@@ -8128,8 +8128,8 @@
   "check": "Queries or requests inside loops (N) in N place",
   "severity": "Medium",
   "location": "`frappe/flow/permissions.py:117` has_skill_permission: has_skill_permission calls has_permission() inside a loop (line 117), and that reaches execute() — `frappe.has_permission(\"Flow Agent\", \"read\", agent, user=user) for agent in agents`",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "permissions.py:117 calls frappe.has_permission(\"Flow Agent\",..., agent) per agent row from get_all, which loads each doc",
   "round": 10
  },
  "frappe/frappe|Queries or requests inside loops (N) in N place|frappe/model/meta.py:432": {
@@ -8137,8 +8137,8 @@
   "check": "Queries or requests inside loops (N) in N place",
   "severity": "Medium",
   "location": "`frappe/model/meta.py:432` Meta.add_custom_fields: Meta.add_custom_fields calls is_field_hidden_by_app() inside a loop (line 432), and that reaches execute() — `custom_fields = [field for field in custom_fields if not is_field_hidden_by_app(field)]`",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "meta.py:895-913 is_field_hidden_by_app reaches get_disabled_modules/get_disabled_doctypes, both @frappe.request_cache (app_state.py:31,57): one query per request",
   "round": 10
  },
  "frappe/frappe|Raw HTML injected into pages|frappe/public/js/frappe/ui/components/stepper.js:191": {
@@ -8146,8 +8146,8 @@
   "check": "Raw HTML injected into pages",
   "severity": "Medium",
   "location": "`frappe/public/js/frappe/ui/components/stepper.js:191` marker.innerHTML = frappe.utils.icon(icon_name, \"sm\", \"\", \"\", \"\", true);",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "stepper.js:184-191 icon_name is one of four constant strings; frappe.utils.icon returns fixed SVG",
   "round": 10
  },
  "frappe/frappe|Raw HTML injected into pages|frappe/public/js/frappe/views/kanban_v2/kanban_page.js:1489": {
@@ -8155,8 +8155,8 @@
   "check": "Raw HTML injected into pages",
   "severity": "Medium",
   "location": "`frappe/public/js/frappe/views/kanban_v2/kanban_page.js:1489` span.innerHTML = this.safe_icon(icon);",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "kanban_page.js:1495-1498 safe_icon allows only /^[a-z0-9-]+$/ names (sanitized)",
   "round": 10
  },
  "frappe/frappe|Raw HTML injected into pages|frappe/public/js/frappe/views/workspace/blocks/header.js:131": {
@@ -8164,8 +8164,8 @@
   "check": "Raw HTML injected into pages",
   "severity": "Medium",
   "location": "`frappe/public/js/frappe/views/workspace/blocks/header.js:131` tag.innerHTML = `<span class=\"h${this._settings.default_size}\"><b>${text}</b></span>`;",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "header.js:130-131 interpolates block data this._data.text (user workspace content) into innerHTML",
   "round": 10
  },
  "frappe/frappe|SQL assembled from strings|frappe/core/doctype/duckdb_sync/duckdb_sync.py:113": {
@@ -8173,8 +8173,8 @@
   "check": "SQL assembled from strings",
   "severity": "Medium",
   "location": "`frappe/core/doctype/duckdb_sync/duckdb_sync.py:113` conn.execute(f'delete from \"{duck_tb.table_name}\";').fetchall()  (interpolates: duck_tb.table_name)",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "duckdb_sync.py:113 interpolates duck_tb.table_name derived from user-configured db_tables doctype (lines 47,61), not a constant",
   "round": 10
  },
  "frappe/frappe|SQL assembled from strings|frappe/flow/knowledge/attachment_store.py:105": {
@@ -8182,8 +8182,8 @@
   "check": "SQL assembled from strings",
   "severity": "Medium",
   "location": "`frappe/flow/knowledge/attachment_store.py:105` db.execute(f\"delete from {TABLE_NAME} where {' and '.join(conditions)}\", values)  (interpolates: ' and '.join(conditions))",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "attachment_store.py:27 TABLE_NAME constant; conditions are fixed strings with ? placeholders (lines 98,101)",
   "round": 10
  },
  "frappe/frappe|Shell commands built at runtime|frappe/bundler.py:248": {
@@ -8191,8 +8191,8 @@
   "check": "Shell commands built at runtime",
   "severity": "High",
   "location": "`frappe/bundler.py:248` shell=True,",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "frappe/bundler.py:162-163 the only input is a script from the fixed tuple at :146 and it is shlex.quote'd",
   "round": 10
  },
  "frappe/frappe|Third-party scripts without integrity hashes|frappe/templates/generators/studio_renderer.html:43": {
@@ -8200,8 +8200,8 @@
   "check": "Third-party scripts without integrity hashes",
   "severity": "Medium",
   "location": "`frappe/templates/generators/studio_renderer.html:43` <script src=…{{ vite_dev_server_host }}…> without integrity= — `<script type=\"module\" src=\"//{{ vite_dev_server_host }}/src/runtime/renderer.ts\"></script>`",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "studio_renderer.html:40-43 only rendered in developer mode, from the local vite dev server; not a third-party script that ships",
   "round": 10
  },
  "frappe/frappe|Third-party scripts without integrity hashes|frappe/www/desk.html:45": {
@@ -8209,8 +8209,8 @@
   "check": "Third-party scripts without integrity hashes",
   "severity": "Medium",
   "location": "`frappe/www/desk.html:45` <script src=…cdn.crowdin.com…> without integrity= — `<script type=\"text/javascript\" src=\"https://cdn.crowdin.com/jipt/jipt.js\"></script>`",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "www/desk.html:45 loads Crowdin jipt.js from cdn.crowdin.com (lang eo) with no integrity=",
   "round": 10
  },
  "frappe/frappe|Third-party scripts without integrity hashes|studio/frontend/renderer.html:32": {
@@ -8218,8 +8218,8 @@
   "check": "Third-party scripts without integrity hashes",
   "severity": "Medium",
   "location": "`studio/frontend/renderer.html:32` <script src=…{{ vite_dev_server_host }}…> without integrity= — `<script type=\"module\" src=\"//{{ vite_dev_server_host }}/@vite/client\"></script>`",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "studio/frontend/renderer.html:29-32 dev-mode only, served by the local vite dev server",
   "round": 10
  },
  "frappe/frappe|Untrusted text run as a shell command in CI|.github/workflows/develop-status.yml:35": {
@@ -8227,8 +8227,8 @@
   "check": "Untrusted text run as a shell command in CI",
   "severity": "High",
   "location": "`.github/workflows/develop-status.yml:35` - run: python .github/helper/develop_status.py start ${{ github.event_name != 'schedule' && 'all' || '' }} ${{ github.event.pull_request.…",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "develop-status.yml:24-28 the job only runs for PR events when base.ref == 'desk-v2', so the interpolated value is a constant (and empty otherwise)",
   "round": 10
  },
  "frappe/frappe|Unused code (N function)|frappe/automation/doctype/assignment_rule/assignment_rule.py:444": {
@@ -8236,8 +8236,8 @@
   "check": "Unused code (N function)",
   "severity": "Low",
   "location": "`frappe/automation/doctype/assignment_rule/assignment_rule.py:444` get_assignment_rules — `def get_assignment_rules() -> list[str]:`",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "assignment_rule.py:444 the repo has no other reference to get_assignment_rules (grep of py/json/js/ts)",
   "round": 10
  },
  "frappe/frappe|Unused code (N function)|frappe/automation_engine/drainer.py:330": {
@@ -8245,8 +8245,8 @@
   "check": "Unused code (N function)",
   "severity": "Low",
   "location": "`frappe/automation_engine/drainer.py:330` purge_queue — `def purge_queue():`",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "hooks.py:381 registers drainer.purge_queue as a scheduler event",
   "round": 10
  },
  "frappe/frappe|Unused code (N function)|frappe/studio/permissions.py:21": {
@@ -8254,8 +8254,8 @@
   "check": "Unused code (N function)",
   "severity": "Low",
   "location": "`frappe/studio/permissions.py:21` has_message_permission — `def has_message_permission(doc, ptype: str, user: str) -> bool:`",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "hooks.py:225 registers has_message_permission as the has_permission hook for Studio AI Message",
   "round": 10
  },
  "frappe/frappe|Writes inside loops in N place|frappe/core/doctype/data_import/importer.py:344": {
@@ -8263,8 +8263,8 @@
   "check": "Writes inside loops in N place",
   "severity": "Low",
   "location": "`frappe/core/doctype/data_import/importer.py:344` Importer.import_data — `frappe.db.commit()`",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "importer.py:344 commits once per imported row inside the row loop",
   "round": 10
  },
  "frappe/frappe|Writes inside loops in N place|frappe/integrations/doctype/google_calendar/google_calendar.py:300": {
@@ -8272,8 +8272,8 @@
   "check": "Writes inside loops in N place",
   "severity": "Low",
   "location": "`frappe/integrations/doctype/google_calendar/google_calendar.py:300` sync_events_from_google_calendar — `google_calendar.events()`",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "google_calendar.py:296-310 a paging loop over nextPageToken that only reads",
   "round": 10
  },
  "getmaxun/maxun|Copied logic in N group (~N lines)|server/src/workflow-management/selector.ts:1175": {
@@ -8922,8 +8922,8 @@
   "check": "Downloads piped straight into a shell",
   "severity": "Medium",
   "location": "`Makefile:40` curl -SL https://raw.githubusercontent.com/golangci/golangci-lint/master/install.sh | sh -s latest",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "Makefile:40 curl ... golangci-lint/master/install.sh | sh",
   "round": 10
  },
  "go-kratos/kratos|HTTP servers without timeouts (Go)|contrib/transport/mcp/server.go:84": {
@@ -8931,8 +8931,8 @@
   "check": "HTTP servers without timeouts (Go)",
   "severity": "Low",
   "location": "`contrib/transport/mcp/server.go:84` srv.srv = &http.Server{Addr: srv.address, Handler: srv.middleware(srv)}",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "http.Server{Addr, Handler} with no timeouts and none set later (contrib/transport/mcp/server.go:84,106)",
   "round": 10
  },
  "go-kratos/kratos|HTTP servers without timeouts (Go)|transport/http/server.go:193": {
@@ -8940,8 +8940,8 @@
   "check": "HTTP servers without timeouts (Go)",
   "severity": "Low",
   "location": "`transport/http/server.go:193` srv.Server = &http.Server{",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "http.Server{Handler, TLSConfig} sets no Read/ReadHeader timeout; s.timeout only bounds handler ctx after headers are read (transport/http/server.go:193, 274)",
   "round": 10
  },
  "go-kratos/kratos|Shell `eval` of a variable|hack/tools.sh:39": {
@@ -8949,8 +8949,8 @@
   "check": "Shell `eval` of a variable",
   "severity": "Medium",
   "location": "`hack/tools.sh:39` eval \"${LINTER} run --timeout=5m --config=${LINTER_CONFIG}\"",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "tools.sh:11-20 LINTER/LINTER_CONFIG are built from KRATOS_HOME (runtime checkout path) and evaluated at line 39",
   "round": 10
  },
  "go-kratos/kratos|Shell `eval` of a variable|hack/tools.sh:87": {
@@ -8958,8 +8958,8 @@
   "check": "Shell `eval` of a variable",
   "severity": "Medium",
   "location": "`hack/tools.sh:87` eval \"${LINTER} run -v --fix --timeout=5m --config=${LINTER_CONFIG}\"",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "tools.sh:11-20 LINTER/LINTER_CONFIG are built from KRATOS_HOME (runtime checkout path) and evaluated at line 87",
   "round": 10
  },
  "go-shiori/shiori|Container runs as root|Dockerfile:14": {
@@ -9211,8 +9211,8 @@
   "check": "Any website may call this API (CORS *)",
   "severity": "Medium",
   "location": "`internal/dashboard/sse.go:50` res.Header().Set(\"Access-Control-Allow-Origin\", \"*\")",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "internal/dashboard/sse.go:50 sets ACAO * on the shipped k6 web dashboard SSE stream; options.go:20 defaultHost \"\" binds all interfaces",
   "round": 10
  },
  "grafana/k6|Endpoints that change data without an auth check (N)|internal/dashboard/web.go:57": {
@@ -9220,8 +9220,8 @@
   "check": "Endpoints that change data without an auth check (N)",
   "severity": "High",
   "location": "`ANY /` (`internal/dashboard/web.go:57`) → changes data in `WriteFile` (`writeFile`)",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "rootHandler (internal/dashboard/web.go:96-107) just redirects; no data change on this path",
   "round": 10
  },
  "grafana/k6|Endpoints that change data without an auth check (N)|internal/lib/testutils/httpmultibin/httpmultibin.go:298": {
@@ -9229,8 +9229,8 @@
   "check": "Endpoints that change data without an auth check (N)",
   "severity": "High",
   "location": "`ANY /ws-close-invalid` (`internal/lib/testutils/httpmultibin/httpmultibin.go:298`) → changes data in `WriteFile` (`writeFile`)",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "internal/lib/testutils/httpmultibin/httpmultibin.go:298 is a test-only httptest server",
   "round": 10
  },
  "grafana/k6|Endpoints that change data without an auth check (N)|vendor/github.com/mccutchen/go-httpbin/v2/httpbin/httpbin.go:198": {
@@ -9238,8 +9238,8 @@
   "check": "Endpoints that change data without an auth check (N)",
   "severity": "High",
   "location": "`ANY /etag/{etag}` (`vendor/github.com/mccutchen/go-httpbin/v2/httpbin/httpbin.go:198`) → changes data in `WriteFile` (`writeFile`)",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "vendor/github.com/mccutchen/go-httpbin/... is vendored library code",
   "round": 10
  },
  "grafana/k6|`rm -rf` on a variable that may be empty|internal/lib/summary/machinereadable/clean.sh:11": {
@@ -9247,8 +9247,8 @@
   "check": "`rm -rf` on a variable that may be empty",
   "severity": "Medium",
   "location": "`internal/lib/summary/machinereadable/clean.sh:11` rm -rf \"$SCRIPT_DIR/k6-summary\"",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "clean.sh:1,3 the script runs under sh -e, so a failed cd/pwd exits before rm; SCRIPT_DIR can't be empty",
   "round": 10
  },
  "grafana/k6|`rm -rf` on a variable that may be empty|internal/lib/summary/machinereadable/clean.sh:8": {
@@ -9256,8 +9256,8 @@
   "check": "`rm -rf` on a variable that may be empty",
   "severity": "Medium",
   "location": "`internal/lib/summary/machinereadable/clean.sh:8` rm -rf \"$SCRIPT_DIR/docs\"",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "clean.sh:1,3 under sh -e SCRIPT_DIR is always set from pwd",
   "round": 10
  },
  "grafana/k6|`rm -rf` on a variable that may be empty|internal/lib/summary/machinereadable/generate.sh:38": {
@@ -9265,8 +9265,8 @@
   "check": "`rm -rf` on a variable that may be empty",
   "severity": "Medium",
   "location": "`internal/lib/summary/machinereadable/generate.sh:38` rm -rf \"$SCRIPT_DIR/docs\"",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "generate.sh:1,3 under sh -e SCRIPT_DIR is always set from pwd",
   "round": 10
  },
  "grafana/oncall|Container runs as root|tools/migrators/Dockerfile:1": {
@@ -10428,8 +10428,8 @@
   "check": "Dependency loops (N)",
   "severity": "Medium",
   "location": "javalin-ssl/src/main/kotlin/io/javalin/community/ssl/SslConfig.kt → javalin-ssl/src/main/kotlin/io/javalin/community/ssl/util/ConnectorFactory.kt → javalin-ssl/src/main/kotlin/io/javalin/community/ssl/SslConfig.kt",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "SslConfig.kt has no reference to ConnectorFactory (imports lines 3-11, no use); only util/ConnectorFactory.kt:3 references SslConfig, so the loop doesn't exist",
   "round": 10
  },
  "javalin/javalin|Dependency loops (N)|javalin/src/main/java/io/javalin/Javalin.java": {
@@ -10437,8 +10437,8 @@
   "check": "Dependency loops (N)",
   "severity": "Medium",
   "location": "javalin/src/main/java/io/javalin/Javalin.java → javalin/src/main/java/io/javalin/jetty/JettyServer.kt → javalin/src/main/java/io/javalin/util/JavalinLogger.kt → javalin/src/main/java/io/javalin/Javalin.java (37 files in the loop)",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "Javalin.java:12,24 uses JettyServer; JettyServer.kt:15,44 uses JavalinLogger; JavalinLogger.kt:3,9 uses Javalin::class",
   "round": 10
  },
  "jekyll/jekyll|Credentials in configuration files|docs/_includes/search/script.html:3": {
@@ -11353,8 +11353,8 @@
   "check": "Import loops (N)",
   "severity": "High",
   "location": "build-logic/src/main/kotlin/ktorbuild/CInterop.kt → build-logic/src/main/kotlin/ktorbuild/targets/KtorTargets.kt → build-logic/src/main/kotlin/ktorbuild/CInterop.kt (5 files in the loop)",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "Nothing in build-logic references CInterop.kt's declarations (createCInterop/disableNativeCompileConfigurationCache only used inside CInterop.kt); no edge back to it, loop doesn't exist",
   "round": 10
  },
  "ktorio/ktor|Important code no test reaches (N function)|ktor-client/ktor-client-webrtc/ktor-client-webrtc-rs/common/rust/connection.rs:136": {
@@ -11362,8 +11362,8 @@
   "check": "Important code no test reaches (N function)",
   "severity": "Medium",
   "location": "`ktor-client/ktor-client-webrtc/ktor-client-webrtc-rs/common/rust/connection.rs:136` PeerConnection.remove_track: does I/O (self.inner.get_senders, self.inner.remove_track) — `pub async fn remove_track(&self, track: Arc<MediaStreamTrack>) -> Result<(), RtcError> {`",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "ktor-client-webrtc-rs/common/test/.../WebRtcMediaTest.kt:156 pc1.removeTrack(videoTrack1) -> Connection.kt:153 inner.removeTrack -> connection.rs:136",
   "round": 10
  },
  "ktorio/ktor|Unused code (N function)|ktor-server/ktor-server-plugins/ktor-server-di/common/src/io/ktor/server/plugins/di/DeferredDependencyMap.kt:25": {
@@ -11371,8 +11371,8 @@
   "check": "Unused code (N function)",
   "severity": "Low",
   "location": "`ktor-server/ktor-server-plugins/ktor-server-di/common/src/io/ktor/server/plugins/di/DeferredDependencyMap.kt:25` findOrigin — `internal fun DependencyInitializerMap.findOrigin(key: Depe… DependencyKey =`",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "DeferredDependencyMap.kt:25 the internal findOrigin is never called; its only other mention is a stale KDoc @param at DependencyProvider.kt:158",
   "round": 10
  },
  "langgenius/dify|Copied logic in N group (~N lines)|api/core/app/apps/advanced_chat/generate_task_pipeline.py:341": {
@@ -12016,8 +12016,8 @@
   "check": "Code-signing protections turned off (entitlements)",
   "severity": "Medium",
   "location": "`rel/app/src-tauri/App.entitlements:11` com.apple.security.cs.disable-library-validation — `<key>com.apple.security.cs.disable-library-validation</key>`",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "rel/app/src-tauri/App.entitlements:11 disable-library-validation true; used by tauri.conf.json:32 for the shipped macOS app",
   "round": 10
  },
  "livebook-dev/livebook|Code-signing protections turned off (entitlements)|rel/app/src-tauri/App.entitlements:7": {
@@ -12025,8 +12025,8 @@
   "check": "Code-signing protections turned off (entitlements)",
   "severity": "Medium",
   "location": "`rel/app/src-tauri/App.entitlements:7` com.apple.security.cs.allow-unsigned-executable-memory — `<key>com.apple.security.cs.allow-unsigned-executable-memory</key>`",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "App.entitlements:7 allow-unsigned-executable-memory true; used by tauri.conf.json:32 for shipped app",
   "round": 10
  },
  "livebook-dev/livebook|Code-signing protections turned off (entitlements)|rel/app/src-tauri/App.entitlements:9": {
@@ -12034,8 +12034,8 @@
   "check": "Code-signing protections turned off (entitlements)",
   "severity": "Medium",
   "location": "`rel/app/src-tauri/App.entitlements:9` com.apple.security.cs.allow-dyld-environment-variables — `<key>com.apple.security.cs.allow-dyld-environment-variables</key>`",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "App.entitlements:9 allow-dyld-environment-variables true; used by tauri.conf.json:32 for shipped app",
   "round": 10
  },
  "livebook-dev/livebook|Container runs as root|Dockerfile:76": {
@@ -12043,8 +12043,8 @@
   "check": "Container runs as root",
   "severity": "Medium",
   "location": "`Dockerfile:76` no USER after base-${VARIANT} — `FROM base-${VARIANT}`",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "Dockerfile:76-127 final stage FROM hexpm-style BASE_IMAGE, no USER before CMD /app/bin/server",
   "round": 10
  },
  "livebook-dev/livebook|Container runs as root|iframe/Dockerfile:26": {
@@ -12052,8 +12052,8 @@
   "check": "Container runs as root",
   "severity": "Medium",
   "location": "`iframe/Dockerfile:26` no USER after alpine:3.15.0 — `FROM alpine:3.15.0`",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "iframe/Dockerfile:26-38 release image deployed via iframe/fly.toml, no USER before CMD",
   "round": 10
  },
  "livebook-dev/livebook|Container runs as root|lib/livebook/hubs/dockerfile.ex:89": {
@@ -12061,8 +12061,8 @@
   "check": "Container runs as root",
   "severity": "Medium",
   "location": "`lib/livebook/hubs/dockerfile.ex:89` no USER after #{image_registry_url}:#{base_image.tag} — `FROM #{image_registry_url}:#{base_image.tag}`",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "dockerfile.ex:89 generated deploy Dockerfile FROM ghcr.io/livebook-dev/livebook (root, Dockerfile:76-127) adds no USER",
   "round": 10
  },
  "livebook-dev/livebook|File or program operations inside loops in N place|assets/vite.config.js:61": {
@@ -12070,8 +12070,8 @@
   "check": "File or program operations inside loops in N place",
   "severity": "Low",
   "location": "`assets/vite.config.js:61` emitDir — `source: await fs.readFile(srcPath),`",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "assets/vite.config.js:52-61 fs.readFile for each directory entry, count set by data",
   "round": 10
  },
  "livebook-dev/livebook|N error silently swallowed|assets/js/hooks/image_input.js:202": {
@@ -12079,8 +12079,8 @@
   "check": "N error silently swallowed",
   "severity": "Medium",
   "location": "`assets/js/hooks/image_input.js:202` .catch(() => {});",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "image_input.js:202 getUserMedia rejection discarded by empty .catch, no log or UI",
   "round": 10
  },
  "livebook-dev/livebook|Raw HTML injected into pages|assets/js/hooks/highlight.js:43": {
@@ -12088,8 +12088,8 @@
   "check": "Raw HTML injected into pages",
   "severity": "Low",
   "location": "`assets/js/hooks/highlight.js:43` this.targetEl.innerHTML = html;  (no endpoint reaches it)",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "cell_editor/live_editor/highlight.js:16,33 escapeHtml() on all code text before building html",
   "round": 10
  },
  "livebook-dev/livebook|Secrets baked into a container image|lib/livebook/hubs/dockerfile.ex:122": {
@@ -12097,8 +12097,8 @@
   "check": "Secrets baked into a container image",
   "severity": "High",
   "location": "`lib/livebook/hubs/dockerfile.ex:122` ENV LIVEBOOK_SECRET_KEY_BASE=\"#{se…}\"",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "dockerfile.ex:114,122 writes derived secret_key_base (and cookie) as ENV in the generated Dockerfile",
   "round": 10
  },
  "livebook-dev/livebook|Secrets baked into a container image|lib/livebook/hubs/dockerfile.ex:131": {
@@ -12106,8 +12106,8 @@
   "check": "Secrets baked into a container image",
   "severity": "High",
   "location": "`lib/livebook/hubs/dockerfile.ex:131` ENV LIVEBOOK_SECRET_KEY_BASE=\"#{se…}\"",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "dockerfile.ex:114,131 writes derived secret_key_base (and cookie) as ENV in the generated Dockerfile",
   "round": 10
  },
  "livebook-dev/livebook|Secrets baked into a container image|lib/livebook/hubs/dockerfile.ex:231": {
@@ -12115,8 +12115,8 @@
   "check": "Secrets baked into a container image",
   "severity": "High",
   "location": "`lib/livebook/hubs/dockerfile.ex:231` ENV LIVEBOOK_TEAMS_SECRETS=\"#{en…, — `ENV LIVEBOOK_TEAMS_SECRETS=\"#{en…, hub)}\"`",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "dockerfile.ex:231 bakes hub secrets encrypted with teams_key (300-305), and the teams_key itself is baked at 221-224, so they're recoverable from the image",
   "round": 10
  },
  "lldap/lldap|Unused code (N function)|server/src/auth_service.rs:528": {
@@ -13644,8 +13644,8 @@
   "check": "Any website may call this API (CORS *)",
   "severity": "Medium",
   "location": "`www/apps/cloud/utils/public-api.ts:6` \"Access-Control-Allow-Origin\": \"*\",",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "www/apps/cloud/utils/public-api.ts:6 ACAO * used by deployed app/api/changelog routes",
   "round": 10
  },
  "medusajs/medusa|Array searches inside loops over loaded data (N)|www/utils/packages/docs-generator/src/classes/kinds/oas.ts:2657": {
@@ -13653,8 +13653,8 @@
   "check": "Array searches inside loops over loaded data (N)",
   "severity": "Low",
   "location": "`www/utils/packages/docs-generator/src/classes/kinds/oas.ts:2657` OasKindGenerator.updateSchema — `const newPropertySchemaKey = Obje…`",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "oas.ts:2655-2659 Object.keys(newSchema.properties).find inside forEach over old properties; data-sized, could be key lookup",
   "round": 10
  },
  "medusajs/medusa|Array searches inside loops over loaded data (N)|www/utils/packages/docs-generator/src/classes/kinds/oas.ts:2996": {
@@ -13662,8 +13662,8 @@
   "check": "Array searches inside loops over loaded data (N)",
   "severity": "Low",
   "location": "`www/utils/packages/docs-generator/src/classes/kinds/oas.ts:2996` OasKindGenerator.writeNewTags — `const existingTag = areaYaml.tags!.find((baseTag) => baseTag.name === tag)`",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "oas.ts:2995-2996 areaYaml.tags.find inside forEach over this.tags from parsed YAML",
   "round": 10
  },
  "medusajs/medusa|Array searches inside loops over loaded data (N)|www/utils/packages/typedoc-plugin-custom/src/events-resolver.ts:64": {
@@ -13671,8 +13671,8 @@
   "check": "Array searches inside loops over loaded data (N)",
   "severity": "Low",
   "location": "`www/utils/packages/typedoc-plugin-custom/src/events-resolver.ts:64` EventsResolver.resolveEvents — `const relatedEvents = this.events.filter(`",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "events-resolver.ts:53-64 this.events.filter inside loop over all variable reflections",
   "round": 10
  },
  "medusajs/medusa|Copied logic in N group (~N lines)|packages/admin/dashboard/src/components/data-grid/hooks/use-data-grid-column-visibility.tsx:26": {
@@ -13680,8 +13680,8 @@
   "check": "Copied logic in N group (~N lines)",
   "severity": "Medium",
   "location": "Merge 2 copies of useDataGridColumnVisibility.handleToggleColumn (identical, ~10 lines): `packages/admin/dashboard/src/components/data-grid/hooks/use-data-grid-column-visibility.tsx:26`, `packages/plugins/loyalty/src/admin/components/data-grid/hooks/use-data-grid-column-visibility.tsx:27`",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "dashboard and loyalty plugin data-grid hooks have identical handleToggleColumn (lines 26-37 / 27-38); forked copy of the same component",
   "round": 10
  },
  "medusajs/medusa|Import loops (N)|packages/modules/product/src/models/index.ts": {
@@ -13689,8 +13689,8 @@
   "check": "Import loops (N)",
   "severity": "High",
   "location": "packages/modules/product/src/models/index.ts → packages/modules/product/src/models/product-option.ts → packages/modules/product/src/models/index.ts (13 files in the loop)",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "product-option.ts:2 imports { Product } from ./index (value, used line 30) and index.ts:5 re-exports ./product-option",
   "round": 10
  },
  "medusajs/medusa|Import loops (N)|www/packages/docs-ui/src/components/Modal/Header/index.tsx": {
@@ -13698,8 +13698,8 @@
   "check": "Import loops (N)",
   "severity": "High",
   "location": "www/packages/docs-ui/src/components/Modal/Header/index.tsx → www/packages/docs-ui/src/providers/Modal/index.tsx → www/packages/docs-ui/src/components/Modal/index.tsx → www/packages/docs-ui/src/components/Modal/Header/index.tsx",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "Header/index.tsx:3 imports useModal from providers/Modal, providers/Modal/index.tsx:5 imports Modal, components/Modal/index.tsx:6 imports ModalHeader; all value imports",
   "round": 10
  },
  "medusajs/medusa|Import loops (N)|www/utils/packages/typedoc-plugin-medusa-theme/src/render-utils.ts": {
@@ -13707,8 +13707,8 @@
   "check": "Import loops (N)",
   "severity": "High",
   "location": "www/utils/packages/typedoc-plugin-medusa-theme/src/render-utils.ts → www/utils/packages/typedoc-plugin-medusa-theme/src/resources/helpers/parameter-component.ts → www/utils/packages/typedoc-plugin-medusa-theme/src/utils/reflection-formatter.ts → www/utils/packages/typedoc-plugin-medusa-theme/src/theme.ts → www/utils/packages/typedoc-plugin-medusa-theme/src/render-utils.ts (26 files in the loop)",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "render-utils.ts:42 -> parameter-component.ts:5 -> reflection-formatter.ts:20 (MarkdownTheme used at runtime :90) -> theme.ts:15-21 -> render-utils; all value imports",
   "round": 10
  },
  "medusajs/medusa|N error silently swallowed|packages/core/utils/src/modules-sdk/loaders/load-models.ts:14": {
@@ -13716,8 +13716,8 @@
   "check": "N error silently swallowed",
   "severity": "High",
   "location": "`packages/core/utils/src/modules-sdk/loaders/load-models.ts:14` } catch (e) {}",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "load-models.ts:14 empty catch around readdirSync discards every error (not just ENOENT)",
   "round": 10
  },
  "medusajs/medusa|SQL assembled from strings|packages/modules/providers/search-postgres/src/services/postgres-search.ts:268": {
@@ -13725,8 +13725,8 @@
   "check": "SQL assembled from strings",
   "severity": "Low",
   "location": "`packages/modules/providers/search-postgres/src/services/postgres-search.ts:268` await manager.execute(`  (interpolates: table, col, planned.dimensions)  (no endpoint reaches it)",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "utils/plan.ts:355-360,406-411 table and col sanitized to [a-z0-9_]; dimensions is a validated positive number (plan.ts:145)",
   "round": 10
  },
  "medusajs/medusa|SQL assembled from strings|packages/modules/providers/search-postgres/src/services/postgres-search.ts:295": {
@@ -13734,8 +13734,8 @@
   "check": "SQL assembled from strings",
   "severity": "Low",
   "location": "`packages/modules/providers/search-postgres/src/services/postgres-search.ts:295` await manager.execute(`  (interpolates: table, col, table, col)  (no endpoint reaches it)",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "utils/plan.ts:355-360,406-411 table and col sanitized to [a-z0-9_]; opClass from vectorOpClass fixed list",
   "round": 10
  },
  "medusajs/medusa|Shell commands built at runtime|www/apps/ui/scripts/prepare.mjs:61": {
@@ -13743,8 +13743,8 @@
   "check": "Shell commands built at runtime",
   "severity": "Medium",
   "location": "`www/apps/ui/scripts/prepare.mjs:61` execSync(`npx eslint ${newPath} --fix`)  (no endpoint reaches it) *(script)*",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "prepare.mjs:50 newPath = path.resolve(\"config\",\"colors.ts\"), built only from constants",
   "round": 10
  },
  "medusajs/medusa|TLS certificate checks turned off|packages/core/utils/src/modules-sdk/load-module-database-config.ts:28": {
@@ -13752,8 +13752,8 @@
   "check": "TLS certificate checks turned off",
   "severity": "High",
   "location": "`packages/core/utils/src/modules-sdk/load-module-database-config.ts:28` rejectUnauthorized: false,",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "load-module-database-config.ts:33-38,81 default driver options for any non-local DB URL turn off cert verification, no opt-in needed",
   "round": 10
  },
  "medusajs/medusa|Unused code (N function)|packages/admin/dashboard/src/hooks/api/price-preferences.tsx:20": {
@@ -13761,8 +13761,8 @@
   "check": "Unused code (N function)",
   "severity": "Low",
   "location": "`packages/admin/dashboard/src/hooks/api/price-preferences.tsx:20` usePricePreference — `export const usePricePreference = (`",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "price-preferences.tsx:20 usePricePreference is never used, and exports/hooks.ts:60-63 publicly exports only usePricePreferences",
   "round": 10
  },
  "medusajs/medusa|Unused code (N function)|packages/admin/dashboard/src/routes/workflow-executions/utils.ts:59": {
@@ -13770,8 +13770,8 @@
   "check": "Unused code (N function)",
   "severity": "Low",
   "location": "`packages/admin/dashboard/src/routes/workflow-executions/utils.ts:59` getStepStateColor — `export const getStepStateColor = (state: TransactionStepState) => {`",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "workflow-executions/utils.ts:59 getStepStateColor has no reference anywhere and isn't in src/exports",
   "round": 10
  },
  "medusajs/medusa|Unused code (N function)|www/utils/packages/typedoc-plugin-medusa-theme/src/utils/workflow-utils.ts:7": {
@@ -13779,8 +13779,8 @@
   "check": "Unused code (N function)",
   "severity": "Low",
   "location": "`www/utils/packages/typedoc-plugin-medusa-theme/src/utils/workflow-utils.ts:7` getWorkflowReflectionFromNamespace — `export function getWorkflowReflectionFromNamespace(`",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "workflow-utils.ts:7 this private plugin never calls the function; only getPackageNameForWorkflowReflection is imported",
   "round": 10
  },
  "meilisearch/meilisearch|Container runs as root|Dockerfile:21": {
@@ -17159,8 +17159,8 @@
   "check": "Any website may call this API (CORS *)",
   "severity": "Medium",
   "location": "`packages/payload/src/utilities/headersWithCors.ts:41` headers.set('Access-Control-Allow-Origin', '*')",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "headersWithCors.ts:40 '*' only set when the user's config sets cors === '*' (opt-in), else origin list",
   "round": 10
  },
  "payloadcms/payload|Any website may call this API (CORS *)|packages/plugin-mcp/src/endpoint/oauthServer.ts:137": {
@@ -17168,8 +17168,8 @@
   "check": "Any website may call this API (CORS *)",
   "severity": "Medium",
   "location": "`packages/plugin-mcp/src/endpoint/oauthServer.ts:137` { headers: { 'Access-Control-Allow-Origin': '*', 'Cache-Control': 'no-store' } },",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "plugin-mcp oauthServer.ts:137 OpenID discovery response always sends ACAO *",
   "round": 10
  },
  "payloadcms/payload|Array searches inside loops over loaded data (N)|packages/translations/verifyDateFNSLocales.js:29": {
@@ -17177,8 +17177,8 @@
   "check": "Array searches inside loops over loaded data (N)",
   "severity": "Low",
   "location": "`packages/translations/verifyDateFNSLocales.js:29` verifyDateFNSLocales — `(bundledModule, index) => bundledModules.indexOf(bundledModule) !== index,`",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "verifyDateFNSLocales.js:28-29 bundledModules.indexOf inside filter over bundledModules: quadratic over metafile data",
   "round": 10
  },
  "payloadcms/payload|Array searches inside loops over loaded data (N)|packages/ui/src/fields/Relationship/Input.tsx:242": {
@@ -17186,8 +17186,8 @@
   "check": "Array searches inside loops over loaded data (N)",
   "severity": "Low",
   "location": "`packages/ui/src/fields/Relationship/Input.tsx:242` RelationshipInput.updateResults.task — `setLastFullyLoadedRelation(relations.indexOf(relation))`",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "Input.tsx:208 relations = field config relationTo (small fixed list), not loaded data",
   "round": 10
  },
  "payloadcms/payload|Array searches inside loops over loaded data (N)|packages/ui/src/fields/Relationship/Input.tsx:322": {
@@ -17195,8 +17195,8 @@
   "check": "Array searches inside loops over loaded data (N)",
   "severity": "Low",
   "location": "`packages/ui/src/fields/Relationship/Input.tsx:322` RelationshipInput.updateResults.task — `setLastFullyLoadedRelation(relations.indexOf(relation))`",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "Input.tsx:208 relations = field config relationTo (small fixed list), not loaded data",
   "round": 10
  },
  "payloadcms/payload|Dynamic code execution (eval / exec / pickle / unsafe YAML)|packages/payload/src/utilities/dynamicImport.ts:27": {
@@ -17204,8 +17204,8 @@
   "check": "Dynamic code execution (eval / exec / pickle / unsafe YAML)",
   "severity": "Medium",
   "location": "`packages/payload/src/utilities/dynamicImport.ts:27` return await eval(`import('${importPath}')`)  (no endpoint reaches it)",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "packages/payload/src/utilities/dynamicImport.ts:27 eval(`import('${importPath}')`) with a non-constant path parameter",
   "round": 10
  },
  "payloadcms/payload|File or program operations inside loops in N place|packages/payload/src/utilities/dependencies/dependencyChecker.ts:43": {
@@ -17213,8 +17213,8 @@
   "check": "File or program operations inside loops in N place",
   "severity": "Low",
   "location": "`packages/payload/src/utilities/dependencies/dependencyChecker.ts:43` checkDependencies — `const resolvedDependencies = await getDependencies(dirname, dependencyGroup.dependencies)`",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "Loop runs once: both callers pass a single dependencyGroup (payload/src/checkPayloadDependencies.ts:12, richtext-lexical/src/index.ts:38)",
   "round": 10
  },
  "payloadcms/payload|File or program operations inside loops in N place|packages/ui/bundle.js:58": {
@@ -17222,8 +17222,8 @@
   "check": "File or program operations inside loops in N place",
   "severity": "Low",
   "location": "`packages/ui/bundle.js:58` setup — `fs.writeFileSync(filePath, contents, 'utf8')`",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "esbuild onEnd iterates result.outputFiles (count set by build output) and writes each with fs.writeFileSync (packages/ui/bundle.js:41-58)",
   "round": 10
  },
  "payloadcms/payload|Import loops (N)|packages/payload/src/queues/config/collection.ts": {
@@ -17231,8 +17231,8 @@
   "check": "Import loops (N)",
   "severity": "High",
   "location": "packages/payload/src/queues/config/collection.ts → packages/payload/src/queues/endpoints/run.ts → packages/payload/src/queues/operations/runJobs/index.ts → packages/payload/src/queues/config/collection.ts (10 files in the loop)",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "collection.ts:7 imports runJobsEndpoint, run.ts:6 imports runJobs, runJobs/index.ts:12 imports jobsCollectionSlug from config/collection.js; all value imports",
   "round": 10
  },
  "payloadcms/payload|Import loops (N)|packages/payload/src/uploads/endpoints/getFile.ts": {
@@ -17240,8 +17240,8 @@
   "check": "Import loops (N)",
   "severity": "High",
   "location": "packages/payload/src/uploads/endpoints/getFile.ts → packages/payload/src/uploads/transformers/handleDynamicFileRequest.ts → packages/payload/src/uploads/endpoints/getFile.ts (3 files in the loop)",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "getFile.ts:24 imports handleDynamicFileRequest; handleDynamicFileRequest.ts:16 imports retrieveFileResponse from ../endpoints/getFile.js; both value imports",
   "round": 10
  },
  "payloadcms/payload|Import loops (N)|templates/with-vercel-website/src/blocks/Banner/Component.tsx": {
@@ -17249,8 +17249,8 @@
   "check": "Import loops (N)",
   "severity": "High",
   "location": "templates/with-vercel-website/src/blocks/Banner/Component.tsx → templates/with-vercel-website/src/components/RichText/index.tsx → templates/with-vercel-website/src/blocks/Banner/Component.tsx (4 files in the loop)",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "Banner/Component.tsx:5 imports RichText; components/RichText/index.tsx:21 imports BannerBlock; both value imports",
   "round": 10
  },
  "payloadcms/payload|N error silently swallowed|templates/ecommerce/src/app/(app)/(account)/orders/page.tsx:38": {
@@ -17258,8 +17258,8 @@
   "check": "N error silently swallowed",
   "severity": "Medium",
   "location": "`templates/ecommerce/src/app/(app)/(account)/orders/page.tsx:38` } catch (error) {}",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "orders/page.tsx:38 empty catch around payload.find; failure shown as 'no orders'",
   "round": 10
  },
  "payloadcms/payload|Network calls without a timeout|packages/plugin-search/src/Search/ui/ReindexButton/index.client.tsx:50": {
@@ -17267,8 +17267,8 @@
   "check": "Network calls without a timeout",
   "severity": "Medium",
   "location": "`packages/plugin-search/src/Search/ui/ReindexButton/index.client.tsx:50` const res = await fetch(",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "ReindexButton/index.client.tsx:50 fetch POST with no signal",
   "round": 10
  },
  "payloadcms/payload|Network calls without a timeout|packages/storage-vercel-blob/src/getFile.ts:110": {
@@ -17276,8 +17276,8 @@
   "check": "Network calls without a timeout",
   "severity": "Medium",
   "location": "`packages/storage-vercel-blob/src/getFile.ts:110` const response = await fetch(`${fileUrl}?${uploadedAtString}`, {",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "getFile.ts:110 server-side fetch of the blob URL with no signal/timeout",
   "round": 10
  },
  "payloadcms/payload|Network calls without a timeout|packages/ui/src/elements/Table/DefaultCell/fields/Hierarchy/index.tsx:185": {
@@ -17285,8 +17285,8 @@
   "check": "Network calls without a timeout",
   "severity": "Medium",
   "location": "`packages/ui/src/elements/Table/DefaultCell/fields/Hierarchy/index.tsx:185` const response = await fetch(",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "Hierarchy/index.tsx:185 fetch PATCH with no signal",
   "round": 10
  },
  "payloadcms/payload|Queries or requests inside loops (N) in N place|packages/drizzle/src/updateMany.ts:90": {
@@ -17294,8 +17294,8 @@
   "check": "Queries or requests inside loops (N) in N place",
   "severity": "Medium",
   "location": "`packages/drizzle/src/updateMany.ts:90` updateMany: updateMany calls upsertRow() inside a loop (line 90), and that reaches db.select() — `const result = await upsertRow({`",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "updateMany.ts:88-90 calls upsertRow (DB writes/selects) per id; TODO at line 88 admits it",
   "round": 10
  },
  "payloadcms/payload|Raw HTML injected into pages|packages/richtext-lexical/src/field/Diff/converters/listitem/index.tsx:35": {
@@ -17303,8 +17303,8 @@
   "check": "Raw HTML injected into pages",
   "severity": "Low",
   "location": "`packages/richtext-lexical/src/field/Diff/converters/listitem/index.tsx:35` <div dangerouslySetInnerHTML={{ __html: children }} />  (no endpoint reaches it)",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "children is lexical->HTML converter output; text converter escapes via escapeHTML (features/converters/lexicalToHtml/async/converters/text.ts)",
   "round": 10
  },
  "payloadcms/payload|Request data reaches dangerous calls (N proven flow)|packages/payload/src/cli/commands/generateImportMap/utilities/resolveImportMapFilePath.ts:59": {
@@ -17312,8 +17312,8 @@
   "check": "Request data reaches dangerous calls (N proven flow)",
   "severity": "High",
   "location": "`packages/payload/src/cli/commands/generateImportMap/utilities/resolveImportMapFilePath.ts:59` resolveImportMapFilePath: req.headers → handleEndpoints → routeError() → getPayload() → reload() → generateImportMap() → resolveImportMapFilePath() → fs.writeFile() — `await fs.writeFile(importMapFile, '', { flag: 'wx' })`",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "generateImportMap.ts:76 importMapFile comes from config.admin.importMap.importMapFile, not request headers",
   "round": 10
  },
  "payloadcms/payload|Request data reaches dangerous calls (N proven flow)|packages/payload/src/uploads/stagedUpload.ts:76": {
@@ -17321,8 +17321,8 @@
   "check": "Request data reaches dangerous calls (N proven flow)",
   "severity": "High",
   "location": "`packages/payload/src/uploads/stagedUpload.ts:76` uploadStagedFile: req.payload.collections[collectionSlug]?.config.upload → uploadStagedFile → fs.open() — `const file = await fs.open(temporaryPath, 'wx')`",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "stagedUpload.ts:242-265 upload id is a jwtVerify-signed token checked against /^[\\da-f-]{36}$/; directory from collection config (212-223)",
   "round": 10
  },
  "payloadcms/payload|Request data reaches dangerous calls (N proven flow)|packages/payload/src/uploads/validateISOBaseMediaFile.ts:96": {
@@ -17330,8 +17330,8 @@
   "check": "Request data reaches dangerous calls (N proven flow)",
   "severity": "High",
   "location": "`packages/payload/src/uploads/validateISOBaseMediaFile.ts:96` validateISOBaseMediaFile: req.payload.collections[collectionSlug]?.config.upload → uploadStagedFile → checkFileRestrictions() → validateISOBaseMediaFile() → fs.open() — `fileHandle = await fs.open(filePath, 'r')`",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "path built from verified signed upload id and config dir (stagedUpload.ts:212-265), not request data",
   "round": 10
  },
  "payloadcms/payload|SQL assembled from strings|packages/db-sqlite/src/predefinedMigrations/migrateLocalizeStatus.ts:90": {
@@ -17339,8 +17339,8 @@
   "check": "SQL assembled from strings",
   "severity": "Low",
   "location": "`packages/db-sqlite/src/predefinedMigrations/migrateLocalizeStatus.ts:90` await db.run(sql.raw(`ALTER TABLE \"${versionsTable}\" DROP COLUMN snapshot`))  (interpolates: versionsTable)  (no endpoint reaches it)",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "migrateLocalizeStatus.ts:62 versionsTable = toSnakeCase(global.slug) from config, interpolated into sql.raw",
   "round": 10
  },
  "payloadcms/payload|SQL assembled from strings|packages/drizzle/src/sqlite/predefinedMigrations/localize-status/migrateMainCollection.ts:27": {
@@ -17348,8 +17348,8 @@
   "check": "SQL assembled from strings",
   "severity": "Low",
   "location": "`packages/drizzle/src/sqlite/predefinedMigrations/localize-status/migrateMainCollection.ts:27` const documents: any[] = await db.all(sql.raw(`SELECT DISTINCT id FROM \"${mainTable}\"`))  (interpolates: mainTable)  (no endpoint reaches it)",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "migrateMainCollection.ts:22 mainTable = toSnakeCase(collectionSlug), non-constant, in sql.raw",
   "round": 10
  },
  "payloadcms/payload|SQL assembled from strings|packages/drizzle/src/sqlite/predefinedMigrations/localize-status/migrateMainGlobal.ts:27": {
@@ -17357,8 +17357,8 @@
   "check": "SQL assembled from strings",
   "severity": "Low",
   "location": "`packages/drizzle/src/sqlite/predefinedMigrations/localize-status/migrateMainGlobal.ts:27` const globalDoc: any = await db.get(sql.raw(`SELECT id FROM \"${globalTable}\" LIMIT 1`))  (interpolates: globalTable)  (no endpoint reaches it)",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "migrateMainGlobal.ts:22 globalTable = toSnakeCase(globalSlug), non-constant, in sql.raw",
   "round": 10
  },
  "payloadcms/payload|Tokens or passwords in unencrypted storage|packages/plugin-ecommerce/src/react/provider/index.tsx:253": {
@@ -17366,8 +17366,8 @@
   "check": "Tokens or passwords in unencrypted storage",
   "severity": "Medium",
   "location": "`packages/plugin-ecommerce/src/react/provider/index.tsx:253` localStorage.setItem(`${localStorageConfig.key}_secret`, cartSecret)",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "plugin-ecommerce provider/index.tsx:127,253 the guest-cart access secret is written to localStorage",
   "round": 10
  },
  "phoenixframework/phoenix|Copied logic in N group (~N lines)|assets/js/phoenix/socket.js:686": {
@@ -17383,8 +17383,8 @@
   "check": "Container runs as root",
   "severity": "Medium",
   "location": "`docker/develop/jammy-slim/Dockerfile:2` no USER after ubuntu:jammy — `FROM ubuntu:jammy`",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "develop:jammy-slim is the runtime base of docker/photoprism/jammy/Dockerfile:23 (no USER); entrypoint.sh:116 drops uid only if PHOTOPRISM_UID set",
   "round": 10
  },
  "photoprism/photoprism|Container runs as root|docker/develop/plucky/Dockerfile:2": {
@@ -17392,8 +17392,8 @@
   "check": "Container runs as root",
   "severity": "Medium",
   "location": "`docker/develop/plucky/Dockerfile:2` no USER after ubuntu:plucky — `FROM ubuntu:plucky`",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "docker/develop/plucky is the build/dev image (CMD tail -f /dev/null, line 150), used as build stage",
   "round": 10
  },
  "photoprism/photoprism|Container runs as root|docker/develop/resolute/Dockerfile:2": {
@@ -17401,8 +17401,8 @@
   "check": "Container runs as root",
   "severity": "Medium",
   "location": "`docker/develop/resolute/Dockerfile:2` no USER after ubuntu:resolute — `FROM ubuntu:resolute`",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "docker/develop/resolute is the build/dev image (CMD tail -f /dev/null, line 156)",
   "round": 10
  },
  "photoprism/photoprism|Credentials committed in source|internal/entity/auth_session_fixtures.go:173": {
@@ -17410,8 +17410,8 @@
   "check": "Credentials committed in source",
   "severity": "Critical",
   "location": "`internal/entity/auth_session_fixtures.go:173` authToken:    \"4ebe…\",",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "internal/entity/auth_session_fixtures.go: test fixture session token",
   "round": 10
  },
  "photoprism/photoprism|Credentials committed in source|internal/entity/auth_session_fixtures.go:219": {
@@ -17419,8 +17419,8 @@
   "check": "Credentials committed in source",
   "severity": "Critical",
   "location": "`internal/entity/auth_session_fixtures.go:219` authToken:    \"9d8b…\",",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "internal/entity/auth_session_fixtures.go: test fixture session token",
   "round": 10
  },
  "photoprism/photoprism|Credentials committed in source|internal/entity/auth_session_fixtures.go:293": {
@@ -17428,8 +17428,8 @@
   "check": "Credentials committed in source",
   "severity": "Critical",
   "location": "`internal/entity/auth_session_fixtures.go:293` authToken:    \"8e15…\",",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "internal/entity/auth_session_fixtures.go:292-293 is a test fixture session token ('access_token_full_access'), a test value",
   "round": 10
  },
  "photoprism/photoprism|Credentials in configuration files|compose.nvidia.yaml:74": {
@@ -17437,8 +17437,8 @@
   "check": "Credentials in configuration files",
   "severity": "Critical",
   "location": "`compose.nvidia.yaml:74` PHOTOPRISM_OIDC_SECRET = ******** — `PHOTOPRISM_OIDC_SECRET: \"9d83…\"`",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "compose.nvidia.yaml:70-74 OIDC secret 'pre-configured for local tests' against keycloak.localssl.dev: test value",
   "round": 10
  },
  "photoprism/photoprism|Credentials in configuration files|compose.yaml:78": {
@@ -17446,8 +17446,8 @@
   "check": "Credentials in configuration files",
   "severity": "Critical",
   "location": "`compose.yaml:78` PHOTOPRISM_OIDC_SECRET = ******** — `PHOTOPRISM_OIDC_SECRET: \"9d83…\"`",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "compose.yaml:72-78 OIDC secret 'pre-configured for local tests', seeded dev client: test value",
   "round": 10
  },
  "photoprism/photoprism|Credentials in configuration files|prometheus.yml:9": {
@@ -17455,8 +17455,8 @@
   "check": "Credentials in configuration files",
   "severity": "Critical",
   "location": "`prometheus.yml:9` client_secret = ******** — `client_secret: \"xcCb…\"`",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "prometheus.yml:9 dev client secret matching compose.yaml:513 local dev setup comment (photoprism client add ...): dev/test value",
   "round": 10
  },
  "photoprism/photoprism|Downloads piped straight into a shell|Makefile:607": {
@@ -17464,8 +17464,8 @@
   "check": "Downloads piped straight into a shell",
   "severity": "Medium",
   "location": "`Makefile:607` curl -fsSL https://claude.ai/install.sh | bash; \\",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "Makefile:607 curl -fsSL https://claude.ai/install.sh | bash",
   "round": 10
  },
  "photoprism/photoprism|Module-level mutable state (N place)|frontend/scripts/precompress.js:96": {
@@ -17473,8 +17473,8 @@
   "check": "Module-level mutable state (N place)",
   "severity": "Medium",
   "location": "`frontend/scripts/precompress.js:96` let skippedRatio = 0; *(script)*",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "precompress.js is a standalone build script run directly (top-level walk(targetDir) at :101); counters are its main body's locals, never imported",
   "round": 10
  },
  "photoprism/photoprism|Module-level mutable state (N place)|frontend/src/common/pdf.js:35": {
@@ -17482,8 +17482,8 @@
   "check": "Module-level mutable state (N place)",
   "severity": "Medium",
   "location": "`frontend/src/common/pdf.js:35` let pdfWorker = null;",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "pdfWorker reassigned in getter (pdf.js:69,72)",
   "round": 10
  },
  "photoprism/photoprism|Passwords written into docker-compose|compose.intel.yaml:71": {
@@ -17491,8 +17491,8 @@
   "check": "Passwords written into docker-compose",
   "severity": "Medium",
   "location": "`compose.intel.yaml:71` PHOTOPRISM_OIDC_SECRET: ******** — `PHOTOPRISM_OIDC_SECRET: \"9d83…\"`",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "compose.intel.yaml:67-71 OIDC secret 'pre-configured for local tests' against keycloak.localssl.dev in the develop-image dev compose",
   "round": 10
  },
  "photoprism/photoprism|Passwords written into docker-compose|compose.nvidia.yaml:74": {
@@ -17500,8 +17500,8 @@
   "check": "Passwords written into docker-compose",
   "severity": "Medium",
   "location": "`compose.nvidia.yaml:74` PHOTOPRISM_OIDC_SECRET: ******** — `PHOTOPRISM_OIDC_SECRET: \"9d83…\"`",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "compose.nvidia.yaml:70-74 test OIDC secret for local keycloak in the dev compose (image photoprism:develop)",
   "round": 10
  },
  "photoprism/photoprism|Passwords written into docker-compose|compose.yaml:78": {
@@ -17509,8 +17509,8 @@
   "check": "Passwords written into docker-compose",
   "severity": "Medium",
   "location": "`compose.yaml:78` PHOTOPRISM_OIDC_SECRET: ******** — `PHOTOPRISM_OIDC_SECRET: \"9d83…\"`",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "compose.yaml:1 'FOR TEST AND DEVELOPMENT ONLY'; :72-78 secret of the seeded local test client",
   "round": 10
  },
  "photoprism/photoprism|Privileged containers or the host's network (docker-compose)|compose.intel.yaml:16": {
@@ -17518,8 +17518,8 @@
   "check": "Privileged containers or the host's network (docker-compose)",
   "severity": "Medium",
   "location": "`compose.intel.yaml:16` privileged: true",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "compose.intel.yaml:10 photoprism:develop build & test environment, not a deploy compose",
   "round": 10
  },
  "photoprism/photoprism|Privileged containers or the host's network (docker-compose)|compose.nvidia.yaml:17": {
@@ -17527,8 +17527,8 @@
   "check": "Privileged containers or the host's network (docker-compose)",
   "severity": "Medium",
   "location": "`compose.nvidia.yaml:17` privileged: true",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "compose.nvidia.yaml:10 photoprism:develop build & test environment, not a deploy compose",
   "round": 10
  },
  "photoprism/photoprism|Privileged containers or the host's network (docker-compose)|setup/podman/docker-compose.yml:52": {
@@ -17536,8 +17536,8 @@
   "check": "Privileged containers or the host's network (docker-compose)",
   "severity": "Medium",
   "location": "`setup/podman/docker-compose.yml:52` privileged: true",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "setup/podman/docker-compose.yml:52 sets privileged: true in the deploy template users download (user: line 50 commented out)",
   "round": 10
  },
  "photoprism/photoprism|SQL assembled from strings|internal/entity/db_mysql.go:234": {
@@ -17545,8 +17545,8 @@
   "check": "SQL assembled from strings",
   "severity": "High",
   "location": "`internal/entity/db_mysql.go:234` return m.DB.Exec(\"ALTER TABLE ? ALTER COLUMN ? SET DEFAULT \"+field.DefaultValue, table, column).Error  (no endpoint reaches it)",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "db_mysql.go:224-234 field.DefaultValue comes from the entity structs' gorm default tags (code constants)",
   "round": 10
  },
  "photoprism/photoprism|SQL assembled from strings|internal/entity/entity_tables.go:147": {
@@ -17554,8 +17554,8 @@
   "check": "SQL assembled from strings",
   "severity": "High",
   "location": "`internal/entity/entity_tables.go:147` return db.Exec(fmt.Sprintf(\"DELETE FROM %s WHERE 1\", name)).Error  ← reached from `GET /users/:uid/grants → Time → Tables.Truncate → truncateTable`",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "entity_tables.go:111 name iterates keys of the fixed Tables entity map",
   "round": 10
  },
  "photoprism/photoprism|Writes inside loops in N place|internal/photoprism/batch/save.go:124": {
@@ -17563,8 +17563,8 @@
   "check": "Writes inside loops in N place",
   "severity": "Low",
   "location": "`internal/photoprism/batch/save.go:124` PreparePhotoSaveRequests — `if errs := ApplyLabels(fullPhoto, values.Labels); errs != nil {`",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "batch/save.go:124 ApplyLabels runs per photo and writes (apply_labels.go FirstOrCreatePhotoLabel/SaveLabels)",
   "round": 10
  },
  "photoprism/photoprism|Writes inside loops in N place|internal/photoprism/convert_worker.go:75": {
@@ -17572,8 +17572,8 @@
   "check": "Writes inside loops in N place",
   "severity": "Low",
   "location": "`internal/photoprism/convert_worker.go:75` ConvertWorker — `if _, err := job.convert.ToAvc(f, job.convert.conf.FFmpegEncoder(), false, job.force); err != nil {`",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "convert_worker.go:75 a worker transcodes one file per job; that can't be grouped",
   "round": 10
  },
  "photoprism/photoprism|Writes inside loops in N place|internal/photoprism/import_worker.go:106": {
@@ -17581,8 +17581,8 @@
   "check": "Writes inside loops in N place",
   "severity": "Low",
   "location": "`internal/photoprism/import_worker.go:106` storedFilesOf — `if result := storedFileAt(f, file.FileRoot, name); result.match == storedSame || result.match == storedMaybeSame {`",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "import_worker.go:106 storedFileAt (import.go:558,572) does a DB lookup and os.Stat for every sidecar x stored file",
   "round": 10
  },
  "photoprism/photoprism|`rm -rf` on a variable that may be empty|Makefile:452": {
@@ -17590,8 +17590,8 @@
   "check": "`rm -rf` on a variable that may be empty",
   "severity": "Medium",
   "location": "`Makefile:452` rm -rf $(BUILD_PATH)/assets/*",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "Makefile:38 BUILD_PATH ?= $(shell realpath ./build) is empty if realpath fails or is missing, and the env can override it to empty; :452 then removes /assets/*",
   "round": 10
  },
  "photoprism/photoprism|`rm -rf` on a variable that may be empty|Makefile:454": {
@@ -17599,8 +17599,8 @@
   "check": "`rm -rf` on a variable that may be empty",
   "severity": "Medium",
   "location": "`Makefile:454` rm -rf $(BUILD_PATH)/storage/cache/*",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "Makefile:38,454 same unguarded $(shell realpath) value; empty gives rm -rf /storage/cache/*",
   "round": 10
  },
  "plausible/analytics|Personal data written to logs|lib/workers/accept_traffic_until_notification.ex:100": {
@@ -17685,8 +17685,8 @@
   "check": "App allows unencrypted HTTP",
   "severity": "Medium",
   "location": "`Examples/CaseStudies/SwiftUICaseStudies/Info.plist:27` NSAllowsArbitraryLoads</key>\n\t\t<true/> — `<key>NSAllowsArbitraryLoads</key>`",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "Examples/CaseStudies/SwiftUICaseStudies is a demo case-study app, not a shipping target",
   "round": 10
  },
  "pointfreeco/swift-composable-architecture|Possible retain cycles: closures kept by self that capture self strongly|Sources/ComposableArchitecture/Internal/Deprecations.swift:1922": {
@@ -17694,8 +17694,8 @@
   "check": "Possible retain cycles: closures kept by self that capture self strongly",
   "severity": "Medium",
   "location": "`Sources/ComposableArchitecture/Internal/Deprecations.swift:1922` self.fromDestinationAction = { $0 }",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "Deprecations.swift:1922 closure `{ $0 }` captures nothing",
   "round": 10
  },
  "pointfreeco/swift-composable-architecture|Possible retain cycles: closures kept by self that capture self strongly|Sources/ComposableArchitecture/Internal/Deprecations.swift:987": {
@@ -17703,8 +17703,8 @@
   "check": "Possible retain cycles: closures kept by self that capture self strongly",
   "severity": "Medium",
   "location": "`Sources/ComposableArchitecture/Internal/Deprecations.swift:987` self.content = { viewStore in",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "IfLetStore is a struct (Deprecations.swift:967) and the closure at :987 uses the local `store`, not self",
   "round": 10
  },
  "pointfreeco/swift-composable-architecture|Possible retain cycles: closures kept by self that capture self strongly|Sources/ComposableArchitecture/Sharing/AppStorageKeyPathKey.swift:76": {
@@ -17712,8 +17712,8 @@
   "check": "Possible retain cycles: closures kept by self that capture self strongly",
   "severity": "Medium",
   "location": "`Sources/ComposableArchitecture/Sharing/AppStorageKeyPathKey.swift:76` let observer = self.store.wrappedValue.observe(self.keyPath, options: .new) { _, change in",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "AppStorageKeyPathKey.swift:76-81 KVO closure captures receiveValue/initialValue, not self; observer is returned, not stored on self",
   "round": 10
  },
  "pointfreeco/swift-composable-architecture|`try!` / `as!` that crash on failure (Swift)|Sources/ComposableArchitecture/Internal/Deprecations.swift:440": {
@@ -17721,8 +17721,8 @@
   "check": "`try!` / `as!` that crash on failure (Swift)",
   "severity": "Low",
   "location": "`Sources/ComposableArchitecture/Internal/Deprecations.swift:440` guard let throttleTime = $0.times[id] as! S.SchedulerTimeType? else {",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "Deprecations.swift:440 times[id] is only ever written with this throttle's scheduler.now (:441,450), so the cast matches",
   "round": 10
  },
  "pointfreeco/swift-composable-architecture|`try!` / `as!` that crash on failure (Swift)|Sources/ComposableArchitecture/Internal/Deprecations.swift:446": {
@@ -17730,8 +17730,8 @@
   "check": "`try!` / `as!` that crash on failure (Swift)",
   "severity": "Low",
   "location": "`Sources/ComposableArchitecture/Internal/Deprecations.swift:446` let value = latest ? value : ($0.values[id] as! Action? ?? value)",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "Deprecations.swift:446 values[id] is only ever written with this throttle's Action value (:447)",
   "round": 10
  },
  "pointfreeco/swift-composable-architecture|`try!` / `as!` that crash on failure (Swift)|Sources/ComposableArchitecture/Store.swift:123": {
@@ -17739,8 +17739,8 @@
   "check": "`try!` / `as!` that crash on failure (Swift)",
   "severity": "Low",
   "location": "`Sources/ComposableArchitecture/Store.swift:123` children[scopeID as! ScopeID<State, Action>] = nil",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "Store.swift:123,400 the scopeID passed back is the child's ScopeID<State,Action> created by this same parent store",
   "round": 10
  },
  "pretix/pretix|Credentials committed in source|src/pretix/plugins/paypal2/static/pretixplugins/paypal2/pretix-paypal.js:249": {
@@ -18170,8 +18170,8 @@
   "check": "Any website may call this API (CORS *)",
   "severity": "Medium",
   "location": "`packages/devtools-server/src/serve-api.ts:40` res.header(\"Access-Control-Allow-Origin\", \"*\");",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "packages/devtools-server is the local refine devtools server used only during development",
   "round": 10
  },
  "refinedev/refine|Array searches inside loops over loaded data (N)|packages/cli/src/commands/add/sub-commands/resource/create-resources.ts:117": {
@@ -18179,8 +18179,8 @@
   "check": "Array searches inside loops over loaded data (N)",
   "severity": "Low",
   "location": "`packages/cli/src/commands/add/sub-commands/resource/create-resources.ts:117` createResources — `if (!customActions.includes(action)) {`",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "create-resources.ts:22 defaultActions is a constant 4-item list; loop runs fixed 4 times",
   "round": 10
  },
  "refinedev/refine|Array searches inside loops over loaded data (N)|packages/devtools-ui/src/components/add-package-drawer.tsx:84": {
@@ -18188,8 +18188,8 @@
   "check": "Array searches inside loops over loaded data (N)",
   "severity": "Low",
   "location": "`packages/devtools-ui/src/components/add-package-drawer.tsx:84` AddPackageDrawer — `.filter((pkg) => !installedPackages.includes(pkg.name))`",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "add-package-drawer.tsx:83-84 installedPackages.includes inside filter over fetched packages list",
   "round": 10
  },
  "refinedev/refine|Array searches inside loops over loaded data (N)|packages/devtools-ui/src/components/packages.tsx:48": {
@@ -18197,8 +18197,8 @@
   "check": "Array searches inside loops over loaded data (N)",
   "severity": "Low",
   "location": "`packages/devtools-ui/src/components/packages.tsx:48` Packages.onInstall — `p.filter((item) => !packagesToInstall.includes(item)),`",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "packages.tsx:47-48 packagesToInstall.includes inside filter over outdated packages state",
   "round": 10
  },
  "refinedev/refine|Copied logic in N group (~N lines)|examples/blog-refine-supabase-auth/src/components/refine-ui/layout/header.tsx:24": {
@@ -18206,8 +18206,8 @@
   "check": "Copied logic in N group (~N lines)",
   "severity": "Medium",
   "location": "Merge 2 copies of DesktopHeader (identical, ~24 lines): `examples/blog-refine-supabase-auth/src/components/refine-ui/layout/header.tsx:24`, `packages/refine-ui/registry/new-york/refine-ui/layout/layout-01/header.tsx:24`",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "examples/blog-refine-supabase-auth copies the refine-ui registry component, which is designed to be copied into apps (shadcn-style registry)",
   "round": 10
  },
  "refinedev/refine|Credentials committed in source|examples/finefoods-antd/src/components/map/map.tsx:89": {
@@ -18215,8 +18215,8 @@
   "check": "Credentials committed in source",
   "severity": "Low",
   "location": "`examples/finefoods-antd/src/components/map/map.tsx:89` apiKey=\"AIza…\"",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "examples/finefoods-antd/.../map.tsx:89 is a Google Maps browser API key in an example frontend: a public client key",
   "round": 10
  },
  "refinedev/refine|Credentials committed in source|examples/finefoods-material-ui/src/components/map/map.tsx:88": {
@@ -18224,8 +18224,8 @@
   "check": "Credentials committed in source",
   "severity": "Low",
   "location": "`examples/finefoods-material-ui/src/components/map/map.tsx:88` apiKey=\"AIza…\"",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "examples/finefoods-material-ui/.../map.tsx:88 is a Google Maps browser API key in an example frontend: a public client key",
   "round": 10
  },
  "refinedev/refine|Dependency loops (N)|packages/chakra-ui/src/components/crud/create/index.tsx": {
@@ -18233,8 +18233,8 @@
   "check": "Dependency loops (N)",
   "severity": "Medium",
   "location": "packages/chakra-ui/src/components/crud/create/index.tsx → packages/chakra-ui/src/components/index.ts → packages/chakra-ui/src/components/crud/index.ts → packages/chakra-ui/src/components/crud/create/index.tsx (15 files in the loop)",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "create/index.tsx:14 value-imports Breadcrumb/SaveButton from @components barrel, which re-exports ./crud (components/index.ts) -> crud/index.ts exports ./create",
   "round": 10
  },
  "refinedev/refine|Dependency loops (N)|packages/cli/src/update-notifier/index.tsx": {
@@ -18242,8 +18242,8 @@
   "check": "Dependency loops (N)",
   "severity": "Medium",
   "location": "packages/cli/src/update-notifier/index.tsx → packages/cli/src/update-notifier/utils.ts → packages/cli/src/update-notifier/index.tsx",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "update-notifier/index.tsx:5-10 value-imports from ./utils; utils.ts:5 value-imports store from '.'",
   "round": 10
  },
  "refinedev/refine|Dependency loops (N)|packages/core/src/components/link/index.tsx": {
@@ -18251,8 +18251,8 @@
   "check": "Dependency loops (N)",
   "severity": "Medium",
   "location": "packages/core/src/components/link/index.tsx → packages/core/src/hooks/router/index.ts → packages/core/src/hooks/router/use-link/index.tsx → packages/core/src/components/link/index.tsx",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "link/index.tsx:2 imports useGo from @hooks/router; hooks/router/index.ts:7 re-exports use-link; use-link/index.tsx:1 imports Link: all runtime imports",
   "round": 10
  },
  "refinedev/refine|File or program operations inside loops in N place|documentation/plugins/docgen.js:343": {
@@ -18260,8 +18260,8 @@
   "check": "File or program operations inside loops in N place",
   "severity": "Low",
   "location": "`documentation/plugins/docgen.js:343` generateDeclarations — `const declarationPaths = await getPaths(sourcePath, excludedFilePatterns);`",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "docgen.js is sucrase output of docgen.ts (documentation/package.json:7 build:plugins) -- generated code, not the place to fix",
   "round": 10
  },
  "refinedev/refine|File or program operations inside loops in N place|packages/cli/src/commands/add/sub-commands/resource/create-resources.ts:142": {
@@ -18269,8 +18269,8 @@
   "check": "File or program operations inside loops in N place",
   "severity": "Low",
   "location": "`packages/cli/src/commands/add/sub-commands/resource/create-resources.ts:142` createResources — `generateNextJsPages(`",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "resources.forEach over user-given resources (create-resources.ts:63) each copies/moves dirs and generateNextJsPages mkdir+writes files (create-resources.ts:211-222)",
   "round": 10
  },
  "refinedev/refine|Important code no test reaches (N function)|examples/store/src/components/ui/Button/Button.tsx:25": {
@@ -18278,8 +18278,8 @@
   "check": "Important code no test reaches (N function)",
   "severity": "Medium",
   "location": "`examples/store/src/components/ui/Button/Button.tsx:25` Button, called from 13 files — `export const Button: React.FC<ButtonProps> = forwardRef((props, buttonRef) => {`",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "No tests for examples/store (no spec files, no cypress/e2e entry); Button.tsx:25 unreached",
   "round": 10
  },
  "refinedev/refine|N error silently swallowed|packages/cli/src/telemetry/index.ts:50": {
@@ -18287,8 +18287,8 @@
   "check": "N error silently swallowed",
   "severity": "Medium",
   "location": "`packages/cli/src/telemetry/index.ts:50` } catch (error) {}",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "telemetry/index.ts:50 broad empty catch discards fetch/getTelemetryData errors",
   "round": 10
  },
  "refinedev/refine|N error silently swallowed|packages/codemod/src/helpers/temp-codemod-config.ts:73": {
@@ -18296,8 +18296,8 @@
   "check": "N error silently swallowed",
   "severity": "Medium",
   "location": "`packages/codemod/src/helpers/temp-codemod-config.ts:73` } catch (error) {}",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "temp-codemod-config.ts:73 broad empty catch around unlinkSync discards all errors",
   "round": 10
  },
  "refinedev/refine|Network calls without a timeout|packages/devtools-ui/src/utils/packages.ts:10": {
@@ -18305,8 +18305,8 @@
   "check": "Network calls without a timeout",
   "severity": "Medium",
   "location": "`packages/devtools-ui/src/utils/packages.ts:10` const response = await fetch(",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "packages.ts:10 fetch with no options/signal",
   "round": 10
  },
  "refinedev/refine|Network calls without a timeout|packages/live-previews/src/utils/use-code.ts:40": {
@@ -18314,8 +18314,8 @@
   "check": "Network calls without a timeout",
   "severity": "Medium",
   "location": "`packages/live-previews/src/utils/use-code.ts:40` fetch(",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "use-code.ts:40 fetch to DigitalOcean CDN with no signal/timeout",
   "round": 10
  },
  "refinedev/refine|Personal data in unencrypted storage|documentation/docs/guides-concepts/authentication/is-authenticated.tsx:73": {
@@ -18323,8 +18323,8 @@
   "check": "Personal data in unencrypted storage",
   "severity": "High",
   "location": "`documentation/docs/guides-concepts/authentication/is-authenticated.tsx:73` localStorage.setItem(\"email\", email);",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "is-authenticated.tsx:73 example authProvider stores the user's email in localStorage",
   "round": 10
  },
  "refinedev/refine|Personal data in unencrypted storage|documentation/versioned_docs/version-4.xx.xx/guides-concepts/authentication/register.tsx:67": {
@@ -18332,8 +18332,8 @@
   "check": "Personal data in unencrypted storage",
   "severity": "High",
   "location": "`documentation/versioned_docs/version-4.xx.xx/guides-concepts/authentication/register.tsx:67` localStorage.setItem(\"token\", email);",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "register.tsx:67 stores the registering user's email in localStorage (under key 'token')",
   "round": 10
  },
  "refinedev/refine|Personal data in unencrypted storage|examples/auth-chakra-ui/src/App.tsx:53": {
@@ -18341,8 +18341,8 @@
   "check": "Personal data in unencrypted storage",
   "severity": "High",
   "location": "`examples/auth-chakra-ui/src/App.tsx:53` localStorage.setItem(\"email\", email);",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "App.tsx:53 stores the login email in localStorage",
   "round": 10
  },
  "refinedev/refine|Plain-HTTP URLs in code|packages/rest/src/data-providers/simple-rest/specs/custom/index.mock.ts:1681": {
@@ -18350,8 +18350,8 @@
   "check": "Plain-HTTP URLs in code",
   "severity": "Low",
   "location": "`packages/rest/src/data-providers/simple-rest/specs/custom/index.mock.ts:1681` url: \"http://www.gravatar.com/avatar/dd3de8bfc60efb277caeb9f6f73b1832?s=300\",",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "index.mock.ts:1681 avatar URL in test mock fixture data, not requested",
   "round": 10
  },
  "refinedev/refine|Plain-HTTP URLs in code|packages/rest/src/data-providers/simple-rest/specs/custom/index.mock.ts:425": {
@@ -18359,8 +18359,8 @@
   "check": "Plain-HTTP URLs in code",
   "severity": "Low",
   "location": "`packages/rest/src/data-providers/simple-rest/specs/custom/index.mock.ts:425` url: \"http://www.gravatar.com/avatar/183fe523c7619079c8f2054ce90114dd?s=300\",",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "index.mock.ts:425 avatar URL in test mock fixture data, not requested",
   "round": 10
  },
  "refinedev/refine|Plain-HTTP URLs in code|packages/rest/src/data-providers/simple-rest/specs/custom/index.mock.ts:634": {
@@ -18368,8 +18368,8 @@
   "check": "Plain-HTTP URLs in code",
   "severity": "Low",
   "location": "`packages/rest/src/data-providers/simple-rest/specs/custom/index.mock.ts:634` url: \"http://www.gravatar.com/avatar/114a641308b1ee3ae17186cbb49cd5d9?s=300\",",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "index.mock.ts:634 avatar URL in test mock fixture data, not requested",
   "round": 10
  },
  "refinedev/refine|Tokens or passwords in unencrypted storage|packages/rest/src/data-providers/simple-rest/simple-rest.options.ts:209": {
@@ -18377,8 +18377,8 @@
   "check": "Tokens or passwords in unencrypted storage",
   "severity": "Medium",
   "location": "`packages/rest/src/data-providers/simple-rest/simple-rest.options.ts:209` localStorage.setItem(\"token\", mapResponseResult.token);",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "simple-rest.options.ts:209 stores the auth token in localStorage",
   "round": 10
  },
  "refinedev/refine|Tokens or passwords in unencrypted storage|packages/rest/src/data-providers/simple-rest/simple-rest.options.ts:210": {
@@ -18386,8 +18386,8 @@
   "check": "Tokens or passwords in unencrypted storage",
   "severity": "Medium",
   "location": "`packages/rest/src/data-providers/simple-rest/simple-rest.options.ts:210` localStorage.setItem(\"refreshToken\", mapResponseResult.refreshToken);",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "simple-rest.options.ts:210 stores the refresh token in localStorage",
   "round": 10
  },
  "requarks/wiki|Credentials in configuration files|backend/base.yml:210": {
@@ -18467,8 +18467,8 @@
   "check": "Raw HTML injected into pages",
   "severity": "Medium",
   "location": "`crates/mdbook-html/front-end/js/book.js:225` buttons.innerHTML = '<button title=\"Show hidden lines\" \\",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "book.js:225-226 assigns a constant string literal",
   "round": 10
  },
  "rust-lang/mdBook|Writes inside loops in N place|crates/mdbook-html/src/html/hide_lines.rs:98": {
@@ -18476,8 +18476,8 @@
   "check": "Writes inside loops in N place",
   "severity": "Low",
   "location": "`crates/mdbook-html/src/html/hide_lines.rs:98` hide_lines_with_prefix — `span.insert_attr(\"class\", \"boring\".into());`",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "hide_lines.rs:98 insert_attr sets an attribute on an in-memory HTML tree; no I/O",
   "round": 10
  },
  "rust-lang/mdBook|Writes inside loops in N place|crates/mdbook-html/src/html/print.rs:178": {
@@ -18485,8 +18485,8 @@
   "check": "Writes inside loops in N place",
   "severity": "Low",
   "location": "`crates/mdbook-html/src/html/print.rs:178` rewrite_links — `el.insert_attr(attr, rel_path.into());`",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "print.rs:178 in-memory tree attribute; no I/O",
   "round": 10
  },
  "rust-lang/mdBook|Writes inside loops in N place|crates/mdbook-html/src/html/tree.rs:1127": {
@@ -18494,8 +18494,8 @@
   "check": "Writes inside loops in N place",
   "severity": "Low",
   "location": "`crates/mdbook-html/src/html/tree.rs:1127` MarkdownTreeBuilder.convert_fontawesome — `span.insert_attr(\"class\", new_classes.into());`",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "tree.rs:1127 in-memory tree attribute; no I/O",
   "round": 10
  },
  "saleor/saleor|Container runs as root|Dockerfile:21": {
@@ -19142,8 +19142,8 @@
   "check": "Shell commands built at runtime",
   "severity": "Medium",
   "location": "`sinatra-contrib/lib/sinatra/runner.rb:68` system \"kill -9 #{pipe.pid}\"  (no endpoint reaches it)",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "runner.rb:68 pipe.pid is an integer process id; it can't carry shell syntax",
   "round": 10
  },
  "sissbruecker/linkding|Container runs as root|docker/alpine.Dockerfile:100": {
@@ -20438,8 +20438,8 @@
   "check": "Container runs as root",
   "severity": "Medium",
   "location": "`.docker/cross/aarch64.Dockerfile:1` no USER after ubuntu:22.04 — `FROM ubuntu:22.04`",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": ".docker/cross/aarch64.Dockerfile is a cross-compilation build image, doesn't ship",
   "round": 10
  },
  "tauri-apps/tauri|Copied logic in N group (~N lines)|crates/tauri-bundler/src/error.rs:241": {
@@ -20447,8 +20447,8 @@
   "check": "Copied logic in N group (~N lines)",
   "severity": "Medium",
   "location": "Merge 2 copies of Option.with_context (identical, ~7 lines): `crates/tauri-bundler/src/error.rs:241`, `crates/tauri-cli/src/error.rs:70`",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "tauri-bundler error.rs:241 and tauri-cli error.rs:70 build different crates' Error enums; tiny trait impl per crate",
   "round": 10
  },
  "tauri-apps/tauri|Copied logic in N group (~N lines)|crates/tauri-utils/src/config.rs:2984": {
@@ -20456,8 +20456,8 @@
   "check": "Copied logic in N group (~N lines)",
   "severity": "Medium",
   "location": "Merge 2 copies of HashMap.from (identical, ~16 lines): `crates/tauri-utils/src/config.rs:2984`, `crates/tauri-utils/src/config_v1/mod.rs:1175`",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "config_v1/mod.rs:1161 has its own Csp/CspDirectiveSources types (frozen v1 config); different types",
   "round": 10
  },
  "tauri-apps/tauri|Plain-HTTP URLs in code|crates/tauri/src/ipc/authority.rs:959": {
@@ -20465,8 +20465,8 @@
   "check": "Plain-HTTP URLs in code",
   "severity": "Low",
   "location": "`crates/tauri/src/ipc/authority.rs:959` let url = \"http://tauri.*\";",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "authority.rs:957-959 #[test] glob pattern string for origin matching, not requested",
   "round": 10
  },
  "tauri-apps/tauri|`try!` / `as!` that crash on failure (Swift)|crates/tauri/mobile/ios-api/Sources/Tauri/Invoke.swift:144": {
@@ -20474,8 +20474,8 @@
   "check": "`try!` / `as!` that crash on failure (Swift)",
   "severity": "Low",
   "location": "`crates/tauri/mobile/ios-api/Sources/Tauri/Invoke.swift:144` sendResponse(self.error, serialize(.dictionary(payload as! JsonObject)))",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "Invoke.swift:123-144 payload is an NSMutableDictionary with String keys only, so the cast to [String: Any?] always succeeds",
   "round": 10
  },
  "tauri-apps/tauri|`try!` / `as!` that crash on failure (Swift)|crates/tauri/mobile/ios-api/Sources/Tauri/Invoke.swift:81": {
@@ -20483,8 +20483,8 @@
   "check": "`try!` / `as!` that crash on failure (Swift)",
   "severity": "Low",
   "location": "`crates/tauri/mobile/ios-api/Sources/Tauri/Invoke.swift:81` (data as! NSDictionary), formattingDatesAsStrings: true)!",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "Invoke.swift:78-81 force-casts JSON parsed from the invoke args to NSDictionary; a non-object payload (array/scalar) crashes",
   "round": 10
  },
  "tauri-apps/tauri|`try!` / `as!` that crash on failure (Swift)|crates/tauri/mobile/ios-api/Sources/Tauri/Tauri.swift:124": {
@@ -20492,8 +20492,8 @@
   "check": "`try!` / `as!` that crash on failure (Swift)",
   "severity": "Low",
   "location": "`crates/tauri/mobile/ios-api/Sources/Tauri/Tauri.swift:124` plugin: plugin as! Plugin,",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "Tauri.swift:124 the plugin object comes from the plugin init the Rust side registers (plugin/mobile.rs:116,129), always a Plugin",
   "round": 10
  },
  "teableio/teable|Any website may call this API (CORS *)|apps/nestjs-backend/src/bootstrap.ts:60": {
@@ -21747,8 +21747,8 @@
   "check": "Credentials committed in source",
   "severity": "Critical",
   "location": "`Sources/Development/configure.swift:95` -----BEGIN PRIVATE KEY-----",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "Sources/Development/configure.swift:93-95 sampleServerPrivateKeyPEM in the Development demo target: a sample/test key",
   "round": 10
  },
  "vapor/vapor|`try!` / `as!` that crash on failure (Swift)|Sources/Vapor/Client/ClientResponse.swift:82": {
@@ -21756,8 +21756,8 @@
   "check": "`try!` / `as!` that crash on failure (Swift)",
   "severity": "Low",
   "location": "`Sources/Vapor/Client/ClientResponse.swift:82` let container = (newValue as! _ContentContainer)",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "ClientResponse.swift:76-82 the getter returns _ContentContainer and in-place mutation sets the same type back",
   "round": 10
  },
  "vapor/vapor|`try!` / `as!` that crash on failure (Swift)|Sources/Vapor/URLEncodedForm/URLEncodedFormDecoder.swift:398": {
@@ -21765,8 +21765,8 @@
   "check": "`try!` / `as!` that crash on failure (Swift)",
   "severity": "Low",
   "location": "`Sources/Vapor/URLEncodedForm/URLEncodedFormDecoder.swift:398` return result as! T",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "URLEncodedFormDecoder.swift:394-398 convertible is T.self, so init returns a T and the cast can't fail",
   "round": 10
  },
  "vapor/vapor|`try!` / `as!` that crash on failure (Swift)|Sources/Vapor/URLEncodedForm/URLEncodedFormDecoder.swift:449": {
@@ -21774,8 +21774,8 @@
   "check": "`try!` / `as!` that crash on failure (Swift)",
   "severity": "Low",
   "location": "`Sources/Vapor/URLEncodedForm/URLEncodedFormDecoder.swift:449` return try self.configuration.decodeDate(from: self.data, codingPath: self.codingPath, forKey: nil) as! T",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "URLEncodedFormDecoder.swift:448-449 guarded by T.self is Date.Type and decodeDate returns Date",
   "round": 10
  },
  "vitejs/vite|Array searches inside loops over loaded data (N)|packages/vite/src/node/server/hmr.ts:526": {
@@ -22743,8 +22743,8 @@
   "check": "Any website may call this API (CORS *)",
   "severity": "High",
   "location": "`web/webpack.config.ts:253` \"Access-Control-Allow-Origin\": \"*\",",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "web/webpack.config.ts:242-255 headers are in devServer config: development only",
   "round": 10
  },
  "zulip/zulip|Container runs as root|tools/ci/Dockerfile.prod:11": {
@@ -22752,8 +22752,8 @@
   "check": "Container runs as root",
   "severity": "Medium",
   "location": "`tools/ci/Dockerfile.prod:11` no USER after --platform=linux/amd64 *(script)* — `FROM --platform=linux/amd64 $BASE_IMAGE`",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "tools/ci/Dockerfile.prod is a CI upgrade-test image (comment lines 1-7)",
   "round": 10
  },
  "zulip/zulip|Container runs as root|tools/setup/dev-vagrant-docker/Dockerfile:1": {
@@ -22761,8 +22761,8 @@
   "check": "Container runs as root",
   "severity": "Medium",
   "location": "`tools/setup/dev-vagrant-docker/Dockerfile:1` no USER after ubuntu:22.04 *(script)* — `FROM ubuntu:22.04`",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "tools/setup/dev-vagrant-docker is the development Vagrant box image",
   "round": 10
  },
  "zulip/zulip|Credentials committed in source|zerver/tests/test_slack_importer.py:475": {
@@ -22770,8 +22770,8 @@
   "check": "Credentials committed in source",
   "severity": "Medium",
   "location": "`zerver/tests/test_slack_importer.py:475` if auth == \"Bearer xoxb…\": *(test)*",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "zerver/tests/test_slack_importer.py:475 'xoxb-limited-scopes' is a fake test token",
   "round": 10
  },
  "zulip/zulip|Credentials committed in source|zerver/tests/test_slack_importer.py:514": {
@@ -22779,8 +22779,8 @@
   "check": "Credentials committed in source",
   "severity": "Medium",
   "location": "`zerver/tests/test_slack_importer.py:514` exception_for(\"xoxb…\"), *(test)*",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "zerver/tests/test_slack_importer.py:514 'xoxb-broken-request' is a fake test token",
   "round": 10
  },
  "zulip/zulip|Credentials committed in source|zerver/tests/test_slack_importer.py:523": {
@@ -22788,8 +22788,8 @@
   "check": "Credentials committed in source",
   "severity": "Medium",
   "location": "`zerver/tests/test_slack_importer.py:523` exception_for(\"xoxb…\"), *(test)*",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "zerver/tests/test_slack_importer.py:523 'xoxb-very-limited-scopes' is a fake test token",
   "round": 10
  },
  "zulip/zulip|Dynamic code execution (eval / exec / pickle / unsafe YAML)|tools/screenshots/message-screenshot.ts:75": {
@@ -22797,8 +22797,8 @@
   "check": "Dynamic code execution (eval / exec / pickle / unsafe YAML)",
   "severity": "Low",
   "location": "`tools/screenshots/message-screenshot.ts:75` await page.$eval(marker, (element) => {  (no endpoint reaches it) *(script)*",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "tools/screenshots/message-screenshot.ts:75 is Puppeteer page.$eval, not eval",
   "round": 10
  },
  "zulip/zulip|Dynamic code execution (eval / exec / pickle / unsafe YAML)|tools/screenshots/message-screenshot.ts:80": {
@@ -22806,8 +22806,8 @@
   "check": "Dynamic code execution (eval / exec / pickle / unsafe YAML)",
   "severity": "Low",
   "location": "`tools/screenshots/message-screenshot.ts:80` await page.$eval(messageSelector, (element) => {  (no endpoint reaches it) *(script)*",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "tools/screenshots/message-screenshot.ts:80 is Puppeteer page.$eval, not eval",
   "round": 10
  },
  "zulip/zulip|Dynamic code execution (eval / exec / pickle / unsafe YAML)|tools/screenshots/thread-screenshot.ts:101": {
@@ -22815,8 +22815,8 @@
   "check": "Dynamic code execution (eval / exec / pickle / unsafe YAML)",
   "severity": "Low",
   "location": "`tools/screenshots/thread-screenshot.ts:101` await page.$$eval(background_selectors.join(\",\"), (elements) => {  (no endpoint reaches it) *(script)*",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "tools/screenshots/thread-screenshot.ts:101 is Puppeteer page.$$eval, not eval",
   "round": 10
  },
  "zulip/zulip|Endpoints that change data without an auth check (N)|corporate/views/billing_page.py:95": {
@@ -22824,8 +22824,8 @@
   "check": "Endpoints that change data without an auth check (N)",
   "severity": "High",
   "location": "`ANY /realm/<realm_uuid>/billing/` (`corporate/views/billing_page.py:95`) → changes data in `BillingSession.create_customer_plan` (`CustomerPlan.objects.create`)",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "corporate/views/billing_page.py:94 @authenticated_remote_realm_management_endpoint applies auth",
   "round": 10
  },
  "zulip/zulip|Endpoints that change data without an auth check (N)|corporate/views/upgrade.py:81": {
@@ -22833,8 +22833,8 @@
   "check": "Endpoints that change data without an auth check (N)",
   "severity": "High",
   "location": "`ANY /json/realm/<realm_uuid>/billing/upgrade` (`corporate/views/upgrade.py:81`) → changes data in `BillingSession.create_stripe_invoice_and_charge` (`Invoice.objects.create`)",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "corporate/views/upgrade.py:80 @authenticated_remote_realm_management_endpoint applies auth",
   "round": 10
  },
  "zulip/zulip|Endpoints that change data without an auth check (N)|zerver/views/auth.py:1130": {
@@ -22842,8 +22842,8 @@
   "check": "Endpoints that change data without an auth check (N)",
   "severity": "High",
   "location": "`ANY /jwt/fetch_api_key` (`zerver/views/auth.py:1130`) → changes data in `create_confirmation_object` (`Confirmation.objects.create`)",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "zerver/views/auth.py:1130-1142 is a sign-in endpoint that authenticates the JWT token before acting",
   "round": 10
  },
  "zulip/zulip|File or program operations inside loops in N place|zerver/data_import/slack.py:862": {
@@ -22851,8 +22851,8 @@
   "check": "File or program operations inside loops in N place",
   "severity": "Low",
   "location": "`zerver/data_import/slack.py:862` convert_slack_workspace_messages — `create_converted_data_files(message_json, output_dir, message_file)`",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "Chunking loop: islice(all_messages, chunk_size) (slack.py:835) writes one file per chunk on purpose; already batched",
   "round": 10
  },
  "zulip/zulip|File or program operations inside loops in N place|zerver/lib/bulk_create.py:101": {
@@ -22860,8 +22860,8 @@
   "check": "File or program operations inside loops in N place",
   "severity": "Low",
   "location": "`zerver/lib/bulk_create.py:101` bulk_create_users — `generate_and_upload_jdenticon_avatar(user_profile, str(realm.uuid), future=False)`",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "Per-user loop calls generate_and_upload_jdenticon_avatar which writes avatar images to storage each time (avatar.py:235 write_jdenticon_avatars)",
   "round": 10
  },
  "zulip/zulip|File or program operations inside loops in N place|zerver/lib/users.py:1150": {
@@ -22869,8 +22869,8 @@
   "check": "File or program operations inside loops in N place",
   "severity": "Low",
   "location": "`zerver/lib/users.py:1150` get_users_for_api — `result[row[\"id\"]] = format_user_row(`",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "format_user_row is pure dict/URL building (users.py:625-718); only system-bot avatars hit staticfiles_storage.exists (avatar.py:62), a fixed few",
   "round": 10
  },
  "zulip/zulip|Module-level mutable state (N place)|web/src/message_fetch.ts:79": {
@@ -22878,8 +22878,8 @@
   "check": "Module-level mutable state (N place)",
   "severity": "Medium",
   "location": "`web/src/message_fetch.ts:79` let initial_backfill_for_all_messages_done = false;",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "initial_backfill_for_all_messages_done set true in post_initial_backfill_for_all_messages_done (message_fetch.ts:756)",
   "round": 10
  },
  "zulip/zulip|Module-level mutable state (N place)|web/src/settings_exports.ts:182": {
@@ -22887,8 +22887,8 @@
   "check": "Module-level mutable state (N place)",
   "severity": "Medium",
   "location": "`web/src/settings_exports.ts:182` let export_consent_list_widget: ListWidgetType<ExportConsent>;",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "export_consent_list_widget assigned in set_up (settings_exports.ts:245)",
   "round": 10
  },
  "zulip/zulip|Module-level mutable state (N place)|zerver/models/realms.py:46": {
@@ -22896,8 +22896,8 @@
   "check": "Module-level mutable state (N place)",
   "severity": "Medium",
   "location": "`zerver/models/realms.py:46` global supported_backends",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "supported_backends reassigned via global in supported_auth_backends and clear_... (realms.py:48,54)",
   "round": 10
  },
  "zulip/zulip|Personal data written to logs|zerver/data_import/slack.py:293": {
@@ -22905,8 +22905,8 @@
   "check": "Personal data written to logs",
   "severity": "High",
   "location": "`zerver/data_import/slack.py:293` logging.info(\"%s: %s MERGED\", slack_user_id, email)",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "slack.py:290-293 logs the user's email address",
   "round": 10
  },
  "zulip/zulip|Queries or requests inside loops (N) in N place|zerver/lib/users.py:505": {
@@ -22914,8 +22914,8 @@
   "check": "Queries or requests inside loops (N) in N place",
   "severity": "Medium",
   "location": "`zerver/lib/users.py:505` bulk_access_users_by_id: bulk_access_users_by_id calls access_user_common() inside a loop (line 505), and that reaches Subscription.objects.filter() — `access_user_common(user_profile, acting_user, allow_deactivated, allow_bots, for_admin)`",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "users.py:333 -> check_can_access_user (users.py:788-802) runs Subscription queries per target user when access is restricted",
   "round": 10
  },
  "zulip/zulip|Queries or requests inside loops (N) in N place|zerver/management/commands/send_welcome_bot_message.py:25": {
@@ -22923,8 +22923,8 @@
   "check": "Queries or requests inside loops (N) in N place",
   "severity": "Medium",
   "location": "`zerver/management/commands/send_welcome_bot_message.py:25` Command.handle: Command.handle calls send_initial_direct_messages_to_user() inside a loop (line 25), and that reaches OnboardingUserMessage.objects.filter() — `send_initial_direct_messages_to_user(user_profile)`",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "send_welcome_bot_message.py:24-25 sends onboarding messages (DB queries/writes) per selected user",
   "round": 10
  },
  "zulip/zulip|Queries or requests inside loops (N) in N place|zerver/views/user_groups.py:351": {
@@ -22932,8 +22932,8 @@
   "check": "Queries or requests inside loops (N) in N place",
   "severity": "Medium",
   "location": "`zerver/views/user_groups.py:351` notify_for_user_group_subscription_changes: notify_for_user_group_subscription_changes calls internal_prep_private_message() inside a loop (line 351), and that reaches Message.objects.filter()",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "user_groups.py:351 internal_prep_private_message -> check_message (message_send.py:2144) per recipient user, which queries recipients",
   "round": 10
  },
  "zulip/zulip|Request data reaches dangerous calls (N proven flow)|zerver/lib/i18n.py:51": {
@@ -22941,8 +22941,8 @@
   "check": "Request data reaches dangerous calls (N proven flow)",
   "severity": "Critical",
   "location": "`zerver/lib/i18n.py:51` get_language_translation_data: request.COOKIES.get(settings.LANGUAGE_COOKIE_NAME, default_l → build_page_params_for_home_page_load → get_language_translation_data(language) → open() — `with open(path, \"rb\") as reader:`",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "home.py:153 takes language from cookie unvalidated for spectators -> i18n.py:48-51 to_locale + os.path.join into open()",
   "round": 10
  },
  "zulip/zulip|Request data reaches dangerous calls (N proven flow)|zerver/lib/user_groups.py:1080": {
@@ -22950,8 +22950,8 @@
   "check": "Request data reaches dangerous calls (N proven flow)",
   "severity": "Critical",
   "location": "`zerver/lib/user_groups.py:1080` bulk_create_system_user_groups: request.POST.copy() → registration_helper → do_create_realm(string_id) → create_system_user_groups_for_realm(realm) → bulk_create_system_user_groups(realm) → cursor.execute() — `cursor.execute(query)`",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "user_groups.py:1071-1078 every value wrapped in psycopg2 sql.Literal (escaped); realm.id is an integer",
   "round": 10
  },
  "zulip/zulip|Request data reaches dangerous calls (N proven flow)|zerver/views/auth.py:1013": {
@@ -22959,8 +22959,8 @@
   "check": "Request data reaches dangerous calls (N proven flow)",
   "severity": "Critical",
   "location": "`zerver/views/auth.py:1013` login_page: request.POST['new_realm'] → login_page → HttpResponseRedirect() — `return HttpResponseRedirect(realm.url)`",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "auth.py:1005-1013 redirects only to realm.url of a realm found in the DB (dev-auth only, line 999), not the raw POST value",
   "round": 10
  },
  "zulip/zulip|Shell commands built at runtime|puppet/zulip/lib/puppet/type/apache2conf.rb:15": {
@@ -22968,8 +22968,8 @@
   "check": "Shell commands built at runtime",
   "severity": "Medium",
   "location": "`puppet/zulip/lib/puppet/type/apache2conf.rb:15` system(\"a2enconf #{@resource[:name]}\")  (no endpoint reaches it)",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "apache2conf.rb:15 interpolates the puppet resource name @resource[:name], a parameter, into system()",
   "round": 10
  },
  "zulip/zulip|Shell commands built at runtime|puppet/zulip/lib/puppet/type/apache2mod.rb:15": {
@@ -22977,8 +22977,8 @@
   "check": "Shell commands built at runtime",
   "severity": "Medium",
   "location": "`puppet/zulip/lib/puppet/type/apache2mod.rb:15` system(\"a2enmod #{@resource[:name]}\")  (no endpoint reaches it)",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "apache2mod.rb:15 interpolates the puppet resource name into system(\"a2enmod ...\")",
   "round": 10
  },
  "zulip/zulip|Shell commands built at runtime|puppet/zulip/lib/puppet/type/apache2mod.rb:19": {
@@ -22986,8 +22986,8 @@
   "check": "Shell commands built at runtime",
   "severity": "Medium",
   "location": "`puppet/zulip/lib/puppet/type/apache2mod.rb:19` system(\"a2dismod #{@resource[:name]}\")  (no endpoint reaches it)",
-  "label": null,
-  "why": "",
+  "label": "true",
+  "why": "apache2mod.rb:19 interpolates the puppet resource name into system(\"a2dismod ...\")",
   "round": 10
  },
  "zulip/zulip|Unused code (N function)|web/src/typing_status.ts:185": {
@@ -22995,8 +22995,8 @@
   "check": "Unused code (N function)",
   "severity": "Low",
   "location": "`web/src/typing_status.ts:185` rewire_actually_ping_server — `export function rewire_actually_ping_server(value: typeof actually_ping_server): void {`",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "typing_status.ts:185 tests call it through override_rewire (namespace.cjs:377-382, typing_status.test.cjs:299-306)",
   "round": 10
  },
  "zulip/zulip|Writes inside loops in N place|zerver/actions/realm_settings.py:1104": {
@@ -23004,8 +23004,8 @@
   "check": "Writes inside loops in N place",
   "severity": "Low",
   "location": "`zerver/actions/realm_settings.py:1104` do_send_realm_deactivation_email — `send_email(`",
-  "label": null,
-  "why": "",
+  "label": "false",
+  "why": "realm_settings.py:1058-1112 each owner's email has its own timezone/language/context, so the sends can't be grouped",
   "round": 10
  }
 }
