@@ -79,7 +79,7 @@ class UnusedTest(unittest.TestCase):
         root = repo(files)
         review = Review(build(root, cache=False).to_dict(), root)
         review.run()
-        found = next((f for f in review.findings if f.title.startswith("Unused code")), None)
+        found = next((f for f in review.findings + review.hints if f.title.startswith("Unused code")), None)
         return sorted(e.split("`")[1].split(":")[0] for e in found.evidence) if found else []
 
     def test_vendored_code_is_not_unused(self):

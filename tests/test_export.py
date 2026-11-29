@@ -53,11 +53,13 @@ class ExportTest(unittest.TestCase):
         text = export(build(root, cache=False).to_dict(), root)
         self.assertIn("`job0.py:6` fetch0", text)
         self.assertRegex(text, r"`job0\.py:6` fetch0[^\n]* — `requests\.get\(u, timeout=5\)`")
-        self.assertIn("`scripts/backfill.py:4` backfill *(script)* — `def backfill(urls):`", text)
+        # (unused code is a hint: its locations show their code there too)
+        self.assertIn("`app.py:8` find — `def find(conn, name):`", text.split("## Hints", 1)[1])
         self.assertIn('`app.py:5` STRIPE = "sk_l…"\n', text)  # the line once, not again as its "code"
         self.assertRegex(text, r"(?m)^- `[0-9a-f]{6}` Batch the queries in fetch0: `job0\.py:6`$")  # one line per fix
         conf = set(re.findall(r"\| (exact|likely|lead) \|", text))
-        self.assertTrue(conf <= {"exact", "likely", "lead"} and "exact" in conf and "lead" in conf)
+        # (its one lead, unused code, is a hint now: the table holds counted findings, exact and likely)
+        self.assertTrue(conf <= {"exact", "likely", "lead"} and {"exact", "likely"} <= conf)
 
     def test_markdown_audit_is_complete_and_sorted(self):
         root = project()
@@ -71,7 +73,7 @@ class ExportTest(unittest.TestCase):
         self.assertEqual(keys, sorted(keys))  # severity, then complexity
         self.assertEqual(len({i for i, _, _ in rows}), len(rows))  # ids are unique
         self.assertNotIn("4eC39Hq", text)  # a secret, cut to 4 characters like everywhere else
-        section = text.split("· Queries or requests inside loops", 1)[1].split("\n### ", 1)[0]
+        section = re.split(r"\n#{2,3} ", text.split("· Queries or requests inside loops", 1)[1], maxsplit=1)[0]
         n1 = section.split("**Impact:**", 1)[0]
         self.assertEqual(sum(f"job{n}.py:" in n1 for n in range(9)), 9)  # every location, not the first six
         self.assertNotIn("more", n1)

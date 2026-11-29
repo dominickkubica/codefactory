@@ -135,7 +135,10 @@ HINT = re.compile(
     r"Predictable random numbers for secrets|iOS permission used without its usage description|"
     r"Environment files committed|Signing key written in the code|Request data reaches dangerous calls|"
     r"TLS certificate checks turned off|Raw HTML injected into pages|HTTP servers without timeouts \(Go\)|"
-    r"SQL assembled from strings"
+    r"SQL assembled from strings|"
+    # unused code: 10 right of 24 on rounds 10-11's held-out samples with the current code (36% pooled over rounds
+    # 8-11): frameworks, dotted-path registrations, re-exports and dynamic dispatch call far more than a graph sees
+    r"Unused code"
 )
 
 
