@@ -56,12 +56,6 @@
    "tier": "findings",
    "location": "`bookmarks/frontend/api.js:22` Api.getTags: does I/O (fetch) — `getTags(options = { limit: 100, offset: 0 }) {`"
   },
-  "Important code no test reaches (N function)|bookmarks/models.py:475": {
-   "check": "Important code no test reaches (N function)",
-   "severity": "Medium",
-   "tier": "findings",
-   "location": "`bookmarks/models.py:475` create_user_profile: does I/O (UserProfile.objects.create) — `def create_user_profile(sender, instance, created, **kwargs):`"
-  },
   "Important code no test reaches (N function)|bookmarks/services/bundles.py:17": {
    "check": "Important code no test reaches (N function)",
    "severity": "Medium",

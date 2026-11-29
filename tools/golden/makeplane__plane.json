@@ -2720,12 +2720,6 @@
    "tier": "findings",
    "location": "`apps/api/plane/db/models/issue.py:737` IssueVersion.log_issue_version: does I/O (CycleIssue.objects.filter, IssueAssignee.objects.filter) — `def log_issue_version(cls, issue, user):`"
   },
-  "Important code no test reaches (N function)|apps/api/plane/db/models/user.py:299": {
-   "check": "Important code no test reaches (N function)",
-   "severity": "Medium",
-   "tier": "findings",
-   "location": "`apps/api/plane/db/models/user.py:299` create_user_notification: does I/O (UserNotificationPreference.objects.create) — `def create_user_notification(sender, instance, created, **kwargs):`"
-  },
   "Important code no test reaches (N function)|apps/api/plane/license/api/permissions/instance.py:13": {
    "check": "Important code no test reaches (N function)",
    "severity": "Medium",
