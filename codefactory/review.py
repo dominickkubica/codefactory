@@ -286,6 +286,14 @@ def _few_written_out(lines: list[str], at: int, name: str, span: int = 40) -> bo
     return False
 
 
+TEST_PATH = re.compile(r"""["'`]((?:\.{0,2}/)?[\w.-]+(?:/[\w.-]+)*\.(?:py|rb|php|js|mjs|ts|tsx|jsx|go|rs))["'`]""")
+# a test runner's config: the paths it lists are coverage includes and excludes, not files a test runs
+RUNNER_CONFIG = re.compile(
+    r"(?:^|/)[\w-]+\.config\.[cm]?[jt]s$|(?:^|/)(?:pytest\.ini|tox\.ini|setup\.cfg|phpunit\.xml(?:\.dist)?)$"
+)
+LOADS = re.compile(r"(?:\bfrom|\bimport|\brequire(?:_once)?|\binclude(?:_once)?|(?:[Mm]ock|Actual))\s*\(?\s*$")
+
+
 class Review:
     def __init__(self, g: dict, root: Path, online: bool = False, full: bool = False):
         self.full = full  # every location of every finding (the audit export), not the first few (the report)
@@ -463,7 +471,7 @@ class Review:
         # a page a browser test opens by URL (Playwright, Puppeteer, Cypress): its code and what it renders run
         out |= pages_reached(self.root, self.g, self.v.fn, js)
         # a source file a test runs by its path: Textual's snap_compare("examples/merlin.py"), a script a test executes
-        out |= self._files_named(blob)
+        out |= self._files_named("\n".join(t for t, rel in zip(texts, read, strict=True) if not RUNNER_CONFIG.search(rel)))
         # a Laravel route a test requests by name: route('accounts.show') -> the controller's show
         out |= self._laravel_named(set(re.findall(r"""\broute\(\s*["']([\w.-]+)["']""", blob)))
         self._test_blob = blob
@@ -477,7 +485,8 @@ class Review:
         was wrong while tests posted the forms). Reached when another method of the class is, or a test names it."""
         blob = getattr(self, "_test_blob", "")
         hooks = {fid: f for fid, f in self.v.fn.items() if f["kind"] == "method" and fid not in reached
-                 and re.fullmatch(r"(?:clean|validate)(?:_\w+)?", f["name"]) and "." in f["qualname"]}  # fmt: skip
+                 and re.fullmatch(r"(?:clean|validate)(?:_\w+)?", f["name"]) and "." in f["qualname"]
+                 and f["file"].endswith(".py") and self._django(f["file"])}  # fmt: skip
         if not hooks:
             return set()
         used = {(self.v.fn[r]["file"], self.v.fn[r]["qualname"].rsplit(".", 1)[0]) for r in reached if r in self.v.fn}
@@ -487,6 +496,18 @@ class Review:
             if (f["file"], cls) in used or re.search(rf"\b{re.escape(cls.split('.')[-1])}\b", blob):
                 start.add(fid)
         return test_reach(self.v, start) - reached if start else set()
+
+    def _django(self, rel: str) -> bool:
+        """A Python file written for Django or DRF (it imports either): only there do `clean_*` / `validate_*` run
+        by themselves (mealie's RecipeService.clean_recipe_dict is a plain method)."""
+        cache = self.__dict__.setdefault("_django_files", {})
+        if rel not in cache:
+            try:
+                text = (self.root / rel).read_text(encoding="utf-8", errors="replace")
+            except OSError:
+                text = ""
+            cache[rel] = re.search(r"^\s*(?:from|import)\s+(?:django|rest_framework)\b", text, re.M) is not None
+        return cache[rel]
 
     def _files_named(self, blob: str) -> set[str]:
         """The functions of each source file a test names by its path (it runs or imports the file by path)."""
@@ -498,9 +519,11 @@ class Review:
         for rel in by_file:
             names[rel.rsplit("/", 1)[-1]].append(rel)
         out: set[str] = set()
-        for path in set(
-            re.findall(r"""["'`]((?:\.{0,2}/)?[\w.-]+(?:/[\w.-]+)*\.(?:py|rb|php|js|mjs|ts|tsx|jsx|go|rs))["'`]""", blob)
-        ):
+        run = set()  # (an import, require or mock by path loads the file: its functions run only when called)
+        for m in TEST_PATH.finditer(blob):
+            if not LOADS.search(blob, max(0, m.start() - 40), m.start()):
+                run.add(m.group(1))
+        for path in run:
             path = re.sub(r"^(?:\.{1,2}/)+", "", path)
             if "/" in path:
                 hits = [rel for rel in by_file if rel == path or rel.endswith("/" + path)]
