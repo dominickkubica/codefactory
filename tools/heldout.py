@@ -66,7 +66,10 @@ def run(args) -> int:
     out.mkdir(parents=True, exist_ok=True)
 
     def one(repo: str) -> str:
-        path = checkout(repo)
+        try:  # (a repository that moved or vanished is reported, and the rest go on: mastodon/elk stopped round 11)
+            path = checkout(repo)
+        except subprocess.CalledProcessError as e:
+            return f"{repo}: clone failed (exit {e.returncode})"
         dest = out / f"{repo.replace('/', '__')}.json"
         prof = out / f"{repo.replace('/', '__')}.profile.json"
         try:
