@@ -44,6 +44,23 @@ class ReexportTest(unittest.TestCase):
         self.assertIn("helper_nobody_imports", found)
 
 
+class CachedLookupTest(unittest.TestCase):
+    def test_a_cached_function_in_a_loop_is_not_a_query_per_item(self):
+        files = {
+            "app/state.py": "import functools\nimport requests\nimport frappe\n\n\n@frappe.request_cache\n"
+                            "def disabled_modules():\n    return requests.get('https://api.test/modules').json()\n\n\n"
+                            "@functools.lru_cache(maxsize=None)\ndef settings():\n    return requests.get('https://api.test/s').json()\n\n\n"
+                            "def module_row(name):\n    return requests.get('https://api.test/m/' + name).json()\n",
+            "app/meta.py": "from app.state import disabled_modules, module_row, settings\n\n\n"
+                           "def hidden(fields):\n    for f in fields:\n        disabled_modules()\n        settings()\n\n\n"
+                           "def rows(names):\n    for n in names:\n        module_row(n)\n",
+        }  # fmt: skip
+        g = build(repo(files), cache=False)
+        looped = {f.target.split("::")[-1] for f in g.flags if f.kind == "io_in_loop"}
+        self.assertNotIn("hidden", looped)
+        self.assertIn("rows", looped)  # (an uncached query helper, once per name)
+
+
 class EventHandlerTest(unittest.TestCase):
     def test_on_event_methods_are_called_by_the_framework(self):
         files = {

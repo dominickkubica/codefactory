@@ -465,6 +465,10 @@ MOCK_ATTRS = re.compile(
 )
 MOCKS = re.compile(r"^(?:Mock|MagicMock|AsyncMock|NonCallableMock|create_autospec)$")
 SKIP = re.compile(r"(?:^|\.)(?:unittest\.skip|pytest\.mark\.skip|skip)$")
+# a caching decorator: the function runs once per argument set (per request, per process) and serves the rest from
+# memory, so calling it in a loop isn't a query per item (frappe's request_cache, round 10; functools.cache)
+CACHED = re.compile(r"cache|lru_cache|cached|cached_property|cachedmethod|memoize|memoized|request_cache|site_cache|"
+                    r"redis_cache|ttl_cache|async_lru|alru_cache")  # fmt: skip
 
 
 def mock_targets(tree: ast.Module, ctx: _Ctx) -> list:
@@ -570,6 +574,8 @@ def parse_module(path: str, rel: str) -> dict:
             "qualname": qualname, "name": node.name, "line": node.lineno, "end": getattr(node, "end_lineno", node.lineno),
             "kind": kind, "decorated": bool(node.decorator_list), "exported": node.name in exports or node.name == "main",
             "overload": any((dotted(x) or "").rsplit(".", 1)[-1] == "overload" for x in node.decorator_list),
+            "cached": any(CACHED.fullmatch((dotted(x.func if isinstance(x, ast.Call) else x) or "").rsplit(".", 1)[-1])
+                          for x in node.decorator_list),  # fmt: skip
             "shape": shape, "tokens": tokens, "cls": cls,
             "deco": events(node.decorator_list, ctx, sites=False), "doc": doc,
             "body": [] if is_test(rel) and (skip or _skipped(node)) else events(node.body, ctx),
