@@ -8,6 +8,8 @@
 """
 
 import unittest
+from pathlib import Path
+from unittest import mock
 
 from codefactory.cli import build
 from tests.test_large_repo import repo
@@ -77,6 +79,32 @@ class EventHandlerTest(unittest.TestCase):
         self.assertNotIn("Options._on_resize", found)
         self.assertNotIn("Options.on_mount", found)
         self.assertIn("Options._stale_helper", found)
+
+
+def _length(root: str, rel: str) -> dict:
+    return {"n": len((Path(root) / rel).read_text())}
+
+
+class WorkerStartTest(unittest.TestCase):
+    """Workers start from a clean server process, not a fork of this multi-threaded one (a fork can copy a lock
+    another thread holds and wait on it forever: a gate's 8.9 s analysis sat 30 minutes)."""
+
+    def test_workers_dont_fork_a_threaded_process(self):
+        import multiprocessing
+
+        from codefactory.analyzers.parallel import pool_context
+
+        if "forkserver" in multiprocessing.get_all_start_methods():
+            self.assertEqual("forkserver", pool_context().get_start_method())
+
+    def test_a_parallel_run_works_that_way(self):
+        from codefactory.analyzers import parallel
+
+        root = repo({f"f{i}.py": "x" * i for i in range(80)})
+        items = [(f"f{i}.py", (str(root), f"f{i}.py")) for i in range(80)]
+        with mock.patch.object(parallel, "workers", return_value=2):
+            out = parallel.run(root, "t", items, _length, cache=False)
+        self.assertEqual({f"f{i}.py": {"n": i} for i in range(1, 80)} | {"f0.py": {"n": 0}}, out)
 
 
 if __name__ == "__main__":

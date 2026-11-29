@@ -25,6 +25,17 @@ CHUNK = 16
 _MEMO: dict[tuple[str, str, str], dict[str, list]] = {}
 
 
+def pool_context():
+    """How worker processes start: from a clean server process (forkserver) where there is one, not by forking this
+    one. Forking copies the process with other threads' locks held (the TypeScript analyzer's thread, the warm-up's),
+    and a copy waiting on a lock no thread will release hangs the run (a gate's analysis of apache/answer, 8.9 s
+    alone, sat 30 minutes). Python 3.14 starts workers this way by default."""
+    import multiprocessing
+
+    methods = multiprocessing.get_all_start_methods()
+    return multiprocessing.get_context("forkserver" if "forkserver" in methods else None)
+
+
 def workers() -> int:
     env = os.environ.get("CODEFACTORY_JOBS")
     if env and env.isdigit():
@@ -109,7 +120,7 @@ def run(
     if len(todo) >= MIN_PARALLEL and n > 1:
         try:
             lower = {"initializer": os.nice, "initargs": (nice,)} if nice and hasattr(os, "nice") else {}
-            with ProcessPoolExecutor(max_workers=n, **lower) as pool:
+            with ProcessPoolExecutor(max_workers=n, mp_context=pool_context(), **lower) as pool:
                 results = list(pool.map(_call, [(work, a) for _, a in todo], chunksize=CHUNK))
         except (OSError, RuntimeError, ImportError):  # no process support here (some sandboxes): do it in-process
             results = [work(*a) for _, a in todo]

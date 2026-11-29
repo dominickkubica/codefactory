@@ -70,7 +70,7 @@ def signatures(g: Graph, fns: list) -> dict[str, list[int]]:
     import hashlib
     import json
 
-    from .analyzers.parallel import MIN_PARALLEL, workers
+    from .analyzers.parallel import MIN_PARALLEL, pool_context, workers
     from .paths import cache_dir
 
     folder = cache_dir(g.root) if g.root else None
@@ -87,7 +87,7 @@ def signatures(g: Graph, fns: list) -> dict[str, list[int]]:
         from concurrent.futures import ProcessPoolExecutor
 
         try:
-            with ProcessPoolExecutor(max_workers=workers()) as pool:
+            with ProcessPoolExecutor(max_workers=workers(), mp_context=pool_context()) as pool:
                 computed = list(pool.map(_sig_of, [tok for _, tok in missing], chunksize=64))
         except (OSError, RuntimeError, ImportError):
             computed = [_sig_of(tok) for _, tok in missing]
