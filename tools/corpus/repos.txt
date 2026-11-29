@@ -234,7 +234,7 @@ alist-org/alist
 saleor/saleor-dashboard
 keystonejs/keystone
 gogs/gogs
-mastodon/elk
+elk-zone/elk
 redwoodjs/redwood
 sveltejs/kit
 remix-run/remix
