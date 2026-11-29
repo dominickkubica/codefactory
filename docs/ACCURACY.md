@@ -271,6 +271,25 @@ overstate the gain). The checks that hold up on unfamiliar code: network timeout
 queries inside loops (6 of 12), unused and untested code (15 of 24), containers running as root (7 of 12), and among
 the hints endpoints without an auth check (0 of 12), data flow (0 of 12) and plain-HTTP URLs (1 of 12).
 
+### Round 11: no gain, and where the rest of the error is
+
+Thirty more repositories (`# Round 11`), frozen with main before the round's fixes, which came from round 10's
+labels: a function named by its import path in a string is used (frappe's hooks, Django settings, Celery, entry
+points); Python's `on_<event>` methods are called by their framework; what a package's `__init__.py` imports is its
+API; a function under a caching decorator does its I/O once. Six reviewers labeled 298 locations, blind.
+
+Counted precision stayed at **47%** (weighted; 59% as sampled, both versions): the fixes changed 15 of 3,761 counted
+locations on these repositories. They are right, but the patterns are rare outside the code they came from, which is
+the point where fixing one pattern at a time stops paying. What holds the figure down is a few checks with many
+locations each, wrong for reasons a call graph can't see: important code no test reaches (3 of 12 right, 1,197
+locations: tests reach code through HTTP, end-to-end runs and fixtures), unused code (5 of 12, 701), copied logic
+(6 of 12, 676) and queries inside loops (4 of 12, 261).
+
+Unused code is now a hint: 10 right of 24 on rounds 10 and 11 with the current code, 22 of 61 (36%, 95% interval
+25-49%) pooled over rounds 8-11, under the rule that a check right less than half the time on code nobody tuned
+against is listed, not counted. Queries inside loops (11 of 22 on rounds 10-11 with the current code) and containers
+(24 of 50 pooled) sit at the line and stay counted.
+
 ### Round 10: loops that iterate nothing, code not written here, Puppeteer, containers that don't ship
 
 Thirty more repositories (`# Round 10`: Python, Ruby, PHP, Go, Rust, Java, Kotlin, C#, Swift, TypeScript, Elixir),
@@ -400,6 +419,16 @@ the reader. Per check:
 | Module-level mutable state | the module-level value is reassigned or mutated after import | it's never changed after it's set up, or it's a type or constant |
 | Import loops | every edge of the loop is an import that runs when the module loads | an edge is type-only (`import type`, `TYPE_CHECKING`) or inside a function, or the loop doesn't exist |
 | Unused code | nothing calls or refers to the function | it's called, exported as public API of a library, invoked by a framework (route, hook, override, decorator, reflection) or used by a test |
+
+Settled after round 11, before round 12 is labeled (raised by round 11's labelers):
+
+- **An empty catch around one expected failure in JavaScript** (`JSON.parse`, `localStorage`, a health poll's fetch):
+  wrong, as `except KeyError: pass` is in Python. JavaScript can't name the error type, so the code around it decides:
+  the try holds only the call that's expected to fail.
+- **Array searches inside loops**: right when the array searched is loaded data that grows (rows, API results); wrong
+  when it's a fixed small list (options, a few directories, a route's own files).
+- **A timeout set by the platform's or the app's own network client** (a configured client the call goes through):
+  a timeout set, so wrong for network calls without one.
 
 Settled after round 10, before round 11 is labeled (raised by round 10's labelers):
 
