@@ -63,7 +63,7 @@ class JsMockTest(unittest.TestCase):
         self.assertNotIn("CredentialRepository.findFirstByIdWithKeyAndUser", names)
         r = review(files)
         r.run()
-        found = next(f for f in r.findings if f.title.startswith("Important code no test reaches"))
+        found = next(f for f in r.findings + r.hints if f.title.startswith("Important code no test reaches"))
         self.assertTrue(any("findFirstByIdWithKeyAndUser" in e for e in found.evidence), found.evidence)
         # a test that runs the real query reaches it
         repo_test = ("import { test } from 'vitest';\nimport { CredentialRepository } from './CredentialRepository';\n"

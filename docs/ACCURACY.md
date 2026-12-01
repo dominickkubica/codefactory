@@ -271,14 +271,17 @@ overstate the gain). The checks that hold up on unfamiliar code: network timeout
 queries inside loops (6 of 12), unused and untested code (15 of 24), containers running as root (7 of 12), and among
 the hints endpoints without an auth check (0 of 12), data flow (0 of 12) and plain-HTTP URLs (1 of 12).
 
-### Hints from pooled rounds 8-12
+### Hints: 60% or better to be counted
 
-Five more checks were right less than half the time pooled over the held-out rounds 8-12 (150 repositories, blind
-labels), so under the rule above they're listed as hints, not counted: queries or requests inside loops 28 of 60
-(47%, 95% interval 35-59%; whether a loop runs per row, or the call batches, is in data the graph doesn't see),
-privileged containers 4 of 9, `rm -rf` on a variable 2 of 14, docker-compose passwords 1 of 9, Swift retain cycles 1
-of 9. Important code no test reaches (30 of 59, 51%) and copied logic (36 of 60, 60%) stay counted. The export now
-lists every location of a hint, as it does a finding's.
+A check now has to be right at least 60% of the time on held-out code to be counted; below that it's listed as a
+hint, and it's counted again once a measurement puts it at 60% or better. Pooled over the held-out rounds 8-12 (150
+repositories, blind labels), these moved to hints: queries or requests inside loops 28 of 60 (47%; whether a loop
+runs per row, or the call batches, is in data the graph doesn't see), important code no test reaches 30 of 59 (51%),
+containers running as root 31 of 56 (55%), privileged containers 4 of 9, `rm -rf` on a variable 2 of 14,
+docker-compose passwords 1 of 9, Swift retain cycles 1 of 9, and on small samples plain-HTTP app config 3 of 6,
+session cookies 0 of 4, page assets over plain HTTP 0 of 4, fork code with secrets 0 of 4, privacy manifests 1 of 4,
+Kubernetes host access 0 of 2, committed Kubernetes Secrets 0 of 1 and error boundaries 1 of 2. Copied logic (36 of
+60, 60%) stays counted, at the line. The export lists every location of a hint, as it does a finding's.
 
 ### Round 12: test reach, measured where nobody tuned it
 

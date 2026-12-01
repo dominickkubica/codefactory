@@ -243,7 +243,7 @@ def markdown(doc: dict) -> str:
         out += [
             "## Hints",
             "",
-            "Not findings: checks that are right less than half the time on real code, because the "
+            "Not findings: checks that are right less than 60% of the time on real code, because the "
             "answer depends on what the code doesn't show (how big a list gets, whether a file deploys). Glance, don't "
             "triage.",
             "",

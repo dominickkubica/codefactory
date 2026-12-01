@@ -11,7 +11,7 @@ def untested(files):
     root = repo(files)
     r = Review(build(root, cache=False).to_dict(), root)
     r.run()
-    f = next((f for f in r.findings if f.title.startswith("Important code no test reaches")), None)
+    f = next((f for f in r.findings + r.hints if f.title.startswith("Important code no test reaches")), None)
     return " ".join(f.evidence) if f else ""
 
 

@@ -140,11 +140,18 @@ HINT = re.compile(
     # unused code: 10 right of 24 on rounds 10-11's held-out samples with the current code (36% pooled over rounds
     # 8-11): frameworks, dotted-path registrations, re-exports and dynamic dispatch call far more than a graph sees
     r"Unused code|"
-    # under half right pooled over held-out rounds 8-12 (docs/ACCURACY.md, round 12): queries inside loops 28/60
-    # (whether a loop runs per row, or a call batches, is decided by data the graph doesn't see), privileged
-    # containers 4/9, `rm -rf` on a variable 2/14, docker-compose passwords 1/9, Swift retain cycles 1/9
+    # under 60% right pooled over held-out rounds 8-12 (docs/ACCURACY.md): a check is counted once it's measured at
+    # 60% or better. Queries inside loops 28/60 (whether a loop runs per row, or a call batches, is decided by data
+    # the graph doesn't see), important code no test reaches 30/59, containers as root 31/56, privileged
+    # containers 4/9, `rm -rf` on a variable 2/14, docker-compose passwords 1/9, Swift retain cycles 1/9, and on
+    # small samples: plain-HTTP app config 3/6, session cookies 0/4, page assets over HTTP 0/4, fork code with
+    # secrets 0/4, privacy manifest 1/4, Kubernetes host access 0/2 and committed Secrets 0/1, error boundary 1/2
     r"Queries or requests inside loops|Privileged containers or the host's network|`rm -rf` on a variable|"
-    r"Passwords written into docker-compose|Possible retain cycles"
+    r"Passwords written into docker-compose|Possible retain cycles|Important code no test reaches|"
+    r"Container runs as root|App allows unencrypted HTTP|Session cookies without Secure|"
+    r"Pages loading scripts, styles or forms over plain HTTP|Workflow runs a fork's code|"
+    r"Required-reason API without a privacy manifest|Pods using the node's network|"
+    r"Kubernetes Secrets committed with their values|No error boundary around the UI"
 )
 
 
@@ -1553,7 +1560,7 @@ class Review:
                 f.data["hotspot"] = hot
         self.findings.sort(key=lambda f: (SEV.index(f.severity), not f.data.get("hotspot"), -len(f.evidence) - f.more))
         # checks whose answer depends on what the code can't show (how big a list gets, whether a compose file deploys,
-        # whether anyone requests a URL): measured right less than half the time on real repositories, so they're
+        # whether anyone requests a URL): measured right less than 60% of the time on real repositories, so they're
         # listed as hints, not counted as findings (docs/ACCURACY.md)
         self.hints = [f for f in self.findings if HINT.match(f.title)]
         self.findings = [f for f in self.findings if not HINT.match(f.title)]
@@ -1739,7 +1746,7 @@ class Review:
             out += [
                 "### Hints",
                 "",
-                "Not counted as findings: these checks are right less than half the time on real code "
+                "Not counted as findings: these checks are right less than 60% of the time on real code "
                 "(docs/ACCURACY.md), because the answer depends on what the code doesn't show. Worth a glance.",
                 "",
             ]
