@@ -127,7 +127,7 @@ RULES = [
         "app stores as needing the most care; logs and plain storage end up in backups, crash reports and support tickets.",
     ),
     Rule(
-        r"^Important code no test reaches", lambda p: p.local_first, "High",
+        r"^Important code no test (?:reaches|ran)", lambda p: p.local_first, "High",
         lambda p: "local-first: the device holds the only copy of the user's data, so an untested write that goes wrong "
         "can't be restored from a server.",
         evidence=WRITE_WORDS.pattern,

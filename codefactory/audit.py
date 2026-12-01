@@ -153,7 +153,10 @@ def _drops_root(root: Path, dockerfile: Path, text: str) -> bool:
     return False
 
 
-SU_RUN = re.compile(r"\bsu\s+(?:-[\w-]+\s+)*[\"'$\w{}-]+\s+-c\b|\bexec\s+su\b")
+SU_RUN = re.compile(
+    r"\bsu\s+(?:-[\w-]+\s+)*[\"'$\w{}-]+\s+-c\b|\bexec\s+su\b"
+    r"|\bsudo\s+(?:-[A-Za-z]+\s+)*-u\s+(?!root\b|0\b)[\"'$\w{}-]"  # (consul's entrypoint: `sudo -u consul "$@"`)
+)
 
 
 def _read_in_repo(root: Path, dockerfile: Path, name: str) -> str:
@@ -211,7 +214,9 @@ def dockerfiles(root: Path, files: list[Path], out: dict[str, Check]) -> None:
             text = path.read_text(encoding="utf-8", errors="replace")
         except OSError:
             continue
-        froms = list(FROM.finditer(text))
+        # (a `from …` line continuing a `RUN … \` line is text in a shell command, not an instruction: shuup's echo'd
+        # Python `from django.db import …`)
+        froms = [m for m in FROM.finditer(text) if not text[: m.start()].rstrip("\n").rstrip().endswith("\\")]
         if not froms:
             continue
         users = [u.group(1) for u in USER.finditer(text)]
@@ -227,7 +232,11 @@ def dockerfiles(root: Path, files: list[Path], out: dict[str, Check]) -> None:
         nonroot = re.search(r"nonroot|distroless|chainguard|rootless|unprivileged", final, re.I)
         # a base image other Dockerfiles build on (`Dockerfile.base`, `images/n8n-base/`): the shipped one sets USER
         base = re.search(r"(?:^|/)Dockerfile\.base$|(?:^|/)base\.Dockerfile$|(?:^|[/_-])base/Dockerfile(?:\.[\w-]+)?$", rel, re.I)
-        exempt = dev or nonroot or base or is_vendored(rel) or _base_drops_root(final, text) or _drops_root(root, path, text)
+        # (a final `FROM scratch` stage with no CMD or ENTRYPOINT runs nothing: it carries a built file out, lapce's .deb)
+        stage = text[froms[-1].start() :]
+        carrier = froms[-1].group(1).lower() == "scratch" and not re.search(r"^\s*(?:CMD|ENTRYPOINT)\b", stage, re.M | re.I)
+        exempt = (dev or nonroot or base or carrier or is_vendored(rel) or _base_drops_root(final, text)
+                  or _drops_root(root, path, text))  # fmt: skip
         if (not users or users[-1] in ("root", "0", "0:0")) and not exempt:
             out["docker_root"].hits.append(Evidence(rel, _line(text, froms[-1].start()), f"no USER after {froms[-1].group(1)}"))
         for m in froms:

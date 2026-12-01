@@ -76,6 +76,7 @@ VERIFY_BY_TITLE = [
     ),
     (r"^Very long functions", "Is the length logic, or data (a table, a mapping, generated code) that reads fine long?"),
     (r"^Unused code", "Search for each name, including strings and config: frameworks and plugins call code by name."),
+    (r"no test ran \(.*measured by coverage", "Rerun the tests with coverage if the report is old: it shows what ran."),
     (
         r"no test reaches",
         "Search the tests for each name and its route (tests often call handlers through an HTTP "

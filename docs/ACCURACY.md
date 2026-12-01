@@ -283,6 +283,19 @@ session cookies 0 of 4, page assets over plain HTTP 0 of 4, fork code with secre
 Kubernetes host access 0 of 2, committed Kubernetes Secrets 0 of 1 and error boundaries 1 of 2. Copied logic (36 of
 60, 60%) stays counted, at the line. The export lists every location of a hint, as it does a finding's.
 
+### What the wrong labels of the hinted checks say
+
+Sorting every wrong label of the checks moved to hints by its reason: important code no test reaches was wrong 61
+times, 58 of them because a test did run the code by a path a call graph can't see (an HTTP client, a fixture, a
+signal), not because the code wasn't important. So the estimate stays a hint, and its text says how to make it exact:
+run the tests with coverage, and with a report covering the code the finding reads "Important code no test ran
+(…, measured by coverage)" and is counted. Containers as root was wrong 57 times: 32 images that don't ship (build,
+development, CI), 15 that drop root before the program runs. Four of those causes are now recognized: a final
+`FROM scratch` stage with no CMD or ENTRYPOINT runs nothing; `sudo -u <user>` in an entrypoint script drops root; a
+`from …` line continuing a `RUN … \` line is shell text, not an instruction; development images under `gitpod/`,
+`.dev/`, `develop/`, `cross/` or `scripts/`. Queries inside loops (90 wrong: 30 batched or cached, 22 bounded loops,
+11 not per item) needs data the graph doesn't have, and stays a hint.
+
 ### Round 12: test reach, measured where nobody tuned it
 
 Thirty more repositories (`# Round 12`), frozen with main before the round's work, which went to one check:

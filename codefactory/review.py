@@ -1341,7 +1341,13 @@ class Review:
         )
         if risky:
             self.add(
-                f"Important code no test reaches ({_n(len(risky), 'function')})",
+                # (measured: every one of them is in a file the coverage report covers, so it's what ran, not a guess,
+                # and counted; estimated from the call graph it's a hint, 30 of 59 right on held-out code)
+                (
+                    f"Important code no test ran ({_n(len(risky), 'function')}, measured by coverage)"
+                    if self.coverage and all(f["file"] in self.coverage.seen for f in risky)
+                    else f"Important code no test reaches ({_n(len(risky), 'function')})"
+                ),  # fmt: skip
                 "Medium",
                 "Testing",
                 [
@@ -1867,7 +1873,11 @@ class Review:
             return (
                 f" Measured from {self.coverage.source} ({self.coverage.written}); rerun the tests with coverage to refresh it."
             )
-        return " Estimated from which functions tests call (no coverage report found: coverage/lcov.info, coverage.json)."
+        return (
+            " Estimated from which functions tests call, which misses tests that run code through HTTP, fixtures or a"
+            " framework. To make it exact, run the tests with coverage (`pytest --cov --cov-report=json`, `vitest run"
+            " --coverage`, `jest --coverage`): codefactory reads coverage.json or coverage/lcov.info and reports what ran."
+        )
 
     def _loads_data(self) -> set[str]:
         """Functions that read from a database, the network or files, themselves or through a function they call."""

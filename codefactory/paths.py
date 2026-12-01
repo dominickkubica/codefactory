@@ -279,7 +279,7 @@ def write_file(path, text: str) -> None:
 DEV_DIRS = re.compile(
     r"(?:^|/)(?:\.devcontainer|\.codesandbox|\.gitpod|\.oss-scanner|devcontainer|playwright|cypress|e2e|benchmarks?|bench|"
     r"perf|load-?tests?|releasing|docs?|examples?|samples?|demos?|playgrounds?|sandbox|fixtures|integration|dev|"
-    r"development|local|testing|tests?|packaging|tools)/",
+    r"development|local|testing|tests?|packaging|tools|gitpod|\.dev|develop|cross|scripts)/",
     re.I,
 )
 DEV_NAME = re.compile(r"(?:^|[._-])(?:dev|devel|development|local|test|tests|testing|ci|e2e|playwright|cypress|override|"
