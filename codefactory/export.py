@@ -248,7 +248,7 @@ def markdown(doc: dict) -> str:
             "triage.",
             "",
         ]
-        out += [f"- **{h['title']}**: " + "; ".join(h["locations"][:5]) for h in doc["hints"]] + [""]
+        out += [f"- **{h['title']}**: " + "; ".join(h["locations"]) for h in doc["hints"]] + [""]  # (all: an audit is complete)
     if doc["other_fixes"]:
         out += ["## Other ready-made fixes", ""] + [_task_md(t) for t in doc["other_fixes"]] + [""]
     out += ["## What this audit didn't check", ""] + [f"- {x}" for x in doc["limits"]]

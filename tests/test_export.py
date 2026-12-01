@@ -73,11 +73,10 @@ class ExportTest(unittest.TestCase):
         self.assertEqual(keys, sorted(keys))  # severity, then complexity
         self.assertEqual(len({i for i, _, _ in rows}), len(rows))  # ids are unique
         self.assertNotIn("4eC39Hq", text)  # a secret, cut to 4 characters like everywhere else
-        section = re.split(r"\n#{2,3} ", text.split("· Queries or requests inside loops", 1)[1], maxsplit=1)[0]
-        n1 = section.split("**Impact:**", 1)[0]
-        self.assertEqual(sum(f"job{n}.py:" in n1 for n in range(9)), 9)  # every location, not the first six
+        # (queries inside loops is a hint now: its line still lists every location, not the first five)
+        n1 = next(ln for ln in text.split("## Hints", 1)[1].splitlines() if "Queries or requests inside loops" in ln)
+        self.assertEqual(sum(f"job{n}.py:" in n1 for n in range(9)), 9)
         self.assertNotIn("more", n1)
-        self.assertNotIn("Batch the writes", section)  # filed under the writes finding, not the N+1 one
         self.assertIn("**Writes inside loops in 1 place**", text.split("## Hints", 1)[1])  # a hint, not a finding
         self.assertIn("Batch the writes in remove", text.split("## Other ready-made fixes", 1)[1])
 
@@ -89,8 +88,10 @@ class ExportTest(unittest.TestCase):
         self.assertEqual(set(f) >= {"id", "severity", "complexity", "area", "confidence", "locations", "fix", "verify"}, True)
         (root / "job9.py").write_text((root / "job0.py").read_text().replace("fetch0", "fetch9"), encoding="utf-8")
         again = json.loads(export(build(root, cache=False).to_dict(), root, as_json=True))
-        loops = lambda d: next(x["id"] for x in d["findings"] if "inside loops" in x["title"])  # noqa: E731
-        self.assertEqual(loops(doc), loops(again))  # 9 places or 10: the same finding, the same id
+        ids = lambda d: {re.sub(r"\(.*?\)", "", x["title"]): x["id"] for x in d["findings"]}  # noqa: E731
+        common = ids(doc).keys() & ids(again).keys()
+        self.assertTrue(common)
+        self.assertEqual({t: ids(doc)[t] for t in common}, {t: ids(again)[t] for t in common})  # counts change, ids don't
 
     def test_default_files_are_named_and_dated(self):
         import os

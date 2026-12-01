@@ -271,6 +271,15 @@ overstate the gain). The checks that hold up on unfamiliar code: network timeout
 queries inside loops (6 of 12), unused and untested code (15 of 24), containers running as root (7 of 12), and among
 the hints endpoints without an auth check (0 of 12), data flow (0 of 12) and plain-HTTP URLs (1 of 12).
 
+### Hints from pooled rounds 8-12
+
+Five more checks were right less than half the time pooled over the held-out rounds 8-12 (150 repositories, blind
+labels), so under the rule above they're listed as hints, not counted: queries or requests inside loops 28 of 60
+(47%, 95% interval 35-59%; whether a loop runs per row, or the call batches, is in data the graph doesn't see),
+privileged containers 4 of 9, `rm -rf` on a variable 2 of 14, docker-compose passwords 1 of 9, Swift retain cycles 1
+of 9. Important code no test reaches (30 of 59, 51%) and copied logic (36 of 60, 60%) stay counted. The export now
+lists every location of a hint, as it does a finding's.
+
 ### Round 12: test reach, measured where nobody tuned it
 
 Thirty more repositories (`# Round 12`), frozen with main before the round's work, which went to one check:

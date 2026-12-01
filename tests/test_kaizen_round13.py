@@ -100,5 +100,21 @@ def reached_ids(files: dict) -> set[str]:
     return set(Review(build(root, cache=False).to_dict(), root).reached)
 
 
+class PooledHintsTest(unittest.TestCase):
+    def test_checks_under_half_right_pooled_are_hints(self):
+        from codefactory.review import HINT
+
+        for title in ("Queries or requests inside loops (N+1) in 3 places", "Privileged containers or the host's network (docker-compose)",
+                      "`rm -rf` on a variable that may be empty", "Passwords written into docker-compose",
+                      "Possible retain cycles: closures kept by self that capture it"):  # fmt: skip
+            self.assertTrue(HINT.match(title), title)
+        for title in (
+            "Network calls without a timeout",
+            "Important code no test reaches (4 functions)",
+            "Copied logic in 2 groups",
+        ):
+            self.assertFalse(HINT.match(title), title)  # (at or over half: still counted)
+
+
 if __name__ == "__main__":
     unittest.main()

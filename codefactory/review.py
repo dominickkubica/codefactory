@@ -139,7 +139,12 @@ HINT = re.compile(
     r"SQL assembled from strings|"
     # unused code: 10 right of 24 on rounds 10-11's held-out samples with the current code (36% pooled over rounds
     # 8-11): frameworks, dotted-path registrations, re-exports and dynamic dispatch call far more than a graph sees
-    r"Unused code"
+    r"Unused code|"
+    # under half right pooled over held-out rounds 8-12 (docs/ACCURACY.md, round 12): queries inside loops 28/60
+    # (whether a loop runs per row, or a call batches, is decided by data the graph doesn't see), privileged
+    # containers 4/9, `rm -rf` on a variable 2/14, docker-compose passwords 1/9, Swift retain cycles 1/9
+    r"Queries or requests inside loops|Privileged containers or the host's network|`rm -rf` on a variable|"
+    r"Passwords written into docker-compose|Possible retain cycles"
 )
 
 
