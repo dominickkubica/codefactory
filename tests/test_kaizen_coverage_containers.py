@@ -81,12 +81,14 @@ class ContainerRootTest(unittest.TestCase):
     def test_development_image_folders(self):
         files = {
             ".dev/dockerfile": "FROM php:8.4-apache\n",
-            "docker/develop/plucky/Dockerfile": "FROM ubuntu:plucky\n",
+            "docker/develop/plucky/Dockerfile": "FROM ubuntu:plucky\nRUN apt-get install -y gcc\nCMD tail -f /dev/null\n",
+            # (photoprism: develop/jammy-slim is the base of the shipped image, with an entrypoint: still flagged)
+            "docker/develop/jammy-slim/Dockerfile": 'FROM ubuntu:jammy\nENTRYPOINT ["/init"]\n',
             ".docker/cross/aarch64.Dockerfile": "FROM ubuntu:22.04\n",
             "support/docker/gitpod/Dockerfile": "FROM gitpod/workspace-postgres\n",
             "docker/Dockerfile": "FROM node:22\n",  # (the shipped one is still flagged)
         }
-        self.assertEqual(root_hits(files), ["docker/Dockerfile"])
+        self.assertEqual(root_hits(files), ["docker/Dockerfile", "docker/develop/jammy-slim/Dockerfile"])
 
 
 if __name__ == "__main__":

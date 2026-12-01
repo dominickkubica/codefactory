@@ -292,8 +292,9 @@ run the tests with coverage, and with a report covering the code the finding rea
 (…, measured by coverage)" and is counted. Containers as root was wrong 57 times: 32 images that don't ship (build,
 development, CI), 15 that drop root before the program runs. Four of those causes are now recognized: a final
 `FROM scratch` stage with no CMD or ENTRYPOINT runs nothing; `sudo -u <user>` in an entrypoint script drops root; a
-`from …` line continuing a `RUN … \` line is shell text, not an instruction; development images under `gitpod/`,
-`.dev/`, `develop/`, `cross/` or `scripts/`. Queries inside loops (90 wrong: 30 batched or cached, 22 bounded loops,
+`from …` line continuing a `RUN … \` line is shell text, not an instruction; a container kept idle
+(`CMD tail -f /dev/null`, `sleep infinity`) is a build box, not a service; development images under `gitpod/`,
+`.dev/`, `cross/` or `scripts/`. (Not `develop/`: photoprism's develop/*-slim images are the shipped image's base.) Queries inside loops (90 wrong: 30 batched or cached, 22 bounded loops,
 11 not per item) needs data the graph doesn't have, and stays a hint.
 
 ### Round 12: test reach, measured where nobody tuned it

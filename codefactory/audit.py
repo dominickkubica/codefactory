@@ -235,7 +235,11 @@ def dockerfiles(root: Path, files: list[Path], out: dict[str, Check]) -> None:
         # (a final `FROM scratch` stage with no CMD or ENTRYPOINT runs nothing: it carries a built file out, lapce's .deb)
         stage = text[froms[-1].start() :]
         carrier = froms[-1].group(1).lower() == "scratch" and not re.search(r"^\s*(?:CMD|ENTRYPOINT)\b", stage, re.M | re.I)
-        exempt = (dev or nonroot or base or carrier or is_vendored(rel) or _base_drops_root(final, text)
+        # (a container kept idle to exec into, `CMD tail -f /dev/null` / `sleep infinity`, is a build or development
+        # box, not a service: photoprism's docker/develop/plucky; its develop/*-slim images are runtime bases and ship)
+        idle = re.search(r"""^\s*CMD\s+\[?\s*"?(?:tail"?\s*,?\s*"?-f"?\s*,?\s*"?/dev/null|sleep"?\s*,?\s*"?infinity)""",
+                         stage, re.M | re.I)  # fmt: skip
+        exempt = (dev or nonroot or base or carrier or idle or is_vendored(rel) or _base_drops_root(final, text)
                   or _drops_root(root, path, text))  # fmt: skip
         if (not users or users[-1] in ("root", "0", "0:0")) and not exempt:
             out["docker_root"].hits.append(Evidence(rel, _line(text, froms[-1].start()), f"no USER after {froms[-1].group(1)}"))
