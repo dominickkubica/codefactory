@@ -1,4 +1,175 @@
 {
+ "0xMassi/webclaw|Downloads piped straight into a shell|setup.sh:280": {
+  "repo": "0xMassi/webclaw",
+  "check": "Downloads piped straight into a shell",
+  "severity": "Medium",
+  "location": "`setup.sh:280` curl -fsSL https://ollama.ai/install.sh | sh",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "0xMassi/webclaw|Queries or requests inside loops (N) in N place|crates/webclaw-fetch/src/map.rs:563": {
+  "repo": "0xMassi/webclaw",
+  "check": "Queries or requests inside loops (N) in N place",
+  "severity": "Medium",
+  "location": "`crates/webclaw-fetch/src/map.rs:563` IndexUrls.add_lines: IndexUrls.add_lines calls IndexUrls.add() inside a loop (line 563), and that reaches self.http.get() — `self.add(&raw);`",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "AgenticResourceRegistry/AgenticResourceRegistry|Container runs as root|docker/Dockerfile.web:46": {
+  "repo": "AgenticResourceRegistry/AgenticResourceRegistry",
+  "check": "Container runs as root",
+  "severity": "Medium",
+  "location": "`docker/Dockerfile.web:46` no USER after nginx:alpine@sha256:4a73073bd557c65b759505da037898b61f1be6cbcc3c2c3aeac22d2a470c1752 — `FROM nginx:alpine@sha256:4a73073bd557c65b759505da037898b61f1be6cbcc3c2c3aeac22d2a470c1752 AS runner`",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "AgenticResourceRegistry/AgenticResourceRegistry|File or program operations inside loops in N place|observal-server/services/review/ci.py:583": {
+  "repo": "AgenticResourceRegistry/AgenticResourceRegistry",
+  "check": "File or program operations inside loops in N place",
+  "severity": "Low",
+  "location": "`observal-server/services/review/ci.py:583` _read_lockfiles — `for line in req.read_text(errors=\"replace\").splitlines():`",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "AgenticResourceRegistry/AgenticResourceRegistry|File or program operations inside loops in N place|observal_cli/harness/cursor.py:106": {
+  "repo": "AgenticResourceRegistry/AgenticResourceRegistry",
+  "check": "File or program operations inside loops in N place",
+  "severity": "Low",
+  "location": "`observal_cli/harness/cursor.py:106` CursorAdapter.related_session_sources — `paths = {path for directory in directories if directory.is_dir() for path in directory.glob(\"agent-*.jsonl\")}`",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "AgenticResourceRegistry/AgenticResourceRegistry|File or program operations inside loops in N place|packages/pi-extension/extensions/observal.ts:2317": {
+  "repo": "AgenticResourceRegistry/AgenticResourceRegistry",
+  "check": "File or program operations inside loops in N place",
+  "severity": "Low",
+  "location": "`packages/pi-extension/extensions/observal.ts:2317` recoverStaleSessions — `if (readCursor(sessionId).finalized) recovered++;`",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "AgenticResourceRegistry/AgenticResourceRegistry|JWT checks turned off|observal-server/api/routes/auth.py:1434": {
+  "repo": "AgenticResourceRegistry/AgenticResourceRegistry",
+  "check": "JWT checks turned off",
+  "severity": "High",
+  "location": "`observal-server/api/routes/auth.py:1434` claims = pyjwt.decode(id_token, options={\"verify_signature\": False})",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "AgenticResourceRegistry/AgenticResourceRegistry|Module-level mutable state (N place)|observal_cli/client.py:87": {
+  "repo": "AgenticResourceRegistry/AgenticResourceRegistry",
+  "check": "Module-level mutable state (N place)",
+  "severity": "Medium",
+  "location": "`observal_cli/client.py:87` global _version_enforced",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "AgenticResourceRegistry/AgenticResourceRegistry|Network calls without a timeout|web/src/pages/login.tsx:114": {
+  "repo": "AgenticResourceRegistry/AgenticResourceRegistry",
+  "check": "Network calls without a timeout",
+  "severity": "Medium",
+  "location": "`web/src/pages/login.tsx:114` const res = await fetch(`/api/v1/sso/saml/exchange?token_id=${samlTokenId}`, {",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "AgenticResourceRegistry/AgenticResourceRegistry|Personal data in unencrypted storage|web/src/lib/api.ts:210": {
+  "repo": "AgenticResourceRegistry/AgenticResourceRegistry",
+  "check": "Personal data in unencrypted storage",
+  "severity": "Medium",
+  "location": "`web/src/lib/api.ts:210` localStorage.setItem(STORAGE_KEY_USER_EMAIL, email);",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "AgenticResourceRegistry/AgenticResourceRegistry|Privileged or root containers (Kubernetes)|infra/helm/observal/templates/init-job.yaml:35": {
+  "repo": "AgenticResourceRegistry/AgenticResourceRegistry",
+  "check": "Privileged or root containers (Kubernetes)",
+  "severity": "Medium",
+  "location": "`infra/helm/observal/templates/init-job.yaml:35` runAsUser: 0",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "AgenticResourceRegistry/AgenticResourceRegistry|Request data reaches dangerous calls (N proven flow)|observal-server/api/routes/inbox.py:296": {
+  "repo": "AgenticResourceRegistry/AgenticResourceRegistry",
+  "check": "Request data reaches dangerous calls (N proven flow)",
+  "severity": "Critical",
+  "location": "`observal-server/api/routes/inbox.py:296` inbox_count: parameter `facet_state` of GET /count → inbox_count → db.execute() — `await db.execute(select(func.count()).select_from(scoped.where(InboxItem.read_at.is_(None)).subquery()))`",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "AgenticResourceRegistry/AgenticResourceRegistry|Request data reaches dangerous calls (N proven flow)|observal-server/api/routes/scim.py:136": {
+  "repo": "AgenticResourceRegistry/AgenticResourceRegistry",
+  "check": "Request data reaches dangerous calls (N proven flow)",
+  "severity": "Critical",
+  "location": "`observal-server/api/routes/scim.py:136` list_users: parameter `filter` of GET /Users → list_users → db.execute() — `total = (await db.execute(select(func.count()).select_from(q.subquery()))).scalar() or 0`",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "AgenticResourceRegistry/AgenticResourceRegistry|Request data reaches dangerous calls (N proven flow)|observal-server/services/skill_folder_edit.py:140": {
+  "repo": "AgenticResourceRegistry/AgenticResourceRegistry",
+  "check": "Request data reaches dangerous calls (N proven flow)",
+  "severity": "Critical",
+  "location": "`observal-server/services/skill_folder_edit.py:140` apply_file_operations: parameter `req` of PATCH /{listing_id}/versions/{version_id}/files → patch_skill_files → apply_file_operations(patch) → remove() — `remove(operation.path)`",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "AgenticResourceRegistry/AgenticResourceRegistry|SQL assembled from strings|observal-server/alembic/versions/020_remove_legacy_scope.py:153": {
+  "repo": "AgenticResourceRegistry/AgenticResourceRegistry",
+  "check": "SQL assembled from strings",
+  "severity": "High",
+  "location": "`observal-server/alembic/versions/020_remove_legacy_scope.py:153` op.execute(f'ALTER TABLE IF EXISTS \"{table}\" DROP COLUMN IF EXISTS \"{column}\"')  (interpolates: table, column)  (no endpoint reaches it)",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "AgenticResourceRegistry/AgenticResourceRegistry|SQL assembled from strings|observal-server/services/clickhouse/migrations.py:99": {
+  "repo": "AgenticResourceRegistry/AgenticResourceRegistry",
+  "check": "SQL assembled from strings",
+  "severity": "High",
+  "location": "`observal-server/services/clickhouse/migrations.py:99` resp = await _client._query(f\"SELECT version FROM {MIGRATIONS_TABLE} FORMAT JSONEachRow\")  (interpolates: text[)  (no endpoint reaches it)",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "AgenticResourceRegistry/AgenticResourceRegistry|Third-party scripts without integrity hashes|web/index.html:60": {
+  "repo": "AgenticResourceRegistry/AgenticResourceRegistry",
+  "check": "Third-party scripts without integrity hashes",
+  "severity": "Medium",
+  "location": "`web/index.html:60` <script src=…d2mvefebd70kbz.cloudfront.net…> without integrity= — `<script src=\"https://d2mvefebd70kbz.cloudfront.net/scripts/019eba61-6a10-76d4-ae9e-a3623efa1378.js\" async></script>`",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "AgenticResourceRegistry/AgenticResourceRegistry|Unused code (N function)|web/src/lib/registry-name.ts:140": {
+  "repo": "AgenticResourceRegistry/AgenticResourceRegistry",
+  "check": "Unused code (N function)",
+  "severity": "Low",
+  "location": "`web/src/lib/registry-name.ts:140` registryNameWithHandle — `export function registryNameWithHandle(item: QualifiedIdentity | null | undefined, fallbackName = \"\"): string {`",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "AgenticResourceRegistry/AgenticResourceRegistry|Writes inside loops in N place|observal-server/services/component_activity/evidence_projector.py:135": {
+  "repo": "AgenticResourceRegistry/AgenticResourceRegistry",
+  "check": "Writes inside loops in N place",
+  "severity": "Low",
+  "location": "`observal-server/services/component_activity/evidence_projector.py:135` project_session_evidence — `if status == \"pending_mapping\" and await _index_layer(project_id, user_id, layer_hash):`",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
  "Alamofire/Alamofire|`try!` / `as!` that crash on failure (Swift)|Example/Source/AppDelegate.swift:37": {
   "repo": "Alamofire/Alamofire",
   "check": "`try!` / `as!` that crash on failure (Swift)",
@@ -14,6 +185,177 @@
   "location": "`Example/Source/AppDelegate.swift:38` let navigationController = splitViewController.viewControllers.last as! UINavigationController",
   "label": "false",
   "why": "Storyboard-defined view controller hierarchy in an example app; the cast cannot fail on real input."
+ },
+ "Anil-matcha/suparagent|Array searches inside loops over loaded data (N)|desktop/src/native-control.js:192": {
+  "repo": "Anil-matcha/suparagent",
+  "check": "Array searches inside loops over loaded data (N)",
+  "severity": "Low",
+  "location": "`desktop/src/native-control.js:192` NativeControl.start — `this.tools = (listing.tools || []).filter(t => ALLOWED.has(t.name)).map(t => ({ ...t, name: \"native_\" + t.name, inputSchema: { ...t.inputSchema, additionalPr…`",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "Anil-matcha/suparagent|Dynamic code execution (eval / exec / pickle / unsafe YAML)|backend/app/computers/boxd_provider.py:440": {
+  "repo": "Anil-matcha/suparagent",
+  "check": "Dynamic code execution (eval / exec / pickle / unsafe YAML)",
+  "severity": "Medium",
+  "location": "`backend/app/computers/boxd_provider.py:440` return _text(f\"The file is larger than {docker_cli.MAX_FILE_BYTES} bytes; read a part with exec (head, sed -n).\", error=True)  (no endpoint reaches it)",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "Anil-matcha/suparagent|Dynamic code execution (eval / exec / pickle / unsafe YAML)|backend/app/computers/mcp_server.py:194": {
+  "repo": "Anil-matcha/suparagent",
+  "check": "Dynamic code execution (eval / exec / pickle / unsafe YAML)",
+  "severity": "Medium",
+  "location": "`backend/app/computers/mcp_server.py:194` return _text(f\"The file is larger than {docker_cli.MAX_FILE_BYTES} bytes; read a part with exec (head, sed -n).\", error=True)  (no endpoint reaches it)",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "Anil-matcha/suparagent|Dynamic code execution (eval / exec / pickle / unsafe YAML)|scripts/smoke-docker.py:132": {
+  "repo": "Anil-matcha/suparagent",
+  "check": "Dynamic code execution (eval / exec / pickle / unsafe YAML)",
+  "severity": "Medium",
+  "location": "`scripts/smoke-docker.py:132` def exec(self, *command: str, stdin: str | None = None) -> subprocess.CompletedProcess:  (no endpoint reaches it) *(script)*",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "Anil-matcha/suparagent|Endpoints that change data without an auth check (N)|backend/app/routers/computer_viewer.py:87": {
+  "repo": "Anil-matcha/suparagent",
+  "check": "Endpoints that change data without an auth check (N)",
+  "severity": "High",
+  "location": "`POST /computers/{computer_id}/control/heartbeat` (`backend/app/routers/computer_viewer.py:87`) → changes data in `load_instance_id` (`path.read_text, tmp.write_text`)",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "Anil-matcha/suparagent|Endpoints that change data without an auth check (N)|backend/app/routers/computers.py:306": {
+  "repo": "Anil-matcha/suparagent",
+  "check": "Endpoints that change data without an auth check (N)",
+  "severity": "High",
+  "location": "`POST /computers/{computer_id}/start` (`backend/app/routers/computers.py:306`) → changes data in `load_instance_id` (`path.read_text, tmp.write_text`)",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "Anil-matcha/suparagent|Endpoints that change data without an auth check (N)|backend/app/routers/computers.py:376": {
+  "repo": "Anil-matcha/suparagent",
+  "check": "Endpoints that change data without an auth check (N)",
+  "severity": "High",
+  "location": "`POST /computers/{computer_id}/provider-tool` (`backend/app/routers/computers.py:376`) → changes data in `load_instance_id` (`path.read_text, tmp.write_text`)",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "Anil-matcha/suparagent|File or program operations inside loops in N place|backend/app/templates/hire.py:111": {
+  "repo": "Anil-matcha/suparagent",
+  "check": "File or program operations inside loops in N place",
+  "severity": "Low",
+  "location": "`backend/app/templates/hire.py:111` _forget_files — `agent_skills.remove_all(agent_id)`",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "Anil-matcha/suparagent|Important code no test reaches (N function)|backend/build.py:35": {
+  "repo": "Anil-matcha/suparagent",
+  "check": "Important code no test reaches (N function)",
+  "severity": "Medium",
+  "location": "`backend/build.py:35` main: does I/O (shutil.rmtree) — `def main() -> int:`",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "Anil-matcha/suparagent|N error silently swallowed|frontend/components/settings/NotificationsSettings.tsx:57": {
+  "repo": "Anil-matcha/suparagent",
+  "check": "N error silently swallowed",
+  "severity": "High",
+  "location": "`frontend/components/settings/NotificationsSettings.tsx:57` }).catch(() => {});",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "Anil-matcha/suparagent|Queries or requests inside loops (N) in N place|frontend/components/SubmitTask.tsx:209": {
+  "repo": "Anil-matcha/suparagent",
+  "check": "Queries or requests inside loops (N) in N place",
+  "severity": "Medium",
+  "location": "`frontend/components/SubmitTask.tsx:209` SubmitTask.refresh: SubmitTask.refresh calls SubmitTask.startPolling() inside a loop (line 209), and that reaches fetch() — `startPolling(task.id);`",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "Anil-matcha/suparagent|Request data reaches dangerous calls (N proven flow)|backend/app/routers/agents.py:230": {
+  "repo": "Anil-matcha/suparagent",
+  "check": "Request data reaches dangerous calls (N proven flow)",
+  "severity": "Critical",
+  "location": "`backend/app/routers/agents.py:230` _reserve_import_path: parameter `payload` of POST /import → import_agent → _import_package(parsed) → _reserve_import_path(path) → os.open() — `fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)`",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "Anil-matcha/suparagent|Request data reaches dangerous calls (N proven flow)|backend/app/services/claude_accounts.py:147": {
+  "repo": "Anil-matcha/suparagent",
+  "check": "Request data reaches dangerous calls (N proven flow)",
+  "severity": "Critical",
+  "location": "`backend/app/services/claude_accounts.py:147` remove: parameter `account_id` of DELETE /{account_id} → delete_account → remove(account_id) → shutil.rmtree() — `shutil.rmtree(folder, ignore_errors=True)`",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "Anil-matcha/suparagent|Shell `eval` of a variable|scripts/dev.sh:70": {
+  "repo": "Anil-matcha/suparagent",
+  "check": "Shell `eval` of a variable",
+  "severity": "Medium",
+  "location": "`scripts/dev.sh:70` eval \"$env_exports\" *(script)*",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "Anil-matcha/suparagent|Signing key written in the code|scripts/smoke-server-chat.py:42": {
+  "repo": "Anil-matcha/suparagent",
+  "check": "Signing key written in the code",
+  "severity": "High",
+  "location": "`scripts/smoke-server-chat.py:42` SECRET_KEY = \"sk-smoke-test-do-not-store-in-the-clear-0123456789\" *(script)* — `SECRET_KEY = \"sk-s…\"`",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "Anil-matcha/suparagent|Third-party scripts without integrity hashes|desktop-image/motion/blocks/data-chart/data-chart.html:13": {
+  "repo": "Anil-matcha/suparagent",
+  "check": "Third-party scripts without integrity hashes",
+  "severity": "Medium",
+  "location": "`desktop-image/motion/blocks/data-chart/data-chart.html:13` <script src=…cdn.jsdelivr.net…> without integrity= — `<script src=\"https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js\"></script>`",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "Anil-matcha/suparagent|Writes inside loops in N place|backend/app/routers/community_mcp.py:197": {
+  "repo": "Anil-matcha/suparagent",
+  "check": "Writes inside loops in N place",
+  "severity": "Low",
+  "location": "`backend/app/routers/community_mcp.py:197` list_connections — `return [_response(row, await _credential(db, row.slug) is not None) for row in rows]`",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "Anil-matcha/suparagent|Writes inside loops in N place|backend/app/team/bridge.py:36": {
+  "repo": "Anil-matcha/suparagent",
+  "check": "Writes inside loops in N place",
+  "severity": "Low",
+  "location": "`backend/app/team/bridge.py:36` consume_allowed_approval — `await db.commit()`",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "Anil-matcha/suparagent|Writes inside loops in N place|backend/app/team/jobs.py:749": {
+  "repo": "Anil-matcha/suparagent",
+  "check": "Writes inside loops in N place",
+  "severity": "Low",
+  "location": "`backend/app/team/jobs.py:749` Jobs.dispatch_queued — `await self._start(job.id, requeue_if_busy=True)`",
+  "label": null,
+  "why": "",
+  "round": 13
  },
  "AppFlowy-IO/AppFlowy-Cloud|Container runs as root|docker/web/Dockerfile:14": {
   "repo": "AppFlowy-IO/AppFlowy-Cloud",
@@ -1129,6 +1471,465 @@
   "why": "INFOPLIST_KEY_NSCameraUsageDescription is set in project.pbxproj.",
   "round": 7
  },
+ "EKKOLearnAI/ekko-studio|Any website may call this API (CORS *)|packages/server/src/modules/studio/controllers/mcu-devices.ts:14": {
+  "repo": "EKKOLearnAI/ekko-studio",
+  "check": "Any website may call this API (CORS *)",
+  "severity": "Medium",
+  "location": "`packages/server/src/modules/studio/controllers/mcu-devices.ts:14` ctx.set('Access-Control-Allow-Origin', '*')",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "EKKOLearnAI/ekko-studio|Array searches inside loops over loaded data (N)|packages/server/src/modules/hermes/services/providers/model-catalog-cache.ts:501": {
+  "repo": "EKKOLearnAI/ekko-studio",
+  "check": "Array searches inside loops over loaded data (N)",
+  "severity": "Low",
+  "location": "`packages/server/src/modules/hermes/services/providers/model-catalog-cache.ts:501` collectRefreshCandidates — `if (Object.values(configYaml.providers || {}).some((entry: any) => entry.catalog_provider === provider`",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "EKKOLearnAI/ekko-studio|Array searches inside loops over loaded data (N)|packages/server/src/modules/studio/public/safe-file-store.ts:119": {
+  "repo": "EKKOLearnAI/ekko-studio",
+  "check": "Array searches inside loops over loaded data (N)",
+  "severity": "Low",
+  "location": "`packages/server/src/modules/studio/public/safe-file-store.ts:119` SafeFileStore.updateTexts — `if (!paths.includes(this.normalizePath(path))) {`",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "EKKOLearnAI/ekko-studio|Array searches inside loops over loaded data (N)|packages/server/src/modules/studio/services/notifications/run-push.ts:39": {
+  "repo": "EKKOLearnAI/ekko-studio",
+  "check": "Array searches inside loops over loaded data (N)",
+  "severity": "Low",
+  "location": "`packages/server/src/modules/studio/services/notifications/run-push.ts:39` createRunPushConsumer — `const connection = connections.find(row => row.id === device.connection_id && row.user_id === device.user_id`",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "EKKOLearnAI/ekko-studio|Copied logic in N group (~N lines)|packages/mcu/esp32-c3/v1/src/main.cpp:1071": {
+  "repo": "EKKOLearnAI/ekko-studio",
+  "check": "Copied logic in N group (~N lines)",
+  "severity": "Medium",
+  "location": "Merge 2 copies of rememberWifiCredential (identical, ~32 lines): `packages/mcu/esp32-c3/v1/src/main.cpp:1071`, `packages/mcu/esp32-c3/v2/src/main.cpp:1076`",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "EKKOLearnAI/ekko-studio|Copied logic in N group (~N lines)|packages/mcu/esp32-c3/v1/src/main.cpp:4749": {
+  "repo": "EKKOLearnAI/ekko-studio",
+  "check": "Copied logic in N group (~N lines)",
+  "severity": "Medium",
+  "location": "Merge 2 copies of clearMcuSessionByButton (identical, ~42 lines): `packages/mcu/esp32-c3/v1/src/main.cpp:4749`, `packages/mcu/esp32-c3/v2/src/main.cpp:4765`",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "EKKOLearnAI/ekko-studio|Copied logic in N group (~N lines)|packages/server/src/modules/studio/repositories/stt-settings-store.ts:267": {
+  "repo": "EKKOLearnAI/ekko-studio",
+  "check": "Copied logic in N group (~N lines)",
+  "severity": "Medium",
+  "location": "Merge 2 copies of sanitizeStoredSecrets (identical, ~20 lines): `packages/server/src/modules/studio/repositories/stt-settings-store.ts:267`, `packages/server/src/modules/studio/repositories/tts-settings-store.ts:276`",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "EKKOLearnAI/ekko-studio|Dynamic code execution (eval / exec / pickle / unsafe YAML)|packages/ekko-agent/src/tools/computer-use/sdk.ts:6": {
+  "repo": "EKKOLearnAI/ekko-studio",
+  "check": "Dynamic code execution (eval / exec / pickle / unsafe YAML)",
+  "severity": "Medium",
+  "location": "`packages/ekko-agent/src/tools/computer-use/sdk.ts:6` const importSdk = new Function('return import(\"@trycua/cua-driver\")') as () => Promise<CuaSdk>  (no endpoint reaches it)",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "EKKOLearnAI/ekko-studio|Endpoints that change data without an auth check (N)|packages/server/src/modules/hermes/routes/kanban.ts:13": {
+  "repo": "EKKOLearnAI/ekko-studio",
+  "check": "Endpoints that change data without an auth check (N)",
+  "severity": "High",
+  "location": "`POST /api/hermes/kanban/dispatch` (`packages/server/src/modules/hermes/routes/kanban.ts:13`) → changes data in `completeTasks` (`writeFile`)",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "EKKOLearnAI/ekko-studio|Endpoints that change data without an auth check (N)|packages/server/src/modules/hermes/routes/profiles.ts:18": {
+  "repo": "EKKOLearnAI/ekko-studio",
+  "check": "Endpoints that change data without an auth check (N)",
+  "severity": "High",
+  "location": "`POST /api/hermes/profiles/:name/rename` (`packages/server/src/modules/hermes/routes/profiles.ts:18`) → changes data in `importProfile` (`writeFile`)",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "EKKOLearnAI/ekko-studio|Endpoints that change data without an auth check (N)|packages/server/src/modules/studio/routes/app-upload.ts:7": {
+  "repo": "EKKOLearnAI/ekko-studio",
+  "check": "Endpoints that change data without an auth check (N)",
+  "severity": "High",
+  "location": "`PUT /api/studio/app-uploads/:id/chunks` (`packages/server/src/modules/studio/routes/app-upload.ts:7`) → changes data in `openAppUpload` (`writeFile`)",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "EKKOLearnAI/ekko-studio|File or program operations inside loops in N place|packages/ekko-agent/src/directories.ts:561": {
+  "repo": "EKKOLearnAI/ekko-studio",
+  "check": "File or program operations inside loops in N place",
+  "severity": "Low",
+  "location": "`packages/ekko-agent/src/directories.ts:561` hashBuiltinSkillDirectoryInto — `hash.update(readFileSync(fullPath))`",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "EKKOLearnAI/ekko-studio|File or program operations inside loops in N place|packages/server/src/modules/studio/services/plugins/development.ts:185": {
+  "repo": "EKKOLearnAI/ekko-studio",
+  "check": "File or program operations inside loops in N place",
+  "severity": "Low",
+  "location": "`packages/server/src/modules/studio/services/plugins/development.ts:185` PluginDevelopment.tick — `const project = await this.project(id)`",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "EKKOLearnAI/ekko-studio|File or program operations inside loops in N place|packages/server/src/modules/studio/services/plugins/development.ts:192": {
+  "repo": "EKKOLearnAI/ekko-studio",
+  "check": "File or program operations inside loops in N place",
+  "severity": "Low",
+  "location": "`packages/server/src/modules/studio/services/plugins/development.ts:192` PluginDevelopment.tick — `const state = this.manager.store.read(), latest = state.records[id]`",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "EKKOLearnAI/ekko-studio|Important code no test reaches (N function)|packages/client/src/api/studio/auth.ts:10": {
+  "repo": "EKKOLearnAI/ekko-studio",
+  "check": "Important code no test reaches (N function)",
+  "severity": "Medium",
+  "location": "`packages/client/src/api/studio/auth.ts:10` fetchAuthStatus: does I/O (fetch) — `export async function fetchAuthStatus(): Promise<AuthStatus> {`",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "EKKOLearnAI/ekko-studio|Important code no test reaches (N function)|packages/mcu/esp32-c3/v2/src/main.cpp:3217": {
+  "repo": "EKKOLearnAI/ekko-studio",
+  "check": "Important code no test reaches (N function)",
+  "severity": "Medium",
+  "location": "`packages/mcu/esp32-c3/v2/src/main.cpp:3217` runMcuLogin: does I/O (http.POST, http.getString) — `bool runMcuLogin(LanDevice &device, const String &account, const String &password, bool useRemoteLogin = false) {`",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "EKKOLearnAI/ekko-studio|N error silently swallowed|packages/desktop/src/main/legacy-windows-data-migration.ts:355": {
+  "repo": "EKKOLearnAI/ekko-studio",
+  "check": "N error silently swallowed",
+  "severity": "High",
+  "location": "`packages/desktop/src/main/legacy-windows-data-migration.ts:355` } catch { }",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "EKKOLearnAI/ekko-studio|N error silently swallowed|packages/server/src/modules/hermes/services/bridge/manager.ts:658": {
+  "repo": "EKKOLearnAI/ekko-studio",
+  "check": "N error silently swallowed",
+  "severity": "High",
+  "location": "`packages/server/src/modules/hermes/services/bridge/manager.ts:658` }).catch(() => {})",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "EKKOLearnAI/ekko-studio|N error silently swallowed|packages/server/src/modules/studio/services/auth/login-limiter.ts:113": {
+  "repo": "EKKOLearnAI/ekko-studio",
+  "check": "N error silently swallowed",
+  "severity": "High",
+  "location": "`packages/server/src/modules/studio/services/auth/login-limiter.ts:113` if (dirty) persistState().catch(() => {})",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "EKKOLearnAI/ekko-studio|Network calls without a timeout|packages/client/src/api/studio/theme.ts:37": {
+  "repo": "EKKOLearnAI/ekko-studio",
+  "check": "Network calls without a timeout",
+  "severity": "Medium",
+  "location": "`packages/client/src/api/studio/theme.ts:37` return fetch(`${getBaseUrlValue()}${path}`, { ...options, headers })",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "EKKOLearnAI/ekko-studio|Predictable random numbers for secrets|packages/ekko-agent/src/tools/browser.ts:669": {
+  "repo": "EKKOLearnAI/ekko-studio",
+  "check": "Predictable random numbers for secrets",
+  "severity": "Medium",
+  "location": "`packages/ekko-agent/src/tools/browser.ts:669` return path.join(dir, `browser_screenshot_${Date.now()}_${Math.random().toString(16).slice(2)}.png`)",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "EKKOLearnAI/ekko-studio|Predictable random numbers for secrets|packages/server/src/modules/coding-agents/services/index.ts:825": {
+  "repo": "EKKOLearnAI/ekko-studio",
+  "check": "Predictable random numbers for secrets",
+  "severity": "Medium",
+  "location": "`packages/server/src/modules/coding-agents/services/index.ts:825` return `coding_agent_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "EKKOLearnAI/ekko-studio|Predictable random numbers for secrets|packages/server/src/modules/studio/services/group-chat/context-engine/gateway-client.ts:47": {
+  "repo": "EKKOLearnAI/ekko-studio",
+  "check": "Predictable random numbers for secrets",
+  "severity": "Medium",
+  "location": "`packages/server/src/modules/studio/services/group-chat/context-engine/gateway-client.ts:47` const sessionId = `gc_compress_${roomId}_${profile}_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "EKKOLearnAI/ekko-studio|Queries or requests inside loops (N) in N place|packages/server/src/modules/studio/sockets/workflow.ts:124": {
+  "repo": "EKKOLearnAI/ekko-studio",
+  "check": "Queries or requests inside loops (N) in N place",
+  "severity": "Medium",
+  "location": "`packages/server/src/modules/studio/sockets/workflow.ts:124` WorkflowSocketServer.onConnection: WorkflowSocketServer.onConnection calls WorkflowSocketServer.approvalStatus() inside a loop (line 124), and that reaches prepare.get() — `const pending = this.approvalStatus(status)`",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "EKKOLearnAI/ekko-studio|Request data reaches dangerous calls (N proven flow)|packages/server/src/modules/coding-agents/services/dsh/runtime-config.ts:116": {
+  "repo": "EKKOLearnAI/ekko-studio",
+  "check": "Request data reaches dangerous calls (N proven flow)",
+  "severity": "Critical",
+  "location": "`packages/server/src/modules/coding-agents/services/dsh/runtime-config.ts:116` prepareDshRuntime: ctx.request.body → nativeLaunch → openCodingAgentNativeTerminal() → prepareCodingAgentLaunch() → prepareDshRuntime() → writeFile() — `await writeFile(streamPluginPath, DSH_STREAM_PLUGIN, { mode: 0o600 })`",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "EKKOLearnAI/ekko-studio|Request data reaches dangerous calls (N proven flow)|packages/server/src/modules/coding-agents/services/index.ts:1544": {
+  "repo": "EKKOLearnAI/ekko-studio",
+  "check": "Request data reaches dangerous calls (N proven flow)",
+  "severity": "Critical",
+  "location": "`packages/server/src/modules/coding-agents/services/index.ts:1544` prepareGlobalPiMcp: ctx.request.body → nativeLaunch → openCodingAgentNativeTerminal() → prepareCodingAgentLaunch() → prepareGlobalPiMcp() → writeFile() — `await writeFile(mcpPath, piMcpConfig(profile, runTokenFile,`",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "EKKOLearnAI/ekko-studio|Request data reaches dangerous calls (N proven flow)|packages/server/src/modules/studio/services/files/file-operations.ts:32": {
+  "repo": "EKKOLearnAI/ekko-studio",
+  "check": "Request data reaches dangerous calls (N proven flow)",
+  "severity": "Critical",
+  "location": "`packages/server/src/modules/studio/services/files/file-operations.ts:32` renameWithoutOverwrite: ctx.request.body → renameWorkspaceFile → renameWithoutOverwrite() → rename() — `await rename(source, destination)`",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "EKKOLearnAI/ekko-studio|Shell commands built at runtime|bin/hermes-web-ui.mjs:167": {
+  "repo": "EKKOLearnAI/ekko-studio",
+  "check": "Shell commands built at runtime",
+  "severity": "Low",
+  "location": "`bin/hermes-web-ui.mjs:167` const out = execSync(`lsof -Pan -p ${pid} -iTCP -sTCP:LISTEN`, { encoding: 'utf-8' }).trim()  (no endpoint reaches it) *(script)*",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "EKKOLearnAI/ekko-studio|Shell commands built at runtime|bin/hermes-web-ui.mjs:299": {
+  "repo": "EKKOLearnAI/ekko-studio",
+  "check": "Shell commands built at runtime",
+  "severity": "Low",
+  "location": "`bin/hermes-web-ui.mjs:299` execSync(`taskkill /F /PID ${pids.join(' /PID ')}`, { encoding: 'utf-8' })  (no endpoint reaches it) *(script)*",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "EKKOLearnAI/ekko-studio|Shell commands built at runtime|bin/hermes-web-ui.mjs:301": {
+  "repo": "EKKOLearnAI/ekko-studio",
+  "check": "Shell commands built at runtime",
+  "severity": "Low",
+  "location": "`bin/hermes-web-ui.mjs:301` execSync(`kill -9 ${pids.join(' ')}`, { encoding: 'utf-8' })  (no endpoint reaches it) *(script)*",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "EKKOLearnAI/ekko-studio|Tokens or passwords in unencrypted storage|packages/client/src/api/client.ts:43": {
+  "repo": "EKKOLearnAI/ekko-studio",
+  "check": "Tokens or passwords in unencrypted storage",
+  "severity": "Medium",
+  "location": "`packages/client/src/api/client.ts:43` localStorage.setItem('hermes_api_key', key)",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "EKKOLearnAI/ekko-studio|Tokens or passwords in unencrypted storage|packages/client/src/utils/new-chat-form-preferences.ts:76": {
+  "repo": "EKKOLearnAI/ekko-studio",
+  "check": "Tokens or passwords in unencrypted storage",
+  "severity": "Medium",
+  "location": "`packages/client/src/utils/new-chat-form-preferences.ts:76` if (apiKey) sessionStorage.setItem(`${key}:credential`, JSON.stringify({ profile: form.profile, provider: form.provider, apiKey }))",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "EKKOLearnAI/ekko-studio|Tokens or passwords in unencrypted storage|packages/desktop/src/preload/index.ts:248": {
+  "repo": "EKKOLearnAI/ekko-studio",
+  "check": "Tokens or passwords in unencrypted storage",
+  "severity": "Medium",
+  "location": "`packages/desktop/src/preload/index.ts:248` try { localStorage.setItem('AUTH_TOKEN', token) } catch { /* */ }",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "Freika/dawarich|Endpoints that change data without an auth check (N)|app/controllers/application_controller.rb:37": {
+  "repo": "Freika/dawarich",
+  "check": "Endpoints that change data without an auth check (N)",
+  "severity": "High",
+  "location": "`ANY application#current_user_features` (`app/controllers/application_controller.rb:37`) → changes data in `SourceDetector.csv_file?` (`h.strip.delete`)",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "Freika/dawarich|Endpoints that change data without an auth check (N)|app/controllers/shared/achievements_controller.rb:10": {
+  "repo": "Freika/dawarich",
+  "check": "Endpoints that change data without an auth check (N)",
+  "severity": "High",
+  "location": "`ANY achievements#show` (`app/controllers/shared/achievements_controller.rb:10`) → changes data in `SourceDetector.csv_file?` (`h.strip.delete`)",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "Freika/dawarich|Endpoints that change data without an auth check (N)|app/controllers/shared/links_controller.rb:13": {
+  "repo": "Freika/dawarich",
+  "check": "Endpoints that change data without an auth check (N)",
+  "severity": "High",
+  "location": "`ANY links#show` (`app/controllers/shared/links_controller.rb:13`) → changes data in `TrackBuilder.create_track_from_points` (`Point.where, track.save`)",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "Freika/dawarich|Network calls without a timeout|app/javascript/maps_maplibre/services/api_client.js:33": {
+  "repo": "Freika/dawarich",
+  "check": "Network calls without a timeout",
+  "severity": "Medium",
+  "location": "`app/javascript/maps_maplibre/services/api_client.js:33` const response = await fetch(url, {",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "Freika/dawarich|Personal data sent to analytics or crash reporting|app/javascript/maps_maplibre/utils/route_segmenter.js:38": {
+  "repo": "Freika/dawarich",
+  "check": "Personal data sent to analytics or crash reporting",
+  "severity": "High",
+  "location": "`app/javascript/maps_maplibre/utils/route_segmenter.js:38` segment.map((p) => [parseFloat(p.longitude), parseFloat(p.latitude)]),",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "Freika/dawarich|Personal data sent to analytics or crash reporting|app/services/maps/privacy_zone_track_masker.rb:44": {
+  "repo": "Freika/dawarich",
+  "check": "Personal data sent to analytics or crash reporting",
+  "severity": "High",
+  "location": "`app/services/maps/privacy_zone_track_masker.rb:44` geometry && segment.merge(coordinates: geometry[:coordinates])",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "Freika/dawarich|Personal data written to logs|app/javascript/maps_maplibre/layers/replay_marker_layer.js:68": {
+  "repo": "Freika/dawarich",
+  "check": "Personal data written to logs",
+  "severity": "Medium",
+  "location": "`app/javascript/maps_maplibre/layers/replay_marker_layer.js:68` console.warn(\"[ReplayMarker] Invalid coordinates:\", lon, lat)",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "Freika/dawarich|Queries or requests inside loops (N) in N place|app/services/imports/watcher.rb:11": {
+  "repo": "Freika/dawarich",
+  "check": "Queries or requests inside loops (N) in N place",
+  "severity": "Medium",
+  "location": "`app/services/imports/watcher.rb:11` Watcher.call: Watcher.call calls User.find_by() inside a loop (line 11) — `user = User.find_by(email: user_email)`",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "Freika/dawarich|Raw HTML injected into pages|app/javascript/controllers/flash_controller.js:64": {
+  "repo": "Freika/dawarich",
+  "check": "Raw HTML injected into pages",
+  "severity": "Low",
+  "location": "`app/javascript/controllers/flash_controller.js:64` div.innerHTML = `  (no endpoint reaches it)",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "Freika/dawarich|Raw HTML injected into pages|app/javascript/maps_maplibre/components/visit_place_search.js:112": {
+  "repo": "Freika/dawarich",
+  "check": "Raw HTML injected into pages",
+  "severity": "Low",
+  "location": "`app/javascript/maps_maplibre/components/visit_place_search.js:112` this.list.innerHTML = rows.length  (no endpoint reaches it)",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "Freika/dawarich|Raw HTML injected into pages|app/javascript/maps_maplibre/utils/search_manager.js:267": {
+  "repo": "Freika/dawarich",
+  "check": "Raw HTML injected into pages",
+  "severity": "Low",
+  "location": "`app/javascript/maps_maplibre/utils/search_manager.js:267` this.resultsContainer.innerHTML = `  (no endpoint reaches it)",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "Freika/dawarich|SQL assembled from strings|app/services/exploration/coverage.rb:15": {
+  "repo": "Freika/dawarich",
+  "check": "SQL assembled from strings",
+  "severity": "High",
+  "location": "`app/services/exploration/coverage.rb:15` connection.execute(\"INSERT INTO exploration_cells(id,geom) VALUES #{values.join(',')} ON CONFLICT DO NOTHING\")  (interpolates: values.join(','))  (no endpoint reaches it)",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "Freika/dawarich|SQL assembled from strings|app/services/stats/refresh_toponyms.rb:84": {
+  "repo": "Freika/dawarich",
+  "check": "SQL assembled from strings",
+  "severity": "High",
+  "location": "`app/services/stats/refresh_toponyms.rb:84` batch = connection.exec_query(\"FETCH FORWARD 2000 FROM #{cursor}\")  (interpolates: cursor)  (no endpoint reaches it)",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "Freika/dawarich|SQL assembled from strings|app/services/trips/detection/run_lock.rb:36": {
+  "repo": "Freika/dawarich",
+  "check": "SQL assembled from strings",
+  "severity": "High",
+  "location": "`app/services/trips/detection/run_lock.rb:36` connection.execute(\"SELECT pg_advisory_unlock(#{key})\")  (interpolates: key)  (no endpoint reaches it)",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "Freika/dawarich|Writes inside loops in N place|app/services/exploration/catalog.rb:25": {
+  "repo": "Freika/dawarich",
+  "check": "Writes inside loops in N place",
+  "severity": "Low",
+  "location": "`app/services/exploration/catalog.rb:25` Exploration.Catalog.import! — `connection.execute(<<~SQL)`",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "Freika/dawarich|Writes inside loops in N place|app/services/timeline/day_assembler.rb:155": {
+  "repo": "Freika/dawarich",
+  "check": "Writes inside loops in N place",
+  "severity": "Low",
+  "location": "`app/services/timeline/day_assembler.rb:155` Timeline.DayAssembler.build_days — `days.map { |date, data| build_day(date, data) }`",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "Freika/dawarich|`rm -rf` on a variable that may be empty|docker/web-entrypoint.sh:72": {
+  "repo": "Freika/dawarich",
+  "check": "`rm -rf` on a variable that may be empty",
+  "severity": "Medium",
+  "location": "`docker/web-entrypoint.sh:72` rm -rf $APP_PATH/public/assets",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "Freika/dawarich|iOS permission used without its usage description|app/javascript/controllers/onboarding_modal_controller.js:119": {
+  "repo": "Freika/dawarich",
+  "check": "iOS permission used without its usage description",
+  "severity": "High",
+  "location": "`app/javascript/controllers/onboarding_modal_controller.js:119` location: no NSLocationWhenInUseUsageDescription (if (!navigator.geolocation) {)",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
  "FreshRSS/FreshRSS|Dynamic code execution (eval / exec / pickle / unsafe YAML)|cli/i18n/I18nFile.php:86": {
   "repo": "FreshRSS/FreshRSS",
   "check": "Dynamic code execution (eval / exec / pickle / unsafe YAML)",
@@ -1164,6 +1965,114 @@
   "label": "false",
   "why": "project website URL used only in a linkback anchor text",
   "round": 8
+ },
+ "HiEventsDev/Hi.Events|Any website may call this API (CORS *)|frontend/server.js:63": {
+  "repo": "HiEventsDev/Hi.Events",
+  "check": "Any website may call this API (CORS *)",
+  "severity": "Medium",
+  "location": "`frontend/server.js:63` res.setHeader('Access-Control-Allow-Origin', '*');",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "HiEventsDev/Hi.Events|Container runs as root|backend/production.Dockerfile:1": {
+  "repo": "HiEventsDev/Hi.Events",
+  "check": "Container runs as root",
+  "severity": "Medium",
+  "location": "`backend/production.Dockerfile:1` no USER after laravelphp/vapor:php83 — `FROM laravelphp/vapor:php83`",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "HiEventsDev/Hi.Events|Container runs as root|frontend/Dockerfile.ssr:34": {
+  "repo": "HiEventsDev/Hi.Events",
+  "check": "Container runs as root",
+  "severity": "Medium",
+  "location": "`frontend/Dockerfile.ssr:34` no USER after node:22-alpine — `FROM node:22-alpine AS runtime`",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "HiEventsDev/Hi.Events|Import loops (N)|backend/ee/Crm/Jobs/NotifyCampaignPausedJob.php": {
+  "repo": "HiEventsDev/Hi.Events",
+  "check": "Import loops (N)",
+  "severity": "High",
+  "location": "backend/ee/Crm/Jobs/NotifyCampaignPausedJob.php → backend/ee/Crm/Mail/CampaignPausedMail.php → backend/ee/Crm/Services/Domain/Campaign/CampaignHealthGuard.php → backend/ee/Crm/Jobs/NotifyCampaignPausedJob.php",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "HiEventsDev/Hi.Events|Import loops (N)|frontend/src/ee/box-office/components/common/BoxOfficeTable/index.tsx": {
+  "repo": "HiEventsDev/Hi.Events",
+  "check": "Import loops (N)",
+  "severity": "High",
+  "location": "frontend/src/ee/box-office/components/common/BoxOfficeTable/index.tsx → frontend/src/ee/box-office/hooks/useBoxOfficePin.tsx → frontend/src/ee/box-office/components/common/BoxOfficeTable/index.tsx (3 files in the loop)",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "HiEventsDev/Hi.Events|Important code no test reaches (N function)|backend/ee/Crm/Repository/Eloquent/CrmPendingSubscriptionRepository.php:38": {
+  "repo": "HiEventsDev/Hi.Events",
+  "check": "Important code no test reaches (N function)",
+  "severity": "Medium",
+  "location": "`backend/ee/Crm/Repository/Eloquent/CrmPendingSubscriptionRepository.php:38` CrmPendingSubscriptionRepository.countWaitingByForm: does I/O ($this->db->table) — `public function countWaitingByForm(int $organizerId, CarbonInterface $now): array`",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "HiEventsDev/Hi.Events|Network calls without a timeout|frontend/src/sitemap/proxy.js:17": {
+  "repo": "HiEventsDev/Hi.Events",
+  "check": "Network calls without a timeout",
+  "severity": "Medium",
+  "location": "`frontend/src/sitemap/proxy.js:17` const response = await axios.get(`${backendUrl}/public${path}`, {",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "HiEventsDev/Hi.Events|Personal data in unencrypted storage|frontend/src/ee/crm/components/routes/AudienceCampaign/SmsTestModal.tsx:19": {
+  "repo": "HiEventsDev/Hi.Events",
+  "check": "Personal data in unencrypted storage",
+  "severity": "High",
+  "location": "`frontend/src/ee/crm/components/routes/AudienceCampaign/SmsTestModal.tsx:19` window.localStorage.setItem(STORAGE_KEY, phone);",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "HiEventsDev/Hi.Events|Raw HTML injected into pages|frontend/src/components/common/CheckoutQuestion/index.tsx:173": {
+  "repo": "HiEventsDev/Hi.Events",
+  "check": "Raw HTML injected into pages",
+  "severity": "Low",
+  "location": "`frontend/src/components/common/CheckoutQuestion/index.tsx:173` description={(<UserGeneratedContent dangerouslySetInnerHTML={{__html: question.description || ''}}/>)}  (no endpoint reaches it)",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "HiEventsDev/Hi.Events|Raw HTML injected into pages|frontend/src/utilites/helpers.ts:198": {
+  "repo": "HiEventsDev/Hi.Events",
+  "check": "Raw HTML injected into pages",
+  "severity": "Low",
+  "location": "`frontend/src/utilites/helpers.ts:198` tempDiv.innerHTML = content;  (no endpoint reaches it)",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "HiEventsDev/Hi.Events|Writes inside loops in N place|backend/app/Services/Domain/Organizer/OrganizerDeletionService.php:87": {
+  "repo": "HiEventsDev/Hi.Events",
+  "check": "Writes inside loops in N place",
+  "severity": "Low",
+  "location": "`backend/app/Services/Domain/Organizer/OrganizerDeletionService.php:87` OrganizerDeletionService.deleteOrganizer — `$this->eventRepository->deleteWhere([`",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "HiEventsDev/Hi.Events|Writes inside loops in N place|backend/ee/Seating/Services/Domain/SeatClaimService.php:109": {
+  "repo": "HiEventsDev/Hi.Events",
+  "check": "Writes inside loops in N place",
+  "severity": "Low",
+  "location": "`backend/ee/Seating/Services/Domain/SeatClaimService.php:109` SeatClaimService.claimForOrder — `$this->seatClaimRepository->deleteLongDeadClaims((int) $occurrenceId);`",
+  "label": null,
+  "why": "",
+  "round": 13
  },
  "Infisical/Infisical|Container runs as root|backend/Dockerfile.fips-toolchain:49": {
   "repo": "Infisical/Infisical",
@@ -1398,6 +2307,33 @@
   "label": "true",
   "why": "ManyToManyExamples.kt:26 prints a person's first name (actor.firstname)",
   "round": 10
+ },
+ "KKKKhazix/agent-autoloop|Array searches inside loops over loaded data (N)|worker/worker.ts:656": {
+  "repo": "KKKKhazix/agent-autoloop",
+  "check": "Array searches inside loops over loaded data (N)",
+  "severity": "Low",
+  "location": "`worker/worker.ts:656` createWorker.tick — `const entry = held.find((entry) => entry.run === id);`",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "KKKKhazix/agent-autoloop|Module-level mutable state (N place)|host/runtime.ts:146": {
+  "repo": "KKKKhazix/agent-autoloop",
+  "check": "Module-level mutable state (N place)",
+  "severity": "Medium",
+  "location": "`host/runtime.ts:146` let toldOf: string | undefined;",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "KKKKhazix/agent-autoloop|N error silently swallowed|scripts/real-agents.ts:107": {
+  "repo": "KKKKhazix/agent-autoloop",
+  "check": "N error silently swallowed",
+  "severity": "High",
+  "location": "`scripts/real-agents.ts:107` } catch {} *(script)*",
+  "label": null,
+  "why": "",
+  "round": 13
  },
  "Kareadita/Kavita|Credentials committed in source|Kavita.Services/DebugExport/ExportDatabaseScrubService.cs:44": {
   "repo": "Kareadita/Kavita",
@@ -1976,6 +2912,330 @@
   "label": "false",
   "why": "Test mock parsing bundled fixture JSON, not real input."
  },
+ "MervinPraison/PraisonAI|Any website may call this API (CORS *)|src/praisonai-agents/praisonaiagents/ui/agui/agui.py:136": {
+  "repo": "MervinPraison/PraisonAI",
+  "check": "Any website may call this API (CORS *)",
+  "severity": "Medium",
+  "location": "`src/praisonai-agents/praisonaiagents/ui/agui/agui.py:136` \"Access-Control-Allow-Origin\": \"*\",",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "MervinPraison/PraisonAI|Any website may call this API (CORS *)|src/praisonai-ts/src/ai/nextjs.ts:200": {
+  "repo": "MervinPraison/PraisonAI",
+  "check": "Any website may call this API (CORS *)",
+  "severity": "Medium",
+  "location": "`src/praisonai-ts/src/ai/nextjs.ts:200` ? { origin: '*', methods: ['GET', 'POST', 'OPTIONS'] }",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "MervinPraison/PraisonAI|Any website may call this API (CORS *)|src/praisonai-ts/src/ai/server.ts:352": {
+  "repo": "MervinPraison/PraisonAI",
+  "check": "Any website may call this API (CORS *)",
+  "severity": "Medium",
+  "location": "`src/praisonai-ts/src/ai/server.ts:352` ? { origin: '*', methods: ['GET', 'POST', 'OPTIONS'], headers: ['Content-Type'] }",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "MervinPraison/PraisonAI|Container runs as root|docker/Dockerfile.claw:13": {
+  "repo": "MervinPraison/PraisonAI",
+  "check": "Container runs as root",
+  "severity": "Medium",
+  "location": "`docker/Dockerfile.claw:13` no USER after python:3.12-slim — `FROM python:3.12-slim AS base`",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "MervinPraison/PraisonAI|Container runs as root|docker/call/Dockerfile:2": {
+  "repo": "MervinPraison/PraisonAI",
+  "check": "Container runs as root",
+  "severity": "Medium",
+  "location": "`docker/call/Dockerfile:2` no USER after python:3.11-slim — `FROM python:3.11-slim`",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "MervinPraison/PraisonAI|Container runs as root|src/praisonai/scripts/docker/install-smoke/Dockerfile:1": {
+  "repo": "MervinPraison/PraisonAI",
+  "check": "Container runs as root",
+  "severity": "Medium",
+  "location": "`src/praisonai/scripts/docker/install-smoke/Dockerfile:1` no USER after python:3.12-slim-bookworm *(script)* — `FROM python:3.12-slim-bookworm`",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "MervinPraison/PraisonAI|Dependency loops (N)|src/praisonai-ts/src/skills/discovery.ts": {
+  "repo": "MervinPraison/PraisonAI",
+  "check": "Dependency loops (N)",
+  "severity": "Low",
+  "location": "src/praisonai-ts/src/skills/discovery.ts → src/praisonai-ts/src/skills/index.ts → src/praisonai-ts/src/skills/discovery.ts",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "MervinPraison/PraisonAI|Downloads piped straight into a shell|src/praisonai-train/praisonai_train/setup/setup_conda_env.sh:31": {
+  "repo": "MervinPraison/PraisonAI",
+  "check": "Downloads piped straight into a shell",
+  "severity": "Medium",
+  "location": "`src/praisonai-train/praisonai_train/setup/setup_conda_env.sh:31` curl -fsSL https://ollama.com/install.sh | sh",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "MervinPraison/PraisonAI|Dynamic code execution (eval / exec / pickle / unsafe YAML)|src/praisonai-agents/praisonaiagents/tools/python_tools.py:692": {
+  "repo": "MervinPraison/PraisonAI",
+  "check": "Dynamic code execution (eval / exec / pickle / unsafe YAML)",
+  "severity": "Medium",
+  "location": "`src/praisonai-agents/praisonaiagents/tools/python_tools.py:692` eval(compiled_expr, globals_dict, locals_dict)  (no endpoint reaches it)",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "MervinPraison/PraisonAI|Dynamic code execution (eval / exec / pickle / unsafe YAML)|src/praisonai-code/praisonai_code/cli/features/job_workflow.py:401": {
+  "repo": "MervinPraison/PraisonAI",
+  "check": "Dynamic code execution (eval / exec / pickle / unsafe YAML)",
+  "severity": "Medium",
+  "location": "`src/praisonai-code/praisonai_code/cli/features/job_workflow.py:401` result = eval(compile(tree, \"<workflow>\", \"eval\"), namespace)  (no endpoint reaches it)",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "MervinPraison/PraisonAI|Dynamic code execution (eval / exec / pickle / unsafe YAML)|src/praisonai-code/praisonai_code/cli/features/job_workflow.py:404": {
+  "repo": "MervinPraison/PraisonAI",
+  "check": "Dynamic code execution (eval / exec / pickle / unsafe YAML)",
+  "severity": "Medium",
+  "location": "`src/praisonai-code/praisonai_code/cli/features/job_workflow.py:404` exec(compile(tree, \"<workflow>\", \"exec\"), namespace)  (no endpoint reaches it)",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "MervinPraison/PraisonAI|File or program operations inside loops in N place|src/praisonai-agents/praisonaiagents/memory/mcp_config.py:179": {
+  "repo": "MervinPraison/PraisonAI",
+  "check": "File or program operations inside loops in N place",
+  "severity": "Low",
+  "location": "`src/praisonai-agents/praisonaiagents/memory/mcp_config.py:179` MCPConfigManager._load_configs_from_dir — `for file_path in mcp_dir.glob(f\"*{ext}\"):`",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "MervinPraison/PraisonAI|File or program operations inside loops in N place|src/praisonai-agents/praisonaiagents/storage/base.py:401": {
+  "repo": "MervinPraison/PraisonAI",
+  "check": "File or program operations inside loops in N place",
+  "severity": "Low",
+  "location": "`src/praisonai-agents/praisonaiagents/storage/base.py:401` list_json_sessions — `with open(file_path, \"r\", encoding=\"utf-8\") as f:`",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "MervinPraison/PraisonAI|File or program operations inside loops in N place|src/praisonai/praisonai/tools/grep_tool.py:134": {
+  "repo": "MervinPraison/PraisonAI",
+  "check": "File or program operations inside loops in N place",
+  "severity": "Low",
+  "location": "`src/praisonai/praisonai/tools/grep_tool.py:134` grep_search — `file_matches = _search_file(`",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "MervinPraison/PraisonAI|Important code no test reaches (N function)|src/praisonai-code/praisonai_code/cli/features/doctor/checks/env_checks.py:441": {
+  "repo": "MervinPraison/PraisonAI",
+  "check": "Important code no test reaches (N function)",
+  "severity": "Medium",
+  "location": "`src/praisonai-code/praisonai_code/cli/features/doctor/checks/env_checks.py:441` check_npx_available: does I/O (shutil.which) — `def check_npx_available(config: DoctorConfig) -> CheckResult:`",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "MervinPraison/PraisonAI|Important code no test reaches (N function)|src/praisonai/praisonai/cli/commands/n8n.py:68": {
+  "repo": "MervinPraison/PraisonAI",
+  "check": "Important code no test reaches (N function)",
+  "severity": "Medium",
+  "location": "`src/praisonai/praisonai/cli/commands/n8n.py:68` import_workflow: does I/O (open) — `def import_workflow(`",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "MervinPraison/PraisonAI|Important code no test reaches (N function)|src/praisonai/praisonai/persistence/conversation/sqlite.py:81": {
+  "repo": "MervinPraison/PraisonAI",
+  "check": "Important code no test reaches (N function)",
+  "severity": "Medium",
+  "location": "`src/praisonai/praisonai/persistence/conversation/sqlite.py:81` SQLiteConversationStore._connection: does I/O (conn.rollback) — `def _connection(self) -> Iterator[sqlite3.Connection]:`",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "MervinPraison/PraisonAI|Module-level mutable state (N place)|src/praisonai-desktop/tools/sync-registry.mjs:38": {
+  "repo": "MervinPraison/PraisonAI",
+  "check": "Module-level mutable state (N place)",
+  "severity": "Medium",
+  "location": "`src/praisonai-desktop/tools/sync-registry.mjs:38` let drifted = [];",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "MervinPraison/PraisonAI|Module-level mutable state (N place)|src/praisonai-ts/src/cli/commands/tools.ts:32": {
+  "repo": "MervinPraison/PraisonAI",
+  "check": "Module-level mutable state (N place)",
+  "severity": "Medium",
+  "location": "`src/praisonai-ts/src/cli/commands/tools.ts:32` let builtinsRegistered = false;",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "MervinPraison/PraisonAI|Module-level mutable state (N place)|src/praisonai/praisonai/adapters/rerankers.py:32": {
+  "repo": "MervinPraison/PraisonAI",
+  "check": "Module-level mutable state (N place)",
+  "severity": "Medium",
+  "location": "`src/praisonai/praisonai/adapters/rerankers.py:32` global _COHERE_AVAILABLE",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "MervinPraison/PraisonAI|N error silently swallowed|src/praisonai-bot/praisonai_bot/bots/discord.py:511": {
+  "repo": "MervinPraison/PraisonAI",
+  "check": "N error silently swallowed",
+  "severity": "High",
+  "location": "`src/praisonai-bot/praisonai_bot/bots/discord.py:511` except Exception: pass",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "MervinPraison/PraisonAI|N error silently swallowed|src/praisonai-code/praisonai_code/cli/commands/run.py:2889": {
+  "repo": "MervinPraison/PraisonAI",
+  "check": "N error silently swallowed",
+  "severity": "High",
+  "location": "`src/praisonai-code/praisonai_code/cli/commands/run.py:2889` except Exception: pass",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "MervinPraison/PraisonAI|N error silently swallowed|src/praisonai/praisonai/standardise/ai_generator.py:710": {
+  "repo": "MervinPraison/PraisonAI",
+  "check": "N error silently swallowed",
+  "severity": "High",
+  "location": "`src/praisonai/praisonai/standardise/ai_generator.py:710` except Exception: pass",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "MervinPraison/PraisonAI|Plain-HTTP URLs in code|src/praisonai-ts/src/tools/arxivTools.ts:31": {
+  "repo": "MervinPraison/PraisonAI",
+  "check": "Plain-HTTP URLs in code",
+  "severity": "Low",
+  "location": "`src/praisonai-ts/src/tools/arxivTools.ts:31` const response = await axios.get(`http://export.arxiv.org/api/query`, {",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "MervinPraison/PraisonAI|Predictable random numbers for secrets|src/praisonai-ts/src/telemetry/index.ts:189": {
+  "repo": "MervinPraison/PraisonAI",
+  "check": "Predictable random numbers for secrets",
+  "severity": "Medium",
+  "location": "`src/praisonai-ts/src/telemetry/index.ts:189` return `session_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "MervinPraison/PraisonAI|Queries or requests inside loops (N) in N place|src/praisonai-bot/praisonai_bot/bots/_webhook_approval.py:256": {
+  "repo": "MervinPraison/PraisonAI",
+  "check": "Queries or requests inside loops (N) in N place",
+  "severity": "Medium",
+  "location": "`src/praisonai-bot/praisonai_bot/bots/_webhook_approval.py:256` WebhookApproval._poll_for_decision: WebhookApproval._poll_for_decision calls WebhookApproval._http_request() inside a loop (line 256), and that reaches aiohttp.ClientSession() — `data = await self._http_request(\"GET\", status_url, session=session)`",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "MervinPraison/PraisonAI|SQL assembled from strings|src/praisonai-ts/src/db/postgres.ts:303": {
+  "repo": "MervinPraison/PraisonAI",
+  "check": "SQL assembled from strings",
+  "severity": "Low",
+  "location": "`src/praisonai-ts/src/db/postgres.ts:303` await this.db.execute(`DELETE FROM ${this.tableName}_messages WHERE session_id = $1`, [id]);  (interpolates: this.tableName)  (no endpoint reaches it)",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "MervinPraison/PraisonAI|SQL assembled from strings|src/praisonai/praisonai/persistence/knowledge/singlestore_vector.py:130": {
+  "repo": "MervinPraison/PraisonAI",
+  "check": "SQL assembled from strings",
+  "severity": "Low",
+  "location": "`src/praisonai/praisonai/persistence/knowledge/singlestore_vector.py:130` cur.execute(f\"DROP TABLE IF EXISTS {table_name}\")  (interpolates: table_name, name, e)  (no endpoint reaches it)",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "MervinPraison/PraisonAI|SQL assembled from strings|src/praisonai/praisonai/storage/postgresql_adapter.py:320": {
+  "repo": "MervinPraison/PraisonAI",
+  "check": "SQL assembled from strings",
+  "severity": "Low",
+  "location": "`src/praisonai/praisonai/storage/postgresql_adapter.py:320` cur.execute(f\"DELETE FROM {self.table};\")  (interpolates: self.table)  (no endpoint reaches it)",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "MervinPraison/PraisonAI|Shell commands built at runtime|src/praisonai-agents/praisonaiagents/sandbox/security.py:248": {
+  "repo": "MervinPraison/PraisonAI",
+  "check": "Shell commands built at runtime",
+  "severity": "Medium",
+  "location": "`src/praisonai-agents/praisonaiagents/sandbox/security.py:248` pattern=f\"subprocess.{func}(..., shell=True)\",  (no endpoint reaches it)",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "MervinPraison/PraisonAI|Shell commands built at runtime|src/praisonai-code/praisonai_code/cli/features/custom_definitions.py:811": {
+  "repo": "MervinPraison/PraisonAI",
+  "check": "Shell commands built at runtime",
+  "severity": "Medium",
+  "location": "`src/praisonai-code/praisonai_code/cli/features/custom_definitions.py:811` shell=True,  (no endpoint reaches it)",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "MervinPraison/PraisonAI|Shell commands built at runtime|src/praisonai/praisonai.rb:17": {
+  "repo": "MervinPraison/PraisonAI",
+  "check": "Shell commands built at runtime",
+  "severity": "Medium",
+  "location": "`src/praisonai/praisonai.rb:17` system \"#{bin}/praisonai\", \"--version\"  (no endpoint reaches it)",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "MervinPraison/PraisonAI|Unused code (N function)|src/praisonai-agents/praisonaiagents/agent/async_memory_mixin.py:173": {
+  "repo": "MervinPraison/PraisonAI",
+  "check": "Unused code (N function)",
+  "severity": "Low",
+  "location": "`src/praisonai-agents/praisonaiagents/agent/async_memory_mixin.py:173` AsyncMemoryMixin._async_build_memory_context — `async def _async_build_memory_context(`",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "MervinPraison/PraisonAI|Unused code (N function)|src/praisonai-mcp/praisonai_mcp/_wrapper_bridge.py:30": {
+  "repo": "MervinPraison/PraisonAI",
+  "check": "Unused code (N function)",
+  "severity": "Low",
+  "location": "`src/praisonai-mcp/praisonai_mcp/_wrapper_bridge.py:30` optional_wrapper_callable — `def optional_wrapper_callable(`",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "MervinPraison/PraisonAI|Unused code (N function)|src/praisonai-mcp/praisonai_mcp/mcp_server/auth/oauth.py:438": {
+  "repo": "MervinPraison/PraisonAI",
+  "check": "Unused code (N function)",
+  "severity": "Low",
+  "location": "`src/praisonai-mcp/praisonai_mcp/mcp_server/auth/oauth.py:438` create_oauth_config_from_metadata — `def create_oauth_config_from_metadata(`",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "MervinPraison/PraisonAI|iOS permission used without its usage description|src/praisonai-ts/src/mcp/security.ts:144": {
+  "repo": "MervinPraison/PraisonAI",
+  "check": "iOS permission used without its usage description",
+  "severity": "High",
+  "location": "`src/praisonai-ts/src/mcp/security.ts:144` Face ID: no NSFaceIDUsageDescription (const result = await this.evaluatePolicy(policy, request);)",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
  "NodeBB/NodeBB|Any website may call this API (CORS *)|src/controllers/well-known.js:41": {
   "repo": "NodeBB/NodeBB",
   "check": "Any website may call this API (CORS *)",
@@ -2056,6 +3316,258 @@
   "label": "false",
   "why": "rejectUnauthorized:false applies only when the admin enables allow-self-signed",
   "round": 7
+ },
+ "OpenByteInc/QuantDinger|Copied logic in N group (~N lines)|library/indicators/245_quantdinger_easy_entry_exit_trend_colors.py:47": {
+  "repo": "OpenByteInc/QuantDinger",
+  "check": "Copied logic in N group (~N lines)",
+  "severity": "Medium",
+  "location": "Merge 3 copies of ema (identical, ~24 lines): `library/indicators/245_quantdinger_easy_entry_exit_trend_colors.py:47`, `library/indicators/246_quantdinger_ema_9_21_target_price.py:47`, `library/indicators/247_quantdinger_envelope_rsi_buy_sell.py:55`",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "OpenByteInc/QuantDinger|Copied logic in N group (~N lines)|library/indicators/319_quantdinger_optimized_trend_tracker_bands.py:108": {
+  "repo": "OpenByteInc/QuantDinger",
+  "check": "Copied logic in N group (~N lines)",
+  "severity": "Medium",
+  "location": "Merge 2 copies of _tsf (identical, ~17 lines): `library/indicators/319_quantdinger_optimized_trend_tracker_bands.py:108`, `library/indicators/320_quantdinger_optimized_trend_tracker_oscillator.py:105`",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "OpenByteInc/QuantDinger|Dynamic code execution (eval / exec / pickle / unsafe YAML)|backend_api_python/app/utils/safe_exec.py:650": {
+  "repo": "OpenByteInc/QuantDinger",
+  "check": "Dynamic code execution (eval / exec / pickle / unsafe YAML)",
+  "severity": "Critical",
+  "location": "`backend_api_python/app/utils/safe_exec.py:650` exec(pre_import, exec_globals)  ← reached from `POST /strategy-sources/compile → compile_strategy_source → inspect_strategy_v2 → _compile_strategy_v2 → safe_exec_with_validation`",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "OpenByteInc/QuantDinger|Important code no test reaches (N function)|backend_api_python/app/routes/portfolio.py:359": {
+  "repo": "OpenByteInc/QuantDinger",
+  "check": "Important code no test reaches (N function)",
+  "severity": "Medium",
+  "location": "`backend_api_python/app/routes/portfolio.py:359` get_monitors: does I/O (cur.execute(\"SELECT …\"), cur.fetchall) — `def get_monitors():`",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "OpenByteInc/QuantDinger|Important code no test reaches (N function)|backend_api_python/app/services/user_service.py:688": {
+  "repo": "OpenByteInc/QuantDinger",
+  "check": "Important code no test reaches (N function)",
+  "severity": "Medium",
+  "location": "`backend_api_python/app/services/user_service.py:688` UserService.increment_token_version: does I/O (cur.execute(\"SELECT …\"), cur.execute(\"UPDATE …\")) — `def increment_token_version(self, user_id: int) -> int:`",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "OpenByteInc/QuantDinger|N error silently swallowed|backend_api_python/app/services/live_trading/records.py:267": {
+  "repo": "OpenByteInc/QuantDinger",
+  "check": "N error silently swallowed",
+  "severity": "High",
+  "location": "`backend_api_python/app/services/live_trading/records.py:267` except Exception: pass",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "OpenByteInc/QuantDinger|N error silently swallowed|backend_api_python/app/services/pending_orders/live_order_phases.py:113": {
+  "repo": "OpenByteInc/QuantDinger",
+  "check": "N error silently swallowed",
+  "severity": "High",
+  "location": "`backend_api_python/app/services/pending_orders/live_order_phases.py:113` except Exception: pass",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "OpenByteInc/QuantDinger|N error silently swallowed|backend_api_python/app/services/strategy_lifecycle.py:335": {
+  "repo": "OpenByteInc/QuantDinger",
+  "check": "N error silently swallowed",
+  "severity": "High",
+  "location": "`backend_api_python/app/services/strategy_lifecycle.py:335` except Exception: pass",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "OpenByteInc/QuantDinger|Network calls without a timeout|backend_api_python/app/services/llm.py:428": {
+  "repo": "OpenByteInc/QuantDinger",
+  "check": "Network calls without a timeout",
+  "severity": "Medium",
+  "location": "`backend_api_python/app/services/llm.py:428` return requests.post(url, **post_kwargs)",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "OpenByteInc/QuantDinger|Network calls without a timeout|backend_api_python/app/services/market_data_collector.py:1623": {
+  "repo": "OpenByteInc/QuantDinger",
+  "check": "Network calls without a timeout",
+  "severity": "Medium",
+  "location": "`backend_api_python/app/services/market_data_collector.py:1623` resp = requests.get(",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "OpenByteInc/QuantDinger|Network calls without a timeout|backend_api_python/app/services/oauth_service.py:437": {
+  "repo": "OpenByteInc/QuantDinger",
+  "check": "Network calls without a timeout",
+  "severity": "Medium",
+  "location": "`backend_api_python/app/services/oauth_service.py:437` user_response = requests.get(",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "OpenByteInc/QuantDinger|Queries or requests inside loops (N) in N place|backend_api_python/app/services/pending_order_position_sync.py:293": {
+  "repo": "OpenByteInc/QuantDinger",
+  "check": "Queries or requests inside loops (N) in N place",
+  "severity": "Medium",
+  "location": "`backend_api_python/app/services/pending_order_position_sync.py:293` _purge_flat_strategy_positions_from_exchange: _purge_flat_strategy_positions_from_exchange calls _fetch_position() inside a loop (line 293), and that reaches cur.execute(\"SELECT …\") — `local_position = _fetch_position(sid, symbol, side)`",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "OpenByteInc/QuantDinger|Queries or requests inside loops (N) in N place|backend_api_python/app/services/pending_order_position_sync.py:296": {
+  "repo": "OpenByteInc/QuantDinger",
+  "check": "Queries or requests inside loops (N) in N place",
+  "severity": "Medium",
+  "location": "`backend_api_python/app/services/pending_order_position_sync.py:296` _purge_flat_strategy_positions_from_exchange: _purge_flat_strategy_positions_from_exchange calls trade_side_net_qty() inside a loop (line 296 and 1 more), and that reaches cur.execute(\"SELECT …\") — `if trade_side_net_qty(`",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "OpenByteInc/QuantDinger|Queries or requests inside loops (N) in N place|backend_api_python/app/services/pending_orders/rebalance_batches.py:148": {
+  "repo": "OpenByteInc/QuantDinger",
+  "check": "Queries or requests inside loops (N) in N place",
+  "severity": "Medium",
+  "location": "`backend_api_python/app/services/pending_orders/rebalance_batches.py:148` reconcile_order_batches: reconcile_order_batches calls _reconcile_batch() inside a loop (line 148), and that reaches cur.execute(\"SELECT …\") — `notice = _reconcile_batch(batch_id)`",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "OpenByteInc/QuantDinger|Request data reaches dangerous calls (N proven flow)|backend_api_python/app/data_sources/tencent.py:119": {
+  "repo": "OpenByteInc/QuantDinger",
+  "check": "Request data reaches dangerous calls (N proven flow)",
+  "severity": "Critical",
+  "location": "`backend_api_python/app/data_sources/tencent.py:119` fetch_quote: request.get_json() → add_position → resolve_symbol_name(market) → fetch_quote(code) → requests.get() — `with requests.get(url, headers=get_request_headers(referer=\"https://qt.gtimg.cn/\"), timeout=timeout) as resp:`",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "OpenByteInc/QuantDinger|Request data reaches dangerous calls (N proven flow)|backend_api_python/app/routes/auth.py:1079": {
+  "repo": "OpenByteInc/QuantDinger",
+  "check": "Request data reaches dangerous calls (N proven flow)",
+  "severity": "Critical",
+  "location": "`backend_api_python/app/routes/auth.py:1079` oauth_google_callback: request.args.get('state') → oauth_google_callback → redirect() — `return redirect(_build_frontend_login_redirect(frontend_url, oauth_error=erro…`",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "OpenByteInc/QuantDinger|Request data reaches dangerous calls (N proven flow)|backend_api_python/app/routes/auth.py:1181": {
+  "repo": "OpenByteInc/QuantDinger",
+  "check": "Request data reaches dangerous calls (N proven flow)",
+  "severity": "Critical",
+  "location": "`backend_api_python/app/routes/auth.py:1181` oauth_github_callback: request.args.get('state') → oauth_github_callback → redirect() — `return redirect(_build_frontend_login_redirect(frontend_url, oauth_error=erro…`",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "OpenByteInc/QuantDinger|SQL assembled from strings|backend_api_python/app/utils/db.py:183": {
+  "repo": "OpenByteInc/QuantDinger",
+  "check": "SQL assembled from strings",
+  "severity": "High",
+  "location": "`backend_api_python/app/utils/db.py:183` cur.execute(f\"SELECT COUNT(*) AS row_count FROM {table}\")  (interpolates: table)  (no endpoint reaches it)",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "OpenByteInc/QuantDinger|Third-party scripts without integrity hashes|docs/api/index.html:18": {
+  "repo": "OpenByteInc/QuantDinger",
+  "check": "Third-party scripts without integrity hashes",
+  "severity": "Medium",
+  "location": "`docs/api/index.html:18` <script src=…cdn.redoc.ly…> without integrity= — `<script src=\"https://cdn.redoc.ly/redoc/v2.4.0/bundles/redoc.standalone.js\"></script>`",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "OpenByteInc/QuantDinger|Unused code (N function)|backend_api_python/app/services/live_trading/htx_v5.py:190": {
+  "repo": "OpenByteInc/QuantDinger",
+  "check": "Unused code (N function)",
+  "severity": "Low",
+  "location": "`backend_api_python/app/services/live_trading/htx_v5.py:190` map_v1_order_price_type_to_v5_price_style — `def map_v1_order_price_type_to_v5_price_style(order_price_type: str) -> Optional[str]:`",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "OpenByteInc/QuantDinger|Unused code (N function)|backend_api_python/scripts/refresh_public_universe_snapshots.py:787": {
+  "repo": "OpenByteInc/QuantDinger",
+  "check": "Unused code (N function)",
+  "severity": "Low",
+  "location": "`backend_api_python/scripts/refresh_public_universe_snapshots.py:787` backfill_current_snapshot_as_fixed *(script)* — `def backfill_current_snapshot_as_fixed(`",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "OpenByteInc/QuantDinger|Unused code (N function)|library/indicators/367_quantdinger_fractals_harmonic_patterns.py:55": {
+  "repo": "OpenByteInc/QuantDinger",
+  "check": "Unused code (N function)",
+  "severity": "Low",
+  "location": "`library/indicators/367_quantdinger_fractals_harmonic_patterns.py:55` _shift_back — `def _shift_back(values, bars=2):`",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "OpenByteInc/QuantDinger|Writes inside loops in N place|backend_api_python/app/routes/openapi_brokers.py:387": {
+  "repo": "OpenByteInc/QuantDinger",
+  "check": "Writes inside loops in N place",
+  "severity": "Low",
+  "location": "`backend_api_python/app/routes/openapi_brokers.py:387` _connect_forthright_accounts — `credential_id = _sav…, \"forthright\", account_config, label, connection=db)`",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "OpenByteInc/QuantDinger|Writes inside loops in N place|backend_api_python/app/services/grid/engine.py:1905": {
+  "repo": "OpenByteInc/QuantDinger",
+  "check": "Writes inside loops in N place",
+  "severity": "Low",
+  "location": "`backend_api_python/app/services/grid/engine.py:1905` GridEngine.sync_exit_coverage — `append_strategy_log(`",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "Pouzor/homelable|Container runs as root|Dockerfile.frontend:25": {
+  "repo": "Pouzor/homelable",
+  "check": "Container runs as root",
+  "severity": "Medium",
+  "location": "`Dockerfile.frontend:25` no USER after nginx:alpine — `FROM nginx:alpine`",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "Pouzor/homelable|Downloads piped straight into a shell|scripts/install-baremetal.sh:110": {
+  "repo": "Pouzor/homelable",
+  "check": "Downloads piped straight into a shell",
+  "severity": "Medium",
+  "location": "`scripts/install-baremetal.sh:110` curl -fsSL \"https://deb.nodesource.com/setup_${NODE_MAJOR}.x\" | bash - >/dev/null *(script)*",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "Pouzor/homelable|TLS certificate checks turned off|backend/app/services/status_checker.py:280": {
+  "repo": "Pouzor/homelable",
+  "check": "TLS certificate checks turned off",
+  "severity": "High",
+  "location": "`backend/app/services/status_checker.py:280` return \"online\" if await _http_get(url, verify=False) else \"offline\"",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "Pouzor/homelable|Unused code (N function)|backend/app/api/routes/racks.py:120": {
+  "repo": "Pouzor/homelable",
+  "check": "Unused code (N function)",
+  "severity": "Low",
+  "location": "`backend/app/api/routes/racks.py:120` _ip_tokens — `def _ip_tokens(ip: str | None) -> list[str]:`",
+  "label": null,
+  "why": "",
+  "round": 13
  },
  "Radarr/Radarr|Copied logic in N group (~N lines)|src/NzbDrone.Core/Indexers/Newznab/NewznabRssParser.cs:72": {
   "repo": "Radarr/Radarr",
@@ -2344,6 +3856,24 @@
   "label": "false",
   "why": "_tabbed_content.py:504 _on_tabs_tab_activated is a Textual message handler dispatched by name",
   "round": 10
+ },
+ "Timmoth/RackPeek|App allows unencrypted HTTP|mobile/ios/Runner/Info.plist:33": {
+  "repo": "Timmoth/RackPeek",
+  "check": "App allows unencrypted HTTP",
+  "severity": "Medium",
+  "location": "`mobile/ios/Runner/Info.plist:33` NSAllowsArbitraryLoads</key>\n\t\t<true/> — `<key>NSAllowsArbitraryLoads</key>`",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "Timmoth/RackPeek|Copied logic in N group (~N lines)|Shared.Rcl/Commands/Graph/GraphLogicalCommand.cs:9": {
+  "repo": "Timmoth/RackPeek",
+  "check": "Copied logic in N group (~N lines)",
+  "severity": "Medium",
+  "location": "Merge GraphLogicalCommand.ExecuteAsync, GraphTopologyCommand.ExecuteAsync (identical, ~13 lines): `Shared.Rcl/Commands/Graph/GraphLogicalCommand.cs:9`, `Shared.Rcl/Commands/Graph/GraphTopologyCommand.cs:9`",
+  "label": null,
+  "why": "",
+  "round": 13
  },
  "ToolJet/ToolJet|Any website may call this API (CORS *)|server/src/modules/mcp-oauth/controller.ts:222": {
   "repo": "ToolJet/ToolJet",
@@ -2821,6 +4351,51 @@
   "label": "false",
   "why": "Only base.ref and github.sha are interpolated; neither can be set by a PR author.",
   "round": 7
+ },
+ "Volmarg/personal-management-system|Container runs as root|docker/mailcrab/Dockerfile:1": {
+  "repo": "Volmarg/personal-management-system",
+  "check": "Container runs as root",
+  "severity": "Medium",
+  "location": "`docker/mailcrab/Dockerfile:1` no USER after ubuntu:jammy — `FROM ubuntu:jammy`",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "Volmarg/personal-management-system|Environment files committed|`.env`": {
+  "repo": "Volmarg/personal-management-system",
+  "check": "Environment files committed",
+  "severity": "High",
+  "location": "`.env`",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "Volmarg/personal-management-system|Import loops (N)|src/Entity/Modules/Storage/StorageFile2Module.php": {
+  "repo": "Volmarg/personal-management-system",
+  "check": "Import loops (N)",
+  "severity": "High",
+  "location": "src/Entity/Modules/Storage/StorageFile2Module.php → src/Listeners/Entity/EntityStorageFileHydrationSubscriber.php → src/Repository/Modules/Storage/StorageFileRepository.php → src/Entity/Modules/Storage/StorageFile2Module.php",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "Volmarg/personal-management-system|Import loops (N)|src/Listeners/Response/JwtTokenResponseListener.php": {
+  "repo": "Volmarg/personal-management-system",
+  "check": "Import loops (N)",
+  "severity": "High",
+  "location": "src/Listeners/Response/JwtTokenResponseListener.php → src/Response/Base/BaseResponse.php → src/Listeners/Response/JwtTokenResponseListener.php (4 files in the loop)",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "Volmarg/personal-management-system|Plain-HTTP URLs in code|src/DataFixtures/Providers/Modules/Travels.php:12": {
+  "repo": "Volmarg/personal-management-system",
+  "check": "Plain-HTTP URLs in code",
+  "severity": "Low",
+  "location": "`src/DataFixtures/Providers/Modules/Travels.php:12` 'http://www.mapcrunch.com/p/-14.892871_-70.588343_-163.81_-5_0'",
+  "label": null,
+  "why": "",
+  "round": 13
  },
  "actualbudget/actual|Any website may call this API (CORS *)|packages/sync-server/src/app-cors-proxy.js:127": {
   "repo": "actualbudget/actual",
@@ -6651,6 +8226,186 @@
   "why": "proposals.rb:19,43 image attach write each of 30 iterations",
   "round": 11
  },
+ "cwuom/NeriPlayer|App allows unencrypted HTTP|tools_pub/beatsync-prototype/android-smoke/src/main/AndroidManifest.xml:3": {
+  "repo": "cwuom/NeriPlayer",
+  "check": "App allows unencrypted HTTP",
+  "severity": "Medium",
+  "location": "`tools_pub/beatsync-prototype/android-smoke/src/main/AndroidManifest.xml:3` usesCleartextTraffic=\"true — `<application android:label=\"BeatSync Prototype\" android:usesCleartextTraffic=\"true\" android:theme=\"@android:style/Theme.Material.Light.NoActionBar\" android:a…`",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "cwuom/NeriPlayer|Broken encryption mode or cipher (ECB, DES, RC4)|modules/platform/src/main/java/moe/ouom/neriplayer/platform/netease/api/crypto/NeteaseCrypto.kt:162": {
+  "repo": "cwuom/NeriPlayer",
+  "check": "Broken encryption mode or cipher (ECB, DES, RC4)",
+  "severity": "High",
+  "location": "`modules/platform/src/main/java/moe/ouom/neriplayer/platform/netease/api/crypto/NeteaseCrypto.kt:162` val plain = Cipher.getInstance(\"AES/ECB/PKCS5Padding\").run {",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "cwuom/NeriPlayer|Broken encryption mode or cipher (ECB, DES, RC4)|modules/platform/src/main/java/moe/ouom/neriplayer/platform/netease/api/crypto/NeteaseCrypto.kt:77": {
+  "repo": "cwuom/NeriPlayer",
+  "check": "Broken encryption mode or cipher (ECB, DES, RC4)",
+  "severity": "High",
+  "location": "`modules/platform/src/main/java/moe/ouom/neriplayer/platform/netease/api/crypto/NeteaseCrypto.kt:77` val ci = Cipher.getInstance(\"AES/ECB/PKCS5Padding\")",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "cwuom/NeriPlayer|Copied logic in N group (~N lines)|modules/native/src/main/cpp/usb/feedback/usb_explicit_feedback_engine_state.cpp:20": {
+  "repo": "cwuom/NeriPlayer",
+  "check": "Copied logic in N group (~N lines)",
+  "severity": "Medium",
+  "location": "Merge 2 copies of feedback.WideUnsigned.multiply (identical, ~10 lines): `modules/native/src/main/cpp/usb/feedback/usb_explicit_feedback_engine_state.cpp:20`, `modules/native/src/main/cpp/usb/feedback/usb_feedback_rate_math.cpp:132`",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "cwuom/NeriPlayer|File or program operations inside loops in N place|tools_pub/quality/module_boundaries.py:437": {
+  "repo": "cwuom/NeriPlayer",
+  "check": "File or program operations inside loops in N place",
+  "severity": "Low",
+  "location": "`tools_pub/quality/module_boundaries.py:437` verify — `script = build_file.read_text()`",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "cwuom/NeriPlayer|Import loops (N)|modules/native/src/main/cpp/third_party/libusb/libusbi.h": {
+  "repo": "cwuom/NeriPlayer",
+  "check": "Import loops (N)",
+  "severity": "High",
+  "location": "modules/native/src/main/cpp/third_party/libusb/libusbi.h → modules/native/src/main/cpp/third_party/libusb/os/events_posix.c → modules/native/src/main/cpp/third_party/libusb/libusbi.h (7 files in the loop)",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "cwuom/NeriPlayer|Import loops (N)|modules/platform/src/main/java/moe/ouom/neriplayer/platform/bilibili/api/auth/BiliCookieSession.kt": {
+  "repo": "cwuom/NeriPlayer",
+  "check": "Import loops (N)",
+  "severity": "High",
+  "location": "modules/platform/src/main/java/moe/ouom/neriplayer/platform/bilibili/api/auth/BiliCookieSession.kt → modules/platform/src/main/java/moe/ouom/neriplayer/platform/bilibili/api/http/BiliRequestSupport.kt → modules/platform/src/main/java/moe/ouom/neriplayer/platform/bilibili/api/client/BiliClient.kt → modules/platform/src/main/java/moe/ouom/neriplayer/platform/bilibili/api/auth/BiliCookieSession.kt (5 files in the loop)",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "cwuom/NeriPlayer|Import loops (N)|modules/playback/runtime/src/main/java/moe/ouom/neriplayer/core/player/dlna/audio/LosslessSourceResolver.kt": {
+  "repo": "cwuom/NeriPlayer",
+  "check": "Import loops (N)",
+  "severity": "High",
+  "location": "modules/playback/runtime/src/main/java/moe/ouom/neriplayer/core/player/dlna/audio/LosslessSourceResolver.kt → modules/playback/runtime/src/main/java/moe/ouom/neriplayer/core/player/dlna/server/DlnaMediaServer.kt → modules/playback/runtime/src/main/java/moe/ouom/neriplayer/core/player/dlna/session/DlnaCastManager.kt → modules/playback/runtime/src/main/java/moe/ouom/neriplayer/core/player/dlna/audio/LosslessSourceResolver.kt",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "cwuom/NeriPlayer|MD5 / SHA-1 used for security|modules/platform/src/main/java/moe/ouom/neriplayer/platform/subsonic/api/SubsonicClient.kt:49": {
+  "repo": "cwuom/NeriPlayer",
+  "check": "MD5 / SHA-1 used for security",
+  "severity": "Medium",
+  "location": "`modules/platform/src/main/java/moe/ouom/neriplayer/platform/subsonic/api/SubsonicClient.kt:49` val token = MessageDigest.getInstance(\"MD5\") — `val token = Mess…\"MD5\")`",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "cwuom/NeriPlayer|N error silently swallowed|modules/platform/src/main/java/moe/ouom/neriplayer/platform/youtube/api/potoken/YouTubeWebPoTokenProvider.kt:688": {
+  "repo": "cwuom/NeriPlayer",
+  "check": "N error silently swallowed",
+  "severity": "Medium",
+  "location": "`modules/platform/src/main/java/moe/ouom/neriplayer/platform/youtube/api/potoken/YouTubeWebPoTokenProvider.kt:688` } catch (error) {}",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "cwuom/NeriPlayer|Personal data in unencrypted storage|modules/sync/src/main/java/moe/ouom/neriplayer/data/sync/store/state/SyncDeviceStateStore.kt:14": {
+  "repo": "cwuom/NeriPlayer",
+  "check": "Personal data in unencrypted storage",
+  "severity": "Medium",
+  "location": "`modules/sync/src/main/java/moe/ouom/neriplayer/data/sync/store/state/SyncDeviceStateStore.kt:14` putString(KEY_DEVICE_ID, deviceId)",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "cwuom/NeriPlayer|Personal data in unencrypted storage|modules/sync/src/main/java/moe/ouom/neriplayer/data/sync/store/state/SyncDeviceStateStore.kt:45": {
+  "repo": "cwuom/NeriPlayer",
+  "check": "Personal data in unencrypted storage",
+  "severity": "Medium",
+  "location": "`modules/sync/src/main/java/moe/ouom/neriplayer/data/sync/store/state/SyncDeviceStateStore.kt:45` putString(KEY_DEVICE_ID, deviceId)",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "cwuom/NeriPlayer|Personal data in unencrypted storage|modules/sync/src/main/java/moe/ouom/neriplayer/data/sync/store/state/SyncPlaylistUsageDeletionStore.kt:158": {
+  "repo": "cwuom/NeriPlayer",
+  "check": "Personal data in unencrypted storage",
+  "severity": "Medium",
+  "location": "`modules/sync/src/main/java/moe/ouom/neriplayer/data/sync/store/state/SyncPlaylistUsageDeletionStore.kt:158` putString(KEY_DEVICE_ID, allocation.deviceId)",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "cwuom/NeriPlayer|Plain-HTTP URLs in code|modules/platform/src/main/java/moe/ouom/neriplayer/platform/lyrics/api/client/KugouLyricsClient.kt:24": {
+  "repo": "cwuom/NeriPlayer",
+  "check": "Plain-HTTP URLs in code",
+  "severity": "Medium",
+  "location": "`modules/platform/src/main/java/moe/ouom/neriplayer/platform/lyrics/api/client/KugouLyricsClient.kt:24` val url = \"http://mobilecdn.kugou.com/api/v3/search/song\".toHttpUrl().newBuilder()",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "cwuom/NeriPlayer|Plain-HTTP URLs in code|modules/playback/runtime/src/main/java/moe/ouom/neriplayer/core/player/resolver/youtube/YouTubeSeekRefreshPolicy.kt:56": {
+  "repo": "cwuom/NeriPlayer",
+  "check": "Plain-HTTP URLs in code",
+  "severity": "Medium",
+  "location": "`modules/playback/runtime/src/main/java/moe/ouom/neriplayer/core/player/resolver/youtube/YouTubeSeekRefreshPolicy.kt:56` if (resolvedUrl.startsWith(\"file://\") || resolvedUrl.startsWith(\"http://offline.cache/\")) {",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "cwuom/NeriPlayer|Queries or requests inside loops (N) in N place|modules/download/runtime/src/main/java/moe/ouom/neriplayer/core/download/manager/batch/GlobalDownloadManagerBatchPrepare.kt:902": {
+  "repo": "cwuom/NeriPlayer",
+  "check": "Queries or requests inside loops (N) in N place",
+  "severity": "Medium",
+  "location": "`modules/download/runtime/src/main/java/moe/ouom/neriplayer/core/download/manager/batch/GlobalDownloadManagerBatchPrepare.kt:902` prepareAndScheduleBatchDownloadSession: prepareAndScheduleBatchDownloadSession calls prepareBatchDownloadSong() inside a loop (line 902), and that reaches dao.findAllByStableKey() — `if (!prepareBatchDownloadSong(session, song, downloadLibrarySnapshot)) {`",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "cwuom/NeriPlayer|Queries or requests inside loops (N) in N place|modules/sync/src/main/java/moe/ouom/neriplayer/data/sync/archive/v4/SyncArchiveV4Objects.kt:233": {
+  "repo": "cwuom/NeriPlayer",
+  "check": "Queries or requests inside loops (N) in N place",
+  "severity": "Medium",
+  "location": "`modules/sync/src/main/java/moe/ouom/neriplayer/data/sync/archive/v4/SyncArchiveV4Objects.kt:233` SyncArchiveV4TreeReader.visitIndex: SyncArchiveV4TreeReader.visitIndex calls SyncArchiveV4TreeReader.walk() inside a loop (line 233), and that reaches fetch() — `index.children.forEach { walk(it, depth + 1, expected, leaves) }`",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "cwuom/NeriPlayer|SQL assembled from strings|modules/database/src/main/java/moe/ouom/neriplayer/data/local/database/dao/stats/PlaybackStatsSnapshotDao.kt:87": {
+  "repo": "cwuom/NeriPlayer",
+  "check": "SQL assembled from strings",
+  "severity": "Low",
+  "location": "`modules/database/src/main/java/moe/ouom/neriplayer/data/local/database/dao/stats/PlaybackStatsSnapshotDao.kt:87` @Query(\"INSERT INTO playback_stat_bucket (day_start_at, identity_key, \" + PLAYBACK_BUCKET_PAYLOAD_COLUMNS + \") SELECT day_start_at, ident…",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "cwuom/NeriPlayer|SQL assembled from strings|modules/local/src/main/java/moe/ouom/neriplayer/data/local/database/store/stats/PlaybackStatsSqlQuery.kt:106": {
+  "repo": "cwuom/NeriPlayer",
+  "check": "SQL assembled from strings",
+  "severity": "Low",
+  "location": "`modules/local/src/main/java/moe/ouom/neriplayer/data/local/database/store/stats/PlaybackStatsSqlQuery.kt:106` return SimpleSQLiteQuery(\"SELECT * FROM ($source) WHERE $filter$cursor ORDER BY ${orderClause(before)} LIMIT ?\", params.toTypedArray())  (interpolates: source, filter, cursor, orderClause)",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "cwuom/NeriPlayer|Writes inside loops in N place|modules/playback/runtime/src/main/java/moe/ouom/neriplayer/core/player/lifecycle/PlayerManagerLifecycleExtensions.kt:995": {
+  "repo": "cwuom/NeriPlayer",
+  "check": "Writes inside loops in N place",
+  "severity": "Low",
+  "location": "`modules/playback/runtime/src/main/java/moe/ouom/neriplayer/core/player/lifecycle/PlayerManagerLifecycleExtensions.kt:995` observePlaybackSettings — `playbackMediaCacheOwner?.updateMaxCacheSize(currentCacheSize)`",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
  "cypress-io/cypress-realworld-app|Environment files committed|`.env`": {
   "repo": "cypress-io/cypress-realworld-app",
   "check": "Environment files committed",
@@ -6769,6 +8524,60 @@
   "label": "true",
   "why": "purge_trash calls cipher.delete (several DB deletes) for each trashed cipher instead of one bulk delete.",
   "round": 2
+ },
+ "darkzOGx/youtube-automation-agent|Container runs as root|Dockerfile:1": {
+  "repo": "darkzOGx/youtube-automation-agent",
+  "check": "Container runs as root",
+  "severity": "Medium",
+  "location": "`Dockerfile:1` no USER after node:20-bookworm-slim — `FROM node:20-bookworm-slim`",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "darkzOGx/youtube-automation-agent|File or program operations inside loops in N place|mcp/server.js:409": {
+  "repo": "darkzOGx/youtube-automation-agent",
+  "check": "File or program operations inside loops in N place",
+  "severity": "Low",
+  "location": "`mcp/server.js:409` startMCPServer.processBuffer — `const response = await server.handleMessage(msg);`",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "darkzOGx/youtube-automation-agent|Raw HTML injected into pages|dashboard/app.js:483": {
+  "repo": "darkzOGx/youtube-automation-agent",
+  "check": "Raw HTML injected into pages",
+  "severity": "Low",
+  "location": "`dashboard/app.js:483` candidate.innerHTML = candidates.length  (no endpoint reaches it)",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "darkzOGx/youtube-automation-agent|Raw HTML injected into pages|dashboard/app.js:491": {
+  "repo": "darkzOGx/youtube-automation-agent",
+  "check": "Raw HTML injected into pages",
+  "severity": "Low",
+  "location": "`dashboard/app.js:491` $('#growth-experiments').innerHTML = experiments.length ? experiments.map(experiment => {  (no endpoint reaches it)",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "darkzOGx/youtube-automation-agent|Raw HTML injected into pages|dashboard/app.js:797": {
+  "repo": "darkzOGx/youtube-automation-agent",
+  "check": "Raw HTML injected into pages",
+  "severity": "Low",
+  "location": "`dashboard/app.js:797` $('#operator-run-summary').innerHTML = `<div class=\"run-summary\">  (no endpoint reaches it)",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "darkzOGx/youtube-automation-agent|Tokens or passwords in unencrypted storage|dashboard/app.js:35": {
+  "repo": "darkzOGx/youtube-automation-agent",
+  "check": "Tokens or passwords in unencrypted storage",
+  "severity": "Medium",
+  "location": "`dashboard/app.js:35` if (key !== null) localStorage.setItem('yaa_api_key', key.trim());",
+  "label": null,
+  "why": "",
+  "round": 13
  },
  "dgtlmoon/changedetection.io|Any website may call this API (CORS *)|changedetectionio/flask_app.py:99": {
   "repo": "dgtlmoon/changedetection.io",
@@ -9473,6 +11282,105 @@
   "why": "loop over fetched messages (email_account.py:174) calls handle_bad_emails, which inserts an Unhandled Email and commits per message (email_account.py:118-129); count set by mailbox data",
   "round": 12
  },
+ "gamosoft/NoteDiscovery|Dependency loops (N)|mcp_server/__init__.py": {
+  "repo": "gamosoft/NoteDiscovery",
+  "check": "Dependency loops (N)",
+  "severity": "Low",
+  "location": "mcp_server/__init__.py → mcp_server/server.py → mcp_server/__init__.py",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "gamosoft/NoteDiscovery|Raw HTML injected into pages|frontend/app.js:6997": {
+  "repo": "gamosoft/NoteDiscovery",
+  "check": "Raw HTML injected into pages",
+  "severity": "Low",
+  "location": "`frontend/app.js:6997` wrapper.innerHTML = `<audio controls preload=\"none\" src=\"${src}\" title=\"${safeAlt}\"></audio><span class=\"media-caption\">${safeAlt}</span>`;  (no endpoint reaches it)",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "gamosoft/NoteDiscovery|Raw HTML injected into pages|frontend/app.js:7045": {
+  "repo": "gamosoft/NoteDiscovery",
+  "check": "Raw HTML injected into pages",
+  "severity": "Low",
+  "location": "`frontend/app.js:7045` wrapper.innerHTML = `<iframe src=\"${src}\" title=\"${safeAlt}\"></iframe>`;  (no endpoint reaches it)",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "getarcaneapp/arcane|Array searches inside loops over loaded data (N)|frontend/src/lib/utils/environments.ts:298": {
+  "repo": "getarcaneapp/arcane",
+  "check": "Array searches inside loops over loaded data (N)",
+  "severity": "Low",
+  "location": "`frontend/src/lib/utils/environments.ts:298` fetchAcrossEnvironments — `const targets = picked.length > 0 ? environments.filter((env) => picked.includes(env.id)) : environments;`",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "getarcaneapp/arcane|Important code no test reaches (N function)|frontend/src/service-worker/index.ts:58": {
+  "repo": "getarcaneapp/arcane",
+  "check": "Important code no test reaches (N function)",
+  "severity": "Medium",
+  "location": "`frontend/src/service-worker/index.ts:58` respond: does I/O (fetch) — `async function respond() {`",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "getarcaneapp/arcane|Module-level mutable state (N place)|frontend/src/lib/stores/features.store.svelte.ts:15": {
+  "repo": "getarcaneapp/arcane",
+  "check": "Module-level mutable state (N place)",
+  "severity": "Medium",
+  "location": "`frontend/src/lib/stores/features.store.svelte.ts:15` let unsubscribeRefresh: (() => void) | undefined;",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "getarcaneapp/arcane|Personal data written to logs|backend/internal/auth/service.go:404": {
+  "repo": "getarcaneapp/arcane",
+  "check": "Personal data written to logs",
+  "severity": "Medium",
+  "location": "`backend/internal/auth/service.go:404` slog.InfoContext(ctx, \"Merging OIDC account with existing user\", \"email\", userInfo.Email, \"subject\", userInfo.Subject)",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "getarcaneapp/arcane|Personal data written to logs|backend/internal/ldap/service.go:339": {
+  "repo": "getarcaneapp/arcane",
+  "check": "Personal data written to logs",
+  "severity": "Medium",
+  "location": "`backend/internal/ldap/service.go:339` slog.WarnContext(ctx, \"Ignoring invalid LDAP email address\", \"username\", username, \"email\", email)",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "getarcaneapp/arcane|Personal data written to logs|backend/internal/oidc/service.go:530": {
+  "repo": "getarcaneapp/arcane",
+  "check": "Personal data written to logs",
+  "severity": "Medium",
+  "location": "`backend/internal/oidc/service.go:530` slog.InfoContext(ctx, \"HandleCallback: authentication successful\", \"subject\", userInfoDto.Subject, \"email\", userInfoDto.Email)",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "getarcaneapp/arcane|TLS certificate checks turned off|backend/pkg/ws/accept.go:19": {
+  "repo": "getarcaneapp/arcane",
+  "check": "TLS certificate checks turned off",
+  "severity": "High",
+  "location": "`backend/pkg/ws/accept.go:19` InsecureSkipVerify: true, // origin validated above",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "getarcaneapp/arcane|Writes inside loops in N place|backend/pkg/swarm/cleanup.go:109": {
+  "repo": "getarcaneapp/arcane",
+  "check": "Writes inside loops in N place",
+  "severity": "Low",
+  "location": "`backend/pkg/swarm/cleanup.go:109` cleanupStaleManagedResources — `if err := removeStaleSwarmResource(ctx, tolerateInUse, func(ctx context.Context) error {`",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
  "getlago/lago-api|Copied logic in N group (~N lines)|app/serializers/v1/usage_monitoring/resolved_alert_serializer.rb:33": {
   "repo": "getlago/lago-api",
   "check": "Copied logic in N group (~N lines)",
@@ -11317,6 +13225,276 @@
   "label": "false",
   "why": "Overrides logging.Handler.emit; hc/settings.py LOGGING configures class hc.logs.Handler."
  },
+ "hexclave/hexclave|Any website may call this API (CORS *)|apps/backend/src/app/health/route.tsx:20": {
+  "repo": "hexclave/hexclave",
+  "check": "Any website may call this API (CORS *)",
+  "severity": "Medium",
+  "location": "`apps/backend/src/app/health/route.tsx:20` \"Access-Control-Allow-Origin\": \"*\",",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "hexclave/hexclave|Any website may call this API (CORS *)|apps/dashboard/src/app/health/route.tsx:8": {
+  "repo": "hexclave/hexclave",
+  "check": "Any website may call this API (CORS *)",
+  "severity": "Medium",
+  "location": "`apps/dashboard/src/app/health/route.tsx:8` \"Access-Control-Allow-Origin\": \"*\",",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "hexclave/hexclave|Any website may call this API (CORS *)|apps/skills/src/skill-page.ts:13": {
+  "repo": "hexclave/hexclave",
+  "check": "Any website may call this API (CORS *)",
+  "severity": "Medium",
+  "location": "`apps/skills/src/skill-page.ts:13` \"Access-Control-Allow-Origin\": \"*\",",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "hexclave/hexclave|Array searches inside loops over loaded data (N)|apps/backend/src/lib/deployments/index.tsx:2161": {
+  "repo": "hexclave/hexclave",
+  "check": "Array searches inside loops over loaded data (N)",
+  "severity": "Low",
+  "location": "`apps/backend/src/lib/deployments/index.tsx:2161` serviceToApiShape — `const involving = recentDeployments.filter((deployment) => parsePlannedServiceIds(deployment.plannedServiceIds).includes(row.serviceId));`",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "hexclave/hexclave|Array searches inside loops over loaded data (N)|apps/backend/src/lib/managed-email-onboarding.tsx:403": {
+  "repo": "hexclave/hexclave",
+  "check": "Array searches inside loops over loaded data (N)",
+  "severity": "Low",
+  "location": "`apps/backend/src/lib/managed-email-onboarding.tsx:403` upsertDnsimpleResendRecords — `const recordsWithSameName = existingRecords.filter(`",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "hexclave/hexclave|Array searches inside loops over loaded data (N)|packages/cli/src/commands/deploy.ts:300": {
+  "repo": "hexclave/hexclave",
+  "check": "Array searches inside loops over loaded data (N)",
+  "severity": "Low",
+  "location": "`packages/cli/src/commands/deploy.ts:300` packageAndUploadSource — `if (!packaged.paths.includes(dockerfilePath)) {`",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "hexclave/hexclave|Container runs as root|apps/deployment-gateway/Dockerfile:1": {
+  "repo": "hexclave/hexclave",
+  "check": "Container runs as root",
+  "severity": "Medium",
+  "location": "`apps/deployment-gateway/Dockerfile:1` no USER after nginx:1.29-alpine@sha256:5616878291a2eed594aee8db4dade5878cf7edcb475e59193904b198d9b830de — `FROM nginx:1.29-alpine@sha256:5616878291a2eed594aee8db4dade5878cf7edcb475e59193904b198d9b830de`",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "hexclave/hexclave|Copied logic in N group (~N lines)|apps/dashboard/src/app/(main)/(protected)/(outside-dashboard)/playground/page-client.tsx:312": {
+  "repo": "hexclave/hexclave",
+  "check": "Copied logic in N group (~N lines)",
+  "severity": "Medium",
+  "location": "Merge 2 copies of renderCell (identical, ~8 lines): `apps/dashboard/src/app/(main)/(protected)/(outside-dashboard)/playground/page-client.tsx:312`, `apps/dashboard/src/app/(main)/(protected)/projects/[projectId]/design-language/datagrid-demo/demo/fixtures.tsx:27`",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "hexclave/hexclave|Copied logic in N group (~N lines)|apps/dashboard/src/components/ui/data-table/cells.tsx:18": {
+  "repo": "hexclave/hexclave",
+  "check": "Copied logic in N group (~N lines)",
+  "severity": "Medium",
+  "location": "Merge 3 copies of TextCell.checkOverflow (identical, ~12 lines): `apps/dashboard/src/components/ui/data-table/cells.tsx:18`, `apps/hosted-components/src/components/ui/data-table/cells.tsx:17`, `packages/ui/src/components/data-table/cells.tsx:13`",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "hexclave/hexclave|Credentials committed in source|apps/backend/prisma/seed.ts:71": {
+  "repo": "hexclave/hexclave",
+  "check": "Credentials committed in source",
+  "severity": "Critical",
+  "location": "`apps/backend/prisma/seed.ts:71` const apiKeyId = '3142…'; *(script)*",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "hexclave/hexclave|Credentials committed in source|packages/shared/src/utils/turnstile.ts:27": {
+  "repo": "hexclave/hexclave",
+  "check": "Credentials committed in source",
+  "severity": "Critical",
+  "location": "`packages/shared/src/utils/turnstile.ts:27` secretKey: \"1x00…\",",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "hexclave/hexclave|Dynamic code execution (eval / exec / pickle / unsafe YAML)|apps/dashboard/src/app/(main)/(protected)/projects/[projectId]/widget-playground/page-client.tsx:128": {
+  "repo": "hexclave/hexclave",
+  "check": "Dynamic code execution (eval / exec / pickle / unsafe YAML)",
+  "severity": "Medium",
+  "location": "`apps/dashboard/src/app/(main)/(protected)/projects/[projectId]/widget-playground/page-client.tsx:128` widget = await new Promise(resolve => new Function(...globalsKeys, \"__STACK_WIDGET_RESOLVE\", compiledJs)(...globalsValues, resolve));  (no endpoint reaches it)",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "hexclave/hexclave|Dynamic code execution (eval / exec / pickle / unsafe YAML)|apps/dashboard/src/components/commands/create-dashboard/dashboard-sandbox-host.tsx:577": {
+  "repo": "hexclave/hexclave",
+  "check": "Dynamic code execution (eval / exec / pickle / unsafe YAML)",
+  "severity": "Medium",
+  "location": "`apps/dashboard/src/components/commands/create-dashboard/dashboard-sandbox-host.tsx:577` const Dashboard = new Function('React', 'ReactDOM', 'DashboardUI', 'Recharts', 'hexclaveServerApp', compiledSource + '\\\\nreturn Dashboard…  (no endpoint reaches it)",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "hexclave/hexclave|Endpoints that change data without an auth check (N)|apps/backend/src/app/api/latest/data-vault/stores/[id]/set/route.tsx:30": {
+  "repo": "hexclave/hexclave",
+  "check": "Endpoints that change data without an auth check (N)",
+  "severity": "High",
+  "location": "`ANY /api/latest/data-vault/stores/[id]/set` (`apps/backend/src/app/api/latest/data-vault/stores/[id]/set/route.tsx:30`) → changes data in `handler` (`dataVaultEntry.upsert`)",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "hexclave/hexclave|Endpoints that change data without an auth check (N)|apps/backend/src/app/api/latest/deployments/deployments/route.tsx:148": {
+  "repo": "hexclave/hexclave",
+  "check": "Endpoints that change data without an auth check (N)",
+  "severity": "High",
+  "location": "`ANY /api/latest/deployments/deployments` (`apps/backend/src/app/api/latest/deployments/deployments/route.tsx:148`) → changes data in `handler` (`deployment.update, deploymentService.findMany`)",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "hexclave/hexclave|Endpoints that change data without an auth check (N)|apps/backend/src/app/api/latest/deployments/uploads/route.tsx:51": {
+  "repo": "hexclave/hexclave",
+  "check": "Endpoints that change data without an auth check (N)",
+  "severity": "High",
+  "location": "`ANY /api/latest/deployments/uploads` (`apps/backend/src/app/api/latest/deployments/uploads/route.tsx:51`) → changes data in `handler` (`deploymentSourceUpload.create`)",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "hexclave/hexclave|Import loops (N)|apps/backend/src/lib/compliance-events.ts": {
+  "repo": "hexclave/hexclave",
+  "check": "Import loops (N)",
+  "severity": "High",
+  "location": "apps/backend/src/lib/compliance-events.ts → apps/backend/src/lib/plan-entitlements.ts → apps/backend/src/lib/payments.tsx → apps/backend/src/lib/request-checks.tsx → apps/backend/src/lib/compliance-events.ts (7 files in the loop)",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "hexclave/hexclave|Important code no test reaches (N function)|apps/hosted-components/src/hosted-components/account-settings/profile-image-editor.tsx:16": {
+  "repo": "hexclave/hexclave",
+  "check": "Important code no test reaches (N function)",
+  "severity": "Medium",
+  "location": "`apps/hosted-components/src/hosted-components/account-settings/profile-image-editor.tsx:16` checkImageUrl: does I/O (fetch) — `export async function checkImageUrl(url: string) {`",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "hexclave/hexclave|Module-level mutable state (N place)|apps/dashboard/src/app/(main)/(protected)/projects/[projectId]/widget-playground/page-client.tsx:65": {
+  "repo": "hexclave/hexclave",
+  "check": "Module-level mutable state (N place)",
+  "severity": "Medium",
+  "location": "`apps/dashboard/src/app/(main)/(protected)/projects/[projectId]/widget-playground/page-client.tsx:65` let compileAndDeserializeTask: Promise<unknown> | null = null;",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "hexclave/hexclave|Module-level mutable state (N place)|apps/marshal/src/store.ts:20": {
+  "repo": "hexclave/hexclave",
+  "check": "Module-level mutable state (N place)",
+  "severity": "Medium",
+  "location": "`apps/marshal/src/store.ts:20` let cachedClient: S3Client | null = null;",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "hexclave/hexclave|Network calls without a timeout|apps/backend/src/app/api/latest/integrations/neon/oauth/token/route.tsx:40": {
+  "repo": "hexclave/hexclave",
+  "check": "Network calls without a timeout",
+  "severity": "Medium",
+  "location": "`apps/backend/src/app/api/latest/integrations/neon/oauth/token/route.tsx:40` const tokenResponse = await fetch(new URL(\"/api/v1/integrations/neon/oauth/idp/token\", getEnvVariable(\"NEXT_PUBLIC_STACK_API_URL\")), {",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "hexclave/hexclave|Network calls without a timeout|apps/dashboard/src/app/development-environment/browser-secret/page-client.tsx:28": {
+  "repo": "hexclave/hexclave",
+  "check": "Network calls without a timeout",
+  "severity": "Medium",
+  "location": "`apps/dashboard/src/app/development-environment/browser-secret/page-client.tsx:28` const response = await fetch(\"/api/development-environment/browser-secret/init-confirmation-code\", {",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "hexclave/hexclave|Network calls without a timeout|apps/dashboard/src/lib/version-check.ts:66": {
+  "repo": "hexclave/hexclave",
+  "check": "Network calls without a timeout",
+  "severity": "Medium",
+  "location": "`apps/dashboard/src/lib/version-check.ts:66` const res = await fetch(`https://api.hexclave.com/api/v1/check-version`, {",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "hexclave/hexclave|Personal data written to logs|apps/backend/src/lib/email-queue-step.tsx:766": {
+  "repo": "hexclave/hexclave",
+  "check": "Personal data written to logs",
+  "severity": "High",
+  "location": "`apps/backend/src/lib/email-queue-step.tsx:766` console.warn(`[email-queue] Blocked email to ${email} from project ${BLOCKED_PROJECT_ID} — domain @${blockedDomain} (or subdomain) is blocke",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "hexclave/hexclave|Personal data written to logs|apps/backend/src/lib/emailable.tsx:106": {
+  "repo": "hexclave/hexclave",
+  "check": "Personal data written to logs",
+  "severity": "High",
+  "location": "`apps/backend/src/lib/emailable.tsx:106` console.log(\"Received emailable response\", { email, raw });",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "hexclave/hexclave|Raw HTML injected into pages|packages/template/src/in-page-ui/dom.ts:33": {
+  "repo": "hexclave/hexclave",
+  "check": "Raw HTML injected into pages",
+  "severity": "High",
+  "location": "`packages/template/src/in-page-ui/dom.ts:33` el.innerHTML = html;  (no endpoint reaches it)",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "hexclave/hexclave|Request data reaches dangerous calls (N proven flow)|apps/backend/src/app/api/latest/internal/compliance/security-events/route.tsx:252": {
+  "repo": "hexclave/hexclave",
+  "check": "Request data reaches dangerous calls (N proven flow)",
+  "severity": "Critical",
+  "location": "`apps/backend/src/app/api/latest/internal/compliance/security-events/route.tsx:252` handler: req.query.from → handler → client.query() — `const offendersResult = await client.query({`",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "hexclave/hexclave|Unused code (N function)|apps/dashboard/src/app/(main)/(protected)/projects/[projectId]/payments/products/page-client-product-lines-view.tsx:1258": {
+  "repo": "hexclave/hexclave",
+  "check": "Unused code (N function)",
+  "severity": "Low",
+  "location": "`apps/dashboard/src/app/(main)/(protected)/projects/[projectId]/payments/products/page-client-product-lines-view.tsx:1258` ProductLineView.generateProductId — `const generateProductId = (base: string) => {`",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "hexclave/hexclave|Unused code (N function)|packages/shared/src/utils/paginated-lists.tsx:339": {
+  "repo": "hexclave/hexclave",
+  "check": "Unused code (N function)",
+  "severity": "Low",
+  "location": "`packages/shared/src/utils/paginated-lists.tsx:339` MergePaginatedList._getFirstCursor — `override _getFirstCursor() { return JSON.stringify(lists.map(list => list.getFirstCursor())); }`",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "hexclave/hexclave|`rm -rf` on a variable that may be empty|docker/server/entrypoint.sh:195": {
+  "repo": "hexclave/hexclave",
+  "check": "`rm -rf` on a variable that may be empty",
+  "severity": "Medium",
+  "location": "`docker/server/entrypoint.sh:195` rm -rf \"$WORK_DIR/$_runtime_entry\"",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
  "hexpm/hexpm|Credentials committed in source|priv/repo/seeds.exs:40": {
   "repo": "hexpm/hexpm",
   "check": "Credentials committed in source",
@@ -12285,6 +14463,51 @@
   "label": "true",
   "why": "getStatusCodeName referenced nowhere else; not exported via src/frontend/lib",
   "round": 11
+ },
+ "jarvis2f/telegram-files|Dependency loops (N)|api/src/main/java/telegram/files/Transfer.java": {
+  "repo": "jarvis2f/telegram-files",
+  "check": "Dependency loops (N)",
+  "severity": "Low",
+  "location": "api/src/main/java/telegram/files/Transfer.java → api/src/main/java/telegram/files/repository/SettingAutoRecords.java → api/src/main/java/telegram/files/Transfer.java",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "jarvis2f/telegram-files|Personal data written to logs|api/src/main/java/telegram/files/TelegramVerticle.java:1326": {
+  "repo": "jarvis2f/telegram-files",
+  "check": "Personal data written to logs",
+  "severity": "Medium",
+  "location": "`api/src/main/java/telegram/files/TelegramVerticle.java:1326` log.info(\"[%s] Account <%s> Authorization Ready\".formatted(getRootId(), this.telegramRecord.firstName()));",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "jarvis2f/telegram-files|Personal data written to logs|api/src/main/java/telegram/files/TelegramVerticle.java:1330": {
+  "repo": "jarvis2f/telegram-files",
+  "check": "Personal data written to logs",
+  "severity": "Medium",
+  "location": "`api/src/main/java/telegram/files/TelegramVerticle.java:1330` log.info(\"[%s] Account <%s> Authorization Ready\".formatted(getRootId(), this.telegramRecord.firstName()));",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "jarvis2f/telegram-files|Personal data written to logs|api/src/main/java/telegram/files/TelegramVerticle.java:1357": {
+  "repo": "jarvis2f/telegram-files",
+  "check": "Personal data written to logs",
+  "severity": "Medium",
+  "location": "`api/src/main/java/telegram/files/TelegramVerticle.java:1357` log.info(\"[%s] Account <%s> closed\".formatted(this.getRootId(), this.telegramRecord.firstName()));",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "jarvis2f/telegram-files|Queries or requests inside loops (N) in N place|api/src/main/java/telegram/files/share/UnifiedFileDownloadService.java:129": {
+  "repo": "jarvis2f/telegram-files",
+  "check": "Queries or requests inside loops (N) in N place",
+  "severity": "Medium",
+  "location": "`api/src/main/java/telegram/files/share/UnifiedFileDownloadService.java:129` UnifiedFileDownloadService.findTorrent: UnifiedFileDownloadService.findTorrent calls NodeIdentityService.status() inside a loop (line 129), and that reaches httpClient.sendAsync() — `.map(torrents -> torrents.stream().filter(torrent -> !\"STOPPED\".equals(torrent.status()))`",
+  "label": null,
+  "why": "",
+  "round": 13
  },
  "jasontaylordev/CleanArchitecture|Copied logic in N group (~N lines)|src/Application/TodoItems/Commands/DeleteTodoItem/DeleteTodoItem.cs:16": {
   "repo": "jasontaylordev/CleanArchitecture",
@@ -20403,6 +22626,42 @@
   "why": "Merge/merge_as_versions/email serializers inherit validate_documents; API tests POST to those endpoints",
   "round": 7
  },
+ "papra-hq/papra|Personal data sent to analytics or crash reporting|apps/papra-client/src/modules/tracking/tracking.services.ts:47": {
+  "repo": "papra-hq/papra",
+  "check": "Personal data sent to analytics or crash reporting",
+  "severity": "High",
+  "location": "`apps/papra-client/src/modules/tracking/tracking.services.ts:47` posthog.identify(userId, { email });",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "papra-hq/papra|Personal data written to logs|apps/papra-server/src/modules/intake-emails/drivers/owlrelay/owlrelay.intake-email-driver.ts:62": {
+  "repo": "papra-hq/papra",
+  "check": "Personal data written to logs",
+  "severity": "High",
+  "location": "`apps/papra-server/src/modules/intake-emails/drivers/owlrelay/owlrelay.intake-email-driver.ts:62` logger.info({ emailAddress, owlrelayEmailId }, 'Created email address in OwlRelay');",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "papra-hq/papra|Personal data written to logs|apps/papra-server/src/modules/intake-emails/drivers/owlrelay/owlrelay.intake-email-driver.ts:76": {
+  "repo": "papra-hq/papra",
+  "check": "Personal data written to logs",
+  "severity": "High",
+  "location": "`apps/papra-server/src/modules/intake-emails/drivers/owlrelay/owlrelay.intake-email-driver.ts:76` logger.info({ emailAddress }, 'Deleted email address in OwlRelay');",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "papra-hq/papra|Queries or requests inside loops (N) in N place|apps/mobile/src/modules/documents/documents.sync.services.ts:37": {
+  "repo": "papra-hq/papra",
+  "check": "Queries or requests inside loops (N) in N place",
+  "severity": "Medium",
+  "location": "`apps/mobile/src/modules/documents/documents.sync.services.ts:37` syncUnsyncedDocuments: syncUnsyncedDocuments calls removeUnsyncedDocument() inside a loop (line 37), and that reaches AsyncStorage.getItem() — `await documentsLocalStorage.removeUnsyncedDocument(unsyncedDoc.id);`",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
  "parse-community/parse-server|Request data reaches dangerous calls (N proven flow)|src/Routers/IAPValidationRouter.js:28": {
   "repo": "parse-community/parse-server",
   "check": "Request data reaches dangerous calls (N proven flow)",
@@ -20942,6 +23201,60 @@
   "why": "queue.go:143-152 concurrency-limited job dispatcher launching goroutines, not groupable writes",
   "round": 11
  },
+ "plankanban/planka|Copied logic in N group (~N lines)|client/src/components/cards/SelectCardTypeStep.jsx:20": {
+  "repo": "plankanban/planka",
+  "check": "Copied logic in N group (~N lines)",
+  "severity": "Medium",
+  "location": "Merge SelectCardTypeStep.handleSelect, SelectListTypeStep.handleSelectClick (identical, ~11 lines): `client/src/components/cards/SelectCardTypeStep.jsx:20`, `client/src/components/lists/SelectListTypeStep/SelectListTypeStep.jsx:28`",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "plankanban/planka|Important code no test reaches (N function)|client/src/lib/popup/close-popup.js:6": {
+  "repo": "plankanban/planka",
+  "check": "Important code no test reaches (N function)",
+  "severity": "Medium",
+  "location": "`client/src/lib/popup/close-popup.js:6` default, called from 8 files — `export default () => {`",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "plankanban/planka|Module-level mutable state (N place)|client/src/utils/local-id.js:7": {
+  "repo": "plankanban/planka",
+  "check": "Module-level mutable state (N place)",
+  "severity": "Medium",
+  "location": "`client/src/utils/local-id.js:7` let sequence = 0;",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "plankanban/planka|Network calls without a timeout|client/src/components/attachments/Attachments/ContentViewer.jsx:50": {
+  "repo": "plankanban/planka",
+  "check": "Network calls without a timeout",
+  "severity": "Medium",
+  "location": "`client/src/components/attachments/Attachments/ContentViewer.jsx:50` response = await fetch(src, {",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "plankanban/planka|Pods using the node's network, processes or files (Kubernetes)|charts/planka/templates/deployment.yaml:224": {
+  "repo": "plankanban/planka",
+  "check": "Pods using the node's network, processes or files (Kubernetes)",
+  "severity": "Medium",
+  "location": "`charts/planka/templates/deployment.yaml:224` hostPath:",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "plankanban/planka|TLS certificate checks turned off|server/utils/database-config.js:179": {
+  "repo": "plankanban/planka",
+  "check": "TLS certificate checks turned off",
+  "severity": "High",
+  "location": "`server/utils/database-config.js:179` return { rejectUnauthorized: false };",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
  "plausible/analytics|Personal data written to logs|lib/workers/accept_traffic_until_notification.ex:100": {
   "repo": "plausible/analytics",
   "check": "Personal data written to logs",
@@ -21243,6 +23556,51 @@
   "label": "false",
   "why": "Store.swift:123,400 the scopeID passed back is the child's ScopeID<State,Action> created by this same parent store",
   "round": 10
+ },
+ "prest/prest|Databases published on every interface (docker-compose)|docker-compose-prod.yml:12": {
+  "repo": "prest/prest",
+  "check": "Databases published on every interface (docker-compose)",
+  "severity": "Medium",
+  "location": "`docker-compose-prod.yml:12` - \"5432:5432\"  (PostgreSQL on every interface)",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "prest/prest|Databases published on every interface (docker-compose)|docker-compose.yml:15": {
+  "repo": "prest/prest",
+  "check": "Databases published on every interface (docker-compose)",
+  "severity": "Medium",
+  "location": "`docker-compose.yml:15` - \"5432:5432\"  (PostgreSQL on every interface)",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "prest/prest|Databases published on every interface (docker-compose)|docker-compose.yml:34": {
+  "repo": "prest/prest",
+  "check": "Databases published on every interface (docker-compose)",
+  "severity": "Medium",
+  "location": "`docker-compose.yml:34` - \"3306:3306\"  (MySQL on every interface)",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "prest/prest|MD5 / SHA-1 used for security|controllers/auth.go:312": {
+  "repo": "prest/prest",
+  "check": "MD5 / SHA-1 used for security",
+  "severity": "Medium",
+  "location": "`controllers/auth.go:312` return fmt.Sprintf(\"%x\", md5.Sum([]byte(password))), nil",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "prest/prest|MD5 / SHA-1 used for security|controllers/auth.go:316": {
+  "repo": "prest/prest",
+  "check": "MD5 / SHA-1 used for security",
+  "severity": "Medium",
+  "location": "`controllers/auth.go:316` return fmt.Sprintf(\"%x\", sha1.Sum([]byte(password))), nil",
+  "label": null,
+  "why": "",
+  "round": 13
  },
  "pretalx/pretalx|Any website may call this API (CORS *)|src/pretalx/agenda/views/widget.py:81": {
   "repo": "pretalx/pretalx",
@@ -22503,6 +24861,105 @@
   "why": "tree.rs:1127 in-memory tree attribute; no I/O",
   "round": 10
  },
+ "rustmailer/bichon|Container runs as root|docker/Dockerfile:2": {
+  "repo": "rustmailer/bichon",
+  "check": "Container runs as root",
+  "severity": "Medium",
+  "location": "`docker/Dockerfile:2` no USER after ubuntu:24.04 — `FROM ubuntu:24.04`",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "rustmailer/bichon|Copied logic in N group (~N lines)|web/src/features/attachment/time-popover.tsx:67": {
+  "repo": "rustmailer/bichon",
+  "check": "Copied logic in N group (~N lines)",
+  "severity": "Medium",
+  "location": "Merge 2 copies of TimePopover.handleApplyRecent (identical, ~6 lines): `web/src/features/attachment/time-popover.tsx:67`, `web/src/features/search/time-popover.tsx:67`",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "rustmailer/bichon|Credentials committed in source|web/src/stores/authStore.ts:22": {
+  "repo": "rustmailer/bichon",
+  "check": "Credentials committed in source",
+  "severity": "Critical",
+  "location": "`web/src/stores/authStore.ts:22` export const WEBUITOKEN = 'f4d3…';",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "rustmailer/bichon|Credentials in configuration files|config.toml:2": {
+  "repo": "rustmailer/bichon",
+  "check": "Credentials in configuration files",
+  "severity": "Critical",
+  "location": "`config.toml:2` api_token = ******** — `api_token = \"eErI…\"`",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "rustmailer/bichon|Import loops (N)|web/src/features/attachment/attachment-preview.tsx": {
+  "repo": "rustmailer/bichon",
+  "check": "Import loops (N)",
+  "severity": "High",
+  "location": "web/src/features/attachment/attachment-preview.tsx → web/src/features/attachment/mail-message-view.tsx → web/src/features/attachment/attachment-preview.tsx (4 files in the loop)",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "rustmailer/bichon|Personal data in unencrypted storage|web/src/i18n.ts:86": {
+  "repo": "rustmailer/bichon",
+  "check": "Personal data in unencrypted storage",
+  "severity": "Medium",
+  "location": "`web/src/i18n.ts:86` localStorage.setItem('i18nextLng', lng)",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "rustmailer/bichon|Plain-HTTP URLs in code|crates/core/src/autoconfig/client.rs:286": {
+  "repo": "rustmailer/bichon",
+  "check": "Plain-HTTP URLs in code",
+  "severity": "Low",
+  "location": "`crates/core/src/autoconfig/client.rs:286` fetch_xml(&format!(\"http://autoconfig.{domain}/mail/config-v1.1.xml\")).await",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "rustmailer/bichon|Plain-HTTP URLs in code|crates/core/src/settings/proxy.rs:37": {
+  "repo": "rustmailer/bichon",
+  "check": "Plain-HTTP URLs in code",
+  "severity": "Low",
+  "location": "`crates/core/src/settings/proxy.rs:37` url: \"http://ip-api.com/json/?fields=status,message,query,country,countryCode,regionName,city,isp,timezone,lat,lon\",",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "rustmailer/bichon|Predictable random numbers for secrets|web/src/components/otp-input.tsx:75": {
+  "repo": "rustmailer/bichon",
+  "check": "Predictable random numbers for secrets",
+  "severity": "Medium",
+  "location": "`web/src/components/otp-input.tsx:75` () => `otp-${Math.random().toString(36).slice(2)}`,",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "rustmailer/bichon|Unused code (N function)|web/src/api/users/api.ts:231": {
+  "repo": "rustmailer/bichon",
+  "check": "Unused code (N function)",
+  "severity": "Low",
+  "location": "`web/src/api/users/api.ts:231` reset_admin_password — `export const reset_admin_password = async (password: stri… => {`",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "rustmailer/bichon|Unused code (N function)|web/src/features/analytics/format.ts:421": {
+  "repo": "rustmailer/bichon",
+  "check": "Unused code (N function)",
+  "severity": "Low",
+  "location": "`web/src/features/analytics/format.ts:421` attachmentRangeBounds — `export function attachmentRangeBounds(key: stri… { min?: number; max?: number } {`",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
  "saleor/saleor-dashboard|Container runs as root|Dockerfile:39": {
   "repo": "saleor/saleor-dashboard",
   "check": "Container runs as root",
@@ -22902,6 +25359,15 @@
   "label": "true",
   "why": "verify=False is hard-coded on the request to zlibrary",
   "round": 8
+ },
+ "shaarli/Shaarli|Any website may call this API (CORS *)|application/api/ApiMiddleware.php:77": {
+  "repo": "shaarli/Shaarli",
+  "check": "Any website may call this API (CORS *)",
+  "severity": "Medium",
+  "location": "`application/api/ApiMiddleware.php:77` ->withHeader('Access-Control-Allow-Origin', '*')",
+  "label": null,
+  "why": "",
+  "round": 13
  },
  "shadcn-ui/taxonomy|Network calls without a timeout|app/api/og/route.tsx:7": {
   "repo": "shadcn-ui/taxonomy",
@@ -23591,6 +26057,141 @@
   "label": "false",
   "why": "base.py dev key; prod.py replaces SECRET_KEY with one read from a file or get_random_secret_key()",
   "round": 8
+ },
+ "skyhook-io/radar|Any website may call this API (CORS *)|scripts/appimage/smoke.sh:146": {
+  "repo": "skyhook-io/radar",
+  "check": "Any website may call this API (CORS *)",
+  "severity": "Medium",
+  "location": "`scripts/appimage/smoke.sh:146` self.send_header(\"Access-Control-Allow-Origin\", \"*\") *(script)*",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "skyhook-io/radar|Array searches inside loops over loaded data (N)|web/src/components/settings/LocalConnectionSettings.tsx:198": {
+  "repo": "skyhook-io/radar",
+  "check": "Array searches inside loops over loaded data (N)",
+  "severity": "Low",
+  "location": "`web/src/components/settings/LocalConnectionSettings.tsx:198` LocalConnectionSettings — `const separateReviewKinds = pausedKinds.filter((k) => !reviewKinds.includes(k))`",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "skyhook-io/radar|Array searches inside loops over loaded data (N)|web/src/components/traffic/TrafficView.tsx:705": {
+  "repo": "skyhook-io/radar",
+  "check": "Array searches inside loops over loaded data (N)",
+  "severity": "Low",
+  "location": "`web/src/components/traffic/TrafficView.tsx:705` TrafficView — `if (!flow.verdictCounts || !Array.from(activeVerdicts).some(v => (flow.verdictCounts?.[v] ?? 0) > 0)) return false`",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "skyhook-io/radar|Array searches inside loops over loaded data (N)|web/src/components/ui/Omnibar.tsx:282": {
+  "repo": "skyhook-io/radar",
+  "check": "Array searches inside loops over loaded data (N)",
+  "severity": "Low",
+  "location": "`web/src/components/ui/Omnibar.tsx:282` Omnibar — `return commandItems.filter((i) => cats.includes(i.category)).map((item) => ({ item, score: 1 }))`",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "skyhook-io/radar|HTTP servers without timeouts (Go)|cmd/testserver/main.go:263": {
+  "repo": "skyhook-io/radar",
+  "check": "HTTP servers without timeouts (Go)",
+  "severity": "Low",
+  "location": "`cmd/testserver/main.go:263` adminSrv := &http.Server{Handler: mux}",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "skyhook-io/radar|HTTP servers without timeouts (Go)|internal/cloud/serve.go:51": {
+  "repo": "skyhook-io/radar",
+  "check": "HTTP servers without timeouts (Go)",
+  "severity": "Low",
+  "location": "`internal/cloud/serve.go:51` srv := &http.Server{Handler: AuthenticatedTunnelHandler(handler)}",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "skyhook-io/radar|Import loops (N)|packages/k8s-ui/src/components/gitops/GitOpsGraphFilterRail.tsx": {
+  "repo": "skyhook-io/radar",
+  "check": "Import loops (N)",
+  "severity": "High",
+  "location": "packages/k8s-ui/src/components/gitops/GitOpsGraphFilterRail.tsx → packages/k8s-ui/src/components/gitops/GitOpsTableView.tsx → packages/k8s-ui/src/components/gitops/GitOpsGraphFilterRail.tsx",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "skyhook-io/radar|Import loops (N)|web/src/api/client.ts": {
+  "repo": "skyhook-io/radar",
+  "check": "Import loops (N)",
+  "severity": "High",
+  "location": "web/src/api/client.ts → web/src/contexts/CapabilitiesContext.tsx → web/src/api/client.ts",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "skyhook-io/radar|Import loops (N)|web/src/components/ui/UpdateNotification.tsx": {
+  "repo": "skyhook-io/radar",
+  "check": "Import loops (N)",
+  "severity": "High",
+  "location": "web/src/components/ui/UpdateNotification.tsx → web/src/components/usage-data/UsageDataPrompt.tsx → web/src/components/ui/UpdateNotification.tsx",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "skyhook-io/radar|Module-level mutable state (N place)|packages/k8s-ui/src/components/ui/yamlMonacoRuntime.ts:15": {
+  "repo": "skyhook-io/radar",
+  "check": "Module-level mutable state (N place)",
+  "severity": "Medium",
+  "location": "`packages/k8s-ui/src/components/ui/yamlMonacoRuntime.ts:15` let schemaUpdate = Promise.resolve<unknown>(undefined)",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "skyhook-io/radar|Network calls without a timeout|internal/diagnosecli/diagnosecli.go:528": {
+  "repo": "skyhook-io/radar",
+  "check": "Network calls without a timeout",
+  "severity": "Medium",
+  "location": "`internal/diagnosecli/diagnosecli.go:528` resp, err := http.Post(base+\"/api/diagnose/runs\", \"application/json\", strings.NewReader(string(body)))",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "skyhook-io/radar|Raw HTML injected into pages|packages/k8s-ui/src/components/ui/CodeViewer.tsx:79": {
+  "repo": "skyhook-io/radar",
+  "check": "Raw HTML injected into pages",
+  "severity": "Low",
+  "location": "`packages/k8s-ui/src/components/ui/CodeViewer.tsx:79` contentRef.current.innerHTML = html  (no endpoint reaches it)",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "skyhook-io/radar|SQL assembled from strings|internal/timeline/sqlite_store.go:248": {
+  "repo": "skyhook-io/radar",
+  "check": "SQL assembled from strings",
+  "severity": "High",
+  "location": "`internal/timeline/sqlite_store.go:248` if _, err := s.db.Exec(\"ALTER TABLE events ADD COLUMN \" + column + \" TEXT\"); err != nil {  ← reached from `ANY /loadtest/status → main → Connection.InitTimeline → StoreBinding.InitStore → openSQLiteWithRecovery → NewSQLiteStore → SQLiteStore.initSchema`",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "skyhook-io/radar|TLS certificate checks turned off|internal/traffic/hubble.go:263": {
+  "repo": "skyhook-io/radar",
+  "check": "TLS certificate checks turned off",
+  "severity": "High",
+  "location": "`internal/traffic/hubble.go:263` InsecureSkipVerify: true,",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "skyhook-io/radar|TLS certificate checks turned off|scripts/tls-issues-live/check.py:72": {
+  "repo": "skyhook-io/radar",
+  "check": "TLS certificate checks turned off",
+  "severity": "High",
+  "location": "`scripts/tls-issues-live/check.py:72` ctx.verify_mode = ssl.CERT_NONE *(script)*",
+  "label": null,
+  "why": "",
+  "round": 13
  },
  "solidusio/solidus|Credentials in configuration files|api/config/i18n-tasks.yml:92": {
   "repo": "solidusio/solidus",
@@ -24570,6 +27171,78 @@
   "label": "false",
   "why": "Re-renders the Vega view until pending data settles; that's not a storage write or file I/O.",
   "round": 2
+ },
+ "strelov1/freehire|Copied logic in N group (~N lines)|extension/lib/assistant/tool-formatters.ts:139": {
+  "repo": "strelov1/freehire",
+  "check": "Copied logic in N group (~N lines)",
+  "severity": "Medium",
+  "location": "Merge 2 copies of previewToolInput (identical, ~7 lines): `extension/lib/assistant/tool-formatters.ts:139`, `web/src/lib/assistant/tool-formatters.ts:99`",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "strelov1/freehire|HTTP servers without timeouts (Go)|cmd/auto-apply-orchestrate/main.go:81": {
+  "repo": "strelov1/freehire",
+  "check": "HTTP servers without timeouts (Go)",
+  "severity": "Low",
+  "location": "`cmd/auto-apply-orchestrate/main.go:81` srv := &http.Server{Addr: addr, Handler: mux}",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "strelov1/freehire|Module-level mutable state (N place)|web/src/lib/confirmTailorDialog.svelte.ts:14": {
+  "repo": "strelov1/freehire",
+  "check": "Module-level mutable state (N place)",
+  "severity": "Medium",
+  "location": "`web/src/lib/confirmTailorDialog.svelte.ts:14` let open = $state(false);",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "strelov1/freehire|Module-level mutable state (N place)|web/src/lib/confirmTailorDialog.svelte.ts:27": {
+  "repo": "strelov1/freehire",
+  "check": "Module-level mutable state (N place)",
+  "severity": "Medium",
+  "location": "`web/src/lib/confirmTailorDialog.svelte.ts:27` let refreshSeq = 0;",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "strelov1/freehire|Plain-HTTP URLs in code|internal/ingest/sources/firefish.go:68": {
+  "repo": "strelov1/freehire",
+  "check": "Plain-HTTP URLs in code",
+  "severity": "Low",
+  "location": "`internal/ingest/sources/firefish.go:68` ClosingDate string `xml:\"http://www.firefishsoftware.com/ ClosingDate\"`",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "strelov1/freehire|Plain-HTTP URLs in code|internal/ingest/sources/firefish.go:73": {
+  "repo": "strelov1/freehire",
+  "check": "Plain-HTTP URLs in code",
+  "severity": "Low",
+  "location": "`internal/ingest/sources/firefish.go:73` Currency    string `xml:\"http://www.firefishsoftware.com/ Currency\"`",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "strelov1/freehire|Plain-HTTP URLs in code|internal/ingest/sources/yandexcrowd.go:113": {
+  "repo": "strelov1/freehire",
+  "check": "Plain-HTTP URLs in code",
+  "severity": "Low",
+  "location": "`internal/ingest/sources/yandexcrowd.go:113` u = strings.TrimPrefix(u, \"http://crowd.yandex.ru/\")",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "strelov1/freehire|Predictable random numbers for secrets|web/src/hooks.client.ts:31": {
+  "repo": "strelov1/freehire",
+  "check": "Predictable random numbers for secrets",
+  "severity": "Medium",
+  "location": "`web/src/hooks.client.ts:31` const id = Math.random().toString(36).slice(2, 10); // a lookup code, not a secret",
+  "label": null,
+  "why": "",
+  "round": 13
  },
  "sveltejs/kit|Array searches inside loops over loaded data (N)|packages/kit/src/core/postbuild/prerender.js:687": {
   "repo": "sveltejs/kit",
@@ -25912,6 +28585,69 @@
   "label": "true",
   "why": "config value client.user interpolated into ALTER SESSION SQL text at oracle/client.py:109",
   "round": 12
+ },
+ "traccar/traccar|Container runs as root|docker/Dockerfile.alpine:10": {
+  "repo": "traccar/traccar",
+  "check": "Container runs as root",
+  "severity": "Medium",
+  "location": "`docker/Dockerfile.alpine:10` no USER after alpine — `FROM alpine`",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "traccar/traccar|Dependency loops (N)|src/main/java/org/traccar/BasePipelineFactory.java": {
+  "repo": "traccar/traccar",
+  "check": "Dependency loops (N)",
+  "severity": "Medium",
+  "location": "src/main/java/org/traccar/BasePipelineFactory.java → src/main/java/org/traccar/handler/network/MainEventHandler.java → src/main/java/org/traccar/BasePipelineFactory.java (11 files in the loop)",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "traccar/traccar|Dependency loops (N)|src/main/java/org/traccar/config/Config.java": {
+  "repo": "traccar/traccar",
+  "check": "Dependency loops (N)",
+  "severity": "Medium",
+  "location": "src/main/java/org/traccar/config/Config.java → src/main/java/org/traccar/helper/Log.java → src/main/java/org/traccar/config/Config.java",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "traccar/traccar|Dependency loops (N)|src/main/java/org/traccar/helper/model/AttributeUtil.java": {
+  "repo": "traccar/traccar",
+  "check": "Dependency loops (N)",
+  "severity": "Medium",
+  "location": "src/main/java/org/traccar/helper/model/AttributeUtil.java → src/main/java/org/traccar/session/cache/CacheManager.java → src/main/java/org/traccar/helper/model/AttributeUtil.java",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "traccar/traccar|Plain-HTTP URLs in code|src/main/java/org/traccar/protocol/GlobalstarProtocolDecoder.java:85": {
+  "repo": "traccar/traccar",
+  "check": "Plain-HTTP URLs in code",
+  "severity": "Low",
+  "location": "`src/main/java/org/traccar/protocol/GlobalstarProtocolDecoder.java:85` builderFactory.setFeature(\"http://apache.org/xml/features/nonvalidating/load-external-dtd\", false);",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "traccar/traccar|Plain-HTTP URLs in code|src/main/java/org/traccar/protocol/MoovboxProtocolDecoder.java:53": {
+  "repo": "traccar/traccar",
+  "check": "Plain-HTTP URLs in code",
+  "severity": "Low",
+  "location": "`src/main/java/org/traccar/protocol/MoovboxProtocolDecoder.java:53` builderFactory.setFeature(\"http://apache.org/xml/features/disallow-doctype-decl\", true);",
+  "label": null,
+  "why": "",
+  "round": 13
+ },
+ "traccar/traccar|Plain-HTTP URLs in code|src/main/java/org/traccar/protocol/SpotProtocolDecoder.java:56": {
+  "repo": "traccar/traccar",
+  "check": "Plain-HTTP URLs in code",
+  "severity": "Low",
+  "location": "`src/main/java/org/traccar/protocol/SpotProtocolDecoder.java:56` builderFactory.setFeature(\"http://apache.org/xml/features/nonvalidating/load-external-dtd\", false);",
+  "label": null,
+  "why": "",
+  "round": 13
  },
  "traefik/traefik|Container runs as root|Dockerfile:2": {
   "repo": "traefik/traefik",
