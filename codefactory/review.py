@@ -122,7 +122,7 @@ def _sample_severity(sev: str, hits) -> str:
 
 
 HINT = re.compile(
-    r"Writes inside loops|File or program operations inside loops|Array searches inside loops|"
+    r"Writes inside loops|Array searches inside loops|"
     r"Databases published on every interface|Plain-HTTP URLs in|"
     # whether a route needs auth (a sign-in, an OTP or invite secret, a read) and whether a cast can fail are decided
     # by code elsewhere: 0 of 15 and 0 of 9 right on held-out samples
@@ -135,7 +135,7 @@ HINT = re.compile(
     r"Untrusted text run as a shell command in CI|JWT checks turned off|Debug mode switched on in code|"
     r"Predictable random numbers for secrets|iOS permission used without its usage description|"
     r"Environment files committed|Signing key written in the code|Request data reaches dangerous calls|"
-    r"TLS certificate checks turned off|Raw HTML injected into pages|HTTP servers without timeouts \(Go\)|"
+    r"Raw HTML injected into pages|"
     r"SQL assembled from strings|"
     # unused code: 10 right of 24 on rounds 10-11's held-out samples with the current code (36% pooled over rounds
     # 8-11): frameworks, dotted-path registrations, re-exports and dynamic dispatch call far more than a graph sees
@@ -151,7 +151,11 @@ HINT = re.compile(
     r"Container runs as root|App allows unencrypted HTTP|Session cookies without Secure|"
     r"Pages loading scripts, styles or forms over plain HTTP|Workflow runs a fork's code|"
     r"Required-reason API without a privacy manifest|Pods using the node's network|"
-    r"Kubernetes Secrets committed with their values|No error boundary around the UI"
+    r"Kubernetes Secrets committed with their values|No error boundary around the UI|"
+    # pooled over rounds 8-13 (round 13 added): shell commands built at runtime 31/53, personal data in unencrypted
+    # storage 5/11, personal data sent to analytics 1/3. Back to counted at 60% or better: file or program
+    # operations inside loops 51/71, Go servers without timeouts 19/22, TLS checks off 17/28
+    r"Shell commands built at runtime|Personal data in unencrypted storage|Personal data sent to analytics"
 )
 
 

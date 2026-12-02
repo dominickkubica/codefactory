@@ -271,6 +271,27 @@ overstate the gain). The checks that hold up on unfamiliar code: network timeout
 queries inside loops (6 of 12), unused and untested code (15 of 24), containers running as root (7 of 12), and among
 the hints endpoints without an auth check (0 of 12), data flow (0 of 12) and plain-HTTP URLs (1 of 12).
 
+### Round 13: the 60% line, measured
+
+Thirty more repositories (`# Round 13`), picked by a hash of the name within a per-language quota from GitHub's
+self-hosted projects not already in the corpus, frozen after the registration, coverage, container and 60%-hint work
+and analyzed with the code before it (round 12's measurement, ec3b4be) and after. Six reviewers labeled 304
+locations, blind.
+
+Counted precision went from **76% to 80%** weighted by locations reported (71% to 72% as sampled), on 7,007 counted
+locations before and 4,160 after: what moved to hints is mostly what was wrong. These repositories are younger and
+smaller than earlier rounds' (several AI-agent projects with few tests), and the hinted checks did better on them than
+pooled: queries inside loops 9 of 12, important code no test reaches 8 of 12, unused code 10 of 12, containers as
+root 9 of 11 after the container fixes. Pooled with rounds 8-12 they stay under the line (queries 37/72, test reach
+38/71, unused code 37/72, containers 40/67, 59.7%), so they stay hints; one round doesn't overturn five. Three hints
+are now over it and counted again: file or program operations inside loops 51/71, Go servers without timeouts 19/22,
+TLS checks turned off 17/28. Three counted checks fell under it and are hints: shell commands built at runtime 31/53,
+personal data in unencrypted storage 5/11, personal data sent to analytics 1/3.
+
+With every security pattern check that's often wrong in context now a hint, a project's grade counts fewer security
+findings: a small project with a committed credential, SQL built from strings and a shell command built at runtime
+grades Adequate, not Fragile, while all three are still listed under Hints.
+
 ### Hints: 60% or better to be counted
 
 A check now has to be right at least 60% of the time on held-out code to be counted; below that it's listed as a

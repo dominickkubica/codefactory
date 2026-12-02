@@ -109,7 +109,11 @@ class PooledHintsTest(unittest.TestCase):
                       "Possible retain cycles: closures kept by self that capture it",
                       "Important code no test reaches (4 functions)", "Container runs as root"):  # fmt: skip
             self.assertTrue(HINT.match(title), title)
-        for title in ("Network calls without a timeout", "Copied logic in 2 groups", "Personal data written to logs"):
+        for title in ("Shell commands built at runtime", "Personal data in unencrypted storage"):  # (round 13 pooled in)
+            self.assertTrue(HINT.match(title), title)
+        for title in ("Network calls without a timeout", "Copied logic in 2 groups", "Personal data written to logs",
+                      "File or program operations inside loops in 2 places", "TLS certificate checks turned off",
+                      "HTTP servers without timeouts (Go)"):  # fmt: skip
             self.assertFalse(HINT.match(title), title)  # (60% or better: still counted)
 
 

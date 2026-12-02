@@ -81,7 +81,7 @@ class ReviewTest(unittest.TestCase):
         for part in (
             "# Technical review:",
             "## 1. Executive summary",
-            "**Overall health: Fragile.**",
+            "**Overall health: Adequate.**",  # (its shell, SQL and credential findings are hints: under 60% on held-out code)
             "Top 5 actions",
             "## 3. System map",
             "## 5. Findings",
