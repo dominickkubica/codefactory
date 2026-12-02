@@ -3,6 +3,24 @@
 All notable changes. Versions follow [semantic versioning](https://semver.org); before 1.0, minor versions may
 change command-line output.
 
+## 0.27.0 · 2026-12-02
+
+Counted findings are the ones right at least 60% of the time on code nobody tuned against; the rest are hints until
+they measure better. Test reach is exact when there's a coverage report, and says how to get one when there isn't.
+
+- **60% or better to be counted.** Pooled over 150 held-out repositories (labeled blind), fifteen checks fell short
+  and are listed as hints: queries or requests inside loops (47%), important code no test reaches (51%), containers
+  running as root (55%), and twelve smaller ones. A check is counted again once it measures at 60% or better.
+  Expected effect: counted precision about 52% → 63% on round 12's repositories.
+- **Test reach measured by coverage.** With a coverage report (`coverage.json`, `coverage/lcov.info`, Istanbul)
+  covering every function listed, the finding reads "Important code no test ran (…, measured by coverage)" and is
+  counted. Without one it's a hint that names the commands: `pytest --cov --cov-report=json`, `vitest run
+  --coverage`, `jest --coverage`.
+- **Containers as root**: a final `FROM scratch` stage with no CMD/ENTRYPOINT runs nothing; `sudo -u <user>` in an
+  entrypoint drops root; an idle container (`CMD tail -f /dev/null`) is a build box; a `from` line inside a `RUN`
+  continuation isn't an instruction; development images under `gitpod/`, `.dev/`, `cross/`, `scripts/`.
+- The audit export lists every location of a hint, as it does a finding's.
+
 ## 0.26.0 · 2026-11-29
 
 Fewer wrong "no test reaches it" findings: tests reach code through more than direct calls, and the check now follows
