@@ -293,3 +293,37 @@ tokio-rs/mini-redis
 Kotlin/kotlinx.coroutines
 square/moshi
 opencollective/opencollective-api
+
+# Round 13: held out. Frozen after the registration, coverage, container and 60%-hint work (baseline: main ec3b4be,
+# the round-12 measurement), picked by hash within a per-language quota from GitHub self-hosted repositories
+# not already in the corpus; not read while making the work, which came from rounds 1-12
+OpenByteInc/QuantDinger
+MervinPraison/PraisonAI
+AgenticResourceRegistry/AgenticResourceRegistry
+Anil-matcha/suparagent
+wasi-master/13ft
+EKKOLearnAI/ekko-studio
+KKKKhazix/agent-autoloop
+Pouzor/homelable
+papra-hq/papra
+hexclave/hexclave
+gamosoft/NoteDiscovery
+plankanban/planka
+darkzOGx/youtube-automation-agent
+strelov1/freehire
+prest/prest
+skyhook-io/radar
+getarcaneapp/arcane
+shaarli/Shaarli
+HiEventsDev/Hi.Events
+Volmarg/personal-management-system
+0xMassi/webclaw
+rustmailer/bichon
+slothflowlabs/duckle
+Freika/dawarich
+blackcandy-org/blackcandy
+jarvis2f/telegram-files
+traccar/traccar
+cwuom/NeriPlayer
+Goblinmine/homelab-diagram
+Timmoth/RackPeek
