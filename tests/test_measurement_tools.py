@@ -129,3 +129,31 @@ class RoomTest(unittest.TestCase):
         with mock.patch.object(corpus, "room", return_value=(50.0, 8.0)), contextlib.redirect_stderr(err):
             self.assertEqual(3, corpus.guarded(main))
         self.assertIn("STOPPED, out of room", err.getvalue())
+
+
+class SpeedRetryTest(unittest.TestCase):
+    """A repository over its budget is timed once more, warm: a cold cache after a restart passes, a real slowdown
+    still fails (gymlift 18 s cold, 8.8 s warm, against 11.9 s)."""
+
+    def run_check(self, times: list[float]) -> int:
+        import speed
+
+        runs = iter({"seconds": t, "phases": {}, "peak_mb": 100} for t in times)
+        with (
+            mock.patch.object(speed, "QUICK", ["r"]),
+            mock.patch.object(speed, "checkout", lambda n: Path("/x")),
+            mock.patch.object(speed, "local_repos", lambda: {}),
+            mock.patch.object(speed, "ceiling", lambda p: 120),
+            mock.patch.object(speed, "load", lambda p: {"r": {"seconds": 10.0, "phases": {}}}),
+            mock.patch.object(speed, "share_memory", lambda n: None),
+            mock.patch.object(speed, "time_one", lambda p: dict(next(runs))),
+            mock.patch.object(speed.os, "getloadavg", lambda: (0.1, 0.1, 0.1)),
+            contextlib.redirect_stdout(io.StringIO()),
+        ):
+            return speed.check(mock.Mock(set="quick"))
+
+    def test_cold_then_warm_passes(self):
+        self.assertEqual(self.run_check([18.0, 9.0]), 0)
+
+    def test_slow_both_times_fails(self):
+        self.assertEqual(self.run_check([18.0, 17.5]), 1)

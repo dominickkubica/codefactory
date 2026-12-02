@@ -128,25 +128,41 @@ def load(path: Path) -> dict:
     return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
 
 
+def _over(r: dict, b: dict | None) -> list[str]:
+    """Why a timed run is over its budget (nothing if it isn't): an error, its ceiling, the baseline, a phase."""
+    why = []
+    if "error" in r:
+        why.append(r["error"][:80])
+    if r["seconds"] > r.get("ceiling", CEILING):
+        why.append(f"{r['seconds']:.0f} s, over its {r.get('ceiling', CEILING):.0f} s ceiling")
+    if b and r["seconds"] > max(b["seconds"] * 1.3, b["seconds"] + 3):
+        why.append(f"{r['seconds']:.1f} s against {b['seconds']:.1f} s")
+    for phase_name, sec in r["phases"].items():
+        was = (b or {}).get("phases", {}).get(phase_name)
+        if was is not None and was > 2 and sec > max(was * 1.5, was + 2):
+            why.append(f"{phase_name} {sec:.1f} s against {was:.1f} s")
+    return why
+
+
 def check(args) -> int:
     names = QUICK if args.set == "quick" else FULL
     base = load(BASELINE) | load(LOCAL_BASELINE)
     print(f"load average {os.getloadavg()[0]:.1f} on {os.cpu_count()} cores")
     now = measure(names)
+    targets = {n: checkout(n) for n in names} | local_repos()
     failed = []
     for name, r in now.items():
-        why = []
-        if "error" in r:
-            why.append(r["error"][:80])
-        if r["seconds"] > r.get("ceiling", CEILING):
-            why.append(f"{r['seconds']:.0f} s, over its {r.get('ceiling', CEILING):.0f} s ceiling")
-        b = base.get(name)
-        if b and r["seconds"] > max(b["seconds"] * 1.3, b["seconds"] + 3):
-            why.append(f"{r['seconds']:.1f} s against {b['seconds']:.1f} s")
-        for phase_name, s in r["phases"].items():
-            was = (b or {}).get("phases", {}).get(phase_name)
-            if was is not None and was > 2 and s > max(was * 1.5, was + 2):
-                why.append(f"{phase_name} {s:.1f} s against {was:.1f} s")
+        why = _over(r, base.get(name))
+        if why and "error" not in r:
+            # (once more, warm: a fresh machine reads git history and the sources cold. gymlift 18 s and options-scanner
+            # 21 s in a gate run just after the container restarted, 8.8 s and 5.1 s right after. A real slowdown is
+            # slow both times; the faster run is the one judged)
+            again = time_one(targets[name])
+            again["ceiling"] = r.get("ceiling", CEILING)
+            print(f"      {name}: {r['seconds']:.1f} s, then {again['seconds']:.1f} s warm", flush=True)
+            if "error" not in again and again["seconds"] < r["seconds"]:
+                now[name] = r = again
+                why = _over(r, base.get(name))
         if why:
             failed.append(f"{name}: {'; '.join(why)}")
     # (a busy machine slows every run: then over-budget is a warning; busy within the last 5 minutes too, which a gate's
