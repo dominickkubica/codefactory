@@ -3,6 +3,20 @@
 All notable changes. Versions follow [semantic versioning](https://semver.org); before 1.0, minor versions may
 change command-line output.
 
+## 0.28.0 · 2026-12-06
+
+Measured on 30 more repositories nobody tuned against: counted precision 76% → 80%. Hints re-drawn with them.
+
+- **Round 13** (held out, labeled blind, picked by hash per language): counted precision 76% → 80% weighted by
+  locations, as what moved to hints was mostly what was wrong ([docs/ACCURACY.md](docs/ACCURACY.md)).
+- **Hints at 60%, pooled over rounds 8-13** (180 repositories): file or program operations inside loops (72%), Go
+  servers without timeouts (86%) and TLS checks turned off (61%) are counted again; shell commands built at runtime
+  (58%) and two personal-data checks are hints.
+- **Security hints and the grade**: they don't lower it, and the summary now says beside the grade how many possible
+  security problems are under Hints and which kinds, to check before relying on the grade. The audit export says so
+  too.
+- **Tools**: a repository over its speed budget is timed once more, warm (a restarted machine reads git history cold).
+
 ## 0.27.0 · 2026-12-02
 
 Counted findings are the ones right at least 60% of the time on code nobody tuned against; the rest are hints until
