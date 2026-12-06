@@ -91,5 +91,21 @@ class ContainerRootTest(unittest.TestCase):
         self.assertEqual(root_hits(files), ["docker/Dockerfile", "docker/develop/jammy-slim/Dockerfile"])
 
 
+class SecurityDisclaimerTest(unittest.TestCase):
+    """Security hints don't lower the grade, and the summary says they're there (asked for after round 13)."""
+
+    def test_security_hints_get_a_disclaimer_beside_the_grade(self):
+        r = review({**APP, "app/config.py": 'API_KEY = "Zq8vT2mXr9LpW4kNc7Hb"\n'})
+        self.assertTrue(any(h.area == "Security" for h in r.hints))
+        summary = r.markdown().split("## 2.", 1)[0]
+        self.assertIn("Not in this grade:", summary)
+        self.assertIn("credentials committed in source", summary)
+
+    def test_no_security_hints_no_disclaimer(self):
+        r = review(APP)
+        self.assertFalse(any(h.area == "Security" for h in r.hints))
+        self.assertNotIn("Not in this grade", r.markdown())
+
+
 if __name__ == "__main__":
     unittest.main()

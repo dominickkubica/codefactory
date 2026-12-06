@@ -155,7 +155,9 @@ writes, file operations and array searches inside loops), whether a test reaches
 docker-compose file deploys or just starts a developer's database, whether anyone requests a plain-HTTP URL. A check
 right less than 60% of the time on held-out public repositories, labeled blind ([docs/ACCURACY.md](ACCURACY.md)), is
 listed under **Hints** at the end of the findings and in the export's `hints`: not counted as findings, not in the
-grade, worth a glance. It's counted again once it's measured at 60% or better.
+grade, worth a glance. It's counted again once it's measured at 60% or better. Security hints don't lower the grade either, but
+the summary says how many there are and which kinds, beside the grade: one that's right can matter more than any
+finding.
 
 **`--for-ai`** appends an evidence pack: instructions for an AI reviewer, and the code of the riskiest functions
 (those that delete databases or files, swallow errors, branch a lot, do I/O, and that no test reaches). An AI confirms

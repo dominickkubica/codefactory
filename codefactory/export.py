@@ -221,7 +221,11 @@ def markdown(doc: dict) -> str:
            "- **Confidence**: **exact** = a fact read from the files (a key, a missing CI file); **likely** = a call chain "
            "was followed, but not the conditions on it (a guard flag, a loop bound); **lead** = rests on what static "
            "reading can't see (callers by name, tests through HTTP, auth done elsewhere): expect false positives.",
-           "- Locations marked *(script)* or *(test)* aren't shipped code: weigh them lower.", "", "## Summary", "",
+           "- Locations marked *(script)* or *(test)* aren't shipped code: weigh them lower.", "",
+           *([f"> **{sum(len(h['locations']) for h in sec)} possible security problems are under Hints**, not findings "
+              "(their checks are often wrong in context): confirm or dismiss each one; a right one outranks most "
+              "findings.", ""] if (sec := [h for h in doc.get("hints", []) if h.get("area") == "Security"]) else []),
+           "## Summary", "",
            "| ID | Severity | Complexity | Area | Confidence | Finding |", "|---|---|---|---|---|---|"]  # fmt: skip
     out += [f"| {f['id']} | {f['severity']} | {f['complexity']} | {f['area']} | {f['confidence']} | {f['title']} |" for f in fs]
     out += ["", "## Findings", ""]

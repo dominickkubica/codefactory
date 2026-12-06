@@ -1672,6 +1672,7 @@ class Review:
             "",
             f"**Overall health: {grade}.** " + self._justify(grade, drivers),
             "",
+            *self._security_disclaimer(),
             "**Top 5 actions, by leverage**",
             "",
             "| # | Action | Effort | Why |",
@@ -1871,6 +1872,22 @@ class Review:
                 if not any(r["kind"] in ("*", key) and (fnmatch(e.file, r["where"]) or fnmatch(f"{e.file}:{e.line}", r["where"]))
                            for r in rules)
             ]  # fmt: skip
+
+    def _security_disclaimer(self) -> list[str]:
+        """Security hints don't count in the grade (their checks are right less than 60% of the time on held-out code),
+        but a right one matters more than most findings: the summary says so, with what to check."""
+        sec = [h for h in getattr(self, "hints", []) if h.area == "Security"]
+        if not sec:
+            return []
+        names = ", ".join(re.sub(r"\s*\(.*?\)", "", h.title).strip().lower() for h in sec[:4])
+        n = sum(len(h.evidence) + h.more for h in sec)
+        return [
+            f"> **Not in this grade: {n} possible security problem{'s' if n != 1 else ''}** ({names}"
+            + (f", and {len(sec) - 4} more kinds" if len(sec) > 4 else "")
+            + "), listed under Hints. These checks are often wrong in context, so they don't lower the grade, but one "
+            "that's right can matter more than any finding here: check each before relying on this grade.",
+            "",
+        ]
 
     def _coverage_note(self) -> str:
         if self.coverage:
