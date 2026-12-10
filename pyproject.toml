@@ -40,7 +40,7 @@ Changelog = "https://github.com/dominickkubica/codefactory/blob/main/CHANGELOG.m
 
 [project.optional-dependencies]
 # Go, Java, Kotlin, Swift, Rust, C/C++, C#, Ruby, PHP, Scala, Dart, Lua, Elixir and more (grammars download on first use)
-languages = ["tree-sitter>=0.25", "tree-sitter-language-pack>=1.0,<2"]
+languages = ["tree-sitter>=0.25", "tree-sitter-language-pack>=2.0.0,<3"]
 
 [project.scripts]
 codefactory = "codefactory.cli:main"
